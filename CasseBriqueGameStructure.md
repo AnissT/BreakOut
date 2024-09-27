@@ -12,7 +12,7 @@ This class represents the main window of the game.
 
 ### Methods:
 - `void initializeFrame()`: Initializes the JFrame, sets size, and adds the game panel.
-- `public static void main(String[] args)`: Starts the game by creating an instance of `GameFrame`.
+
 
 ---
 
@@ -43,7 +43,7 @@ Represents the ball that bounces around and breaks the bricks.
 ### Variables:
 - `int x, y`: Position of the ball.
 - `int diameter`: Size of the ball.
-- `int xVelocity, yVelocity`: Speed and direction of the ball.
+- `float xVelocity, yVelocity`: Speed and direction of the ball.
 - `Color color`: Color of the ball.
 
 ### Methods:
@@ -61,7 +61,7 @@ Represents the paddle controlled by the player.
 ### Variables:
 - `int x, y`: Position of the paddle.
 - `int width, height`: Dimensions of the paddle.
-- `int xVelocity`: Horizontal speed of the paddle.
+- `float xVelocity`: Horizontal speed of the paddle.
 - `Color color`: Color of the paddle.
 
 ### Methods:
@@ -99,3 +99,12 @@ Utility class that checks for and handles collisions between different game obje
 - `boolean checkCollision(Rectangle obj1, Rectangle obj2)`: Checks if two objects have collided.
 - `void handleBallBrickCollision(Ball ball, Brick brick)`: Handles the logic when a ball hits a brick.
 - `void handleBallPaddleCollision(Ball ball, Paddle paddle)`: Handles the logic when the ball hits the paddle.
+
+---
+
+## 7. Class: `RunGame`
+### Description:
+Utility class that that'll run the game.
+
+### Methods:
+- `public static void main(String[] args)`: Starts the game by creating an instance of `GameFrame`.
