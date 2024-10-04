@@ -36,7 +36,15 @@ javafx {
     version = "21" 
 }
 
+tasks.named('test') {
+    reports {
+        junitXml.required.set(true)  
+        html.required.set(true)      
+    }
+}
+
 application {
     // Define the main class for the application.
     mainClass = 'org.example.App'
 }
+
