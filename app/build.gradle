@@ -23,6 +23,9 @@ dependencies {
 
     // This dependency is used by the application.
     implementation libs.guava
+
+    implementation "org.openjfx:javafx-controls:21"
+    implementation "org.openjfx:javafx-fxml:21"
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -34,6 +37,7 @@ java {
 
 javafx {
     version = "21" 
+    modules = [ 'javafx.controls', 'javafx.fxml' ]
 }
 
 tasks.named('test') {
