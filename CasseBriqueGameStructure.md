@@ -108,3 +108,16 @@ Utility class that that'll run the game.
 
 ### Methods:
 - `public static void main(String[] args)`: Starts the game by creating an instance of `GameFrame`.
+
+---
+## 8. Class: `Sprite`  
+### Description:  
+Abstract class representing a game object (sprite) that has an image and can interact with the game panel, including movement, collision detection, and destruction.
+
+### Methods:
+- `void draw(GraphicsContext gc)`: Draws the sprite onto the canvas using the given `GraphicsContext`.
+- `void destroy()`: Handles the logic for destroying the sprite, typically removing it from the game.
+- `boolean collidesWith(Sprite other)`: Checks if this sprite collides with another sprite by comparing their boundaries.
+- `Rectangle2D getBoundary()`: Returns the boundary of the sprite as a `Rectangle2D`, used for collision detection.
+- `void move(double dx, double dy)`: Moves the sprite by the specified amounts in the x and y directions and checks if it goes out of bounds.
+- `void checkBounds()`: Checks if the sprite is out of the bounds of the game panel and performs the appropriate action (e.g., destroying the sprite).
