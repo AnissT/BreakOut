@@ -8,12 +8,16 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.Test;
 
+/*
+ *@author Zhang Wenxiang 
+ */
+
 public class NormalBrickTest {
     private NormalBrick normalBrick;
 
     @Before
     public void setUp() {
-        normalBrick = new NormalBrick(null, 0, 0, 0, 0);
+        normalBrick = new NormalBrick(0, 0, 0, 0);
     }
 
 
@@ -29,7 +33,7 @@ public class NormalBrickTest {
         assertFalse(normalBrick.isBroken());
 
         normalBrick.destroy();
-        
+
         assertTrue(normalBrick.isBroken());
     }
 

@@ -13,8 +13,12 @@ public class NormalBrick extends Brick{
 
     public int health = 1;
 
-    public NormalBrick(Image image, double x, double y, double height, double width) {
-        super(image, x, y, height, width);
+    private String imagePath = "app\\src\\resources\\Sprite\\NormalBrick.png";
+
+
+    public NormalBrick(double x, double y, double height, double width) {
+        super(null, x, y, height, width);
+        super.setImage(this.imagePath);
     }
 
     @Override

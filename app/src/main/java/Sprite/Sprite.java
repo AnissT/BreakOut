@@ -172,4 +172,19 @@ public abstract class Sprite {
     public double getHeight() {
         return height;
     }
+
+    /**
+     * Sets the image for the NormalBrick from a specified file path.
+     *
+     * @param imagePath The path of the image to be set.
+     */
+    public void setImage(String imagePath) {
+        try {
+            // Load the image from the provided path
+            this.image = new Image(getClass().getResource(imagePath).toExternalForm());
+        } catch (NullPointerException e) {
+            System.out.println("Image path not found: " + imagePath);
+            e.printStackTrace();
+        }
+    }
 }
