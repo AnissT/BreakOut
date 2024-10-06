@@ -11,9 +11,7 @@ import javafx.scene.image.Image;
 
 public class NormalBrick extends Brick{
 
-    public static int health = 1;
-
-    private boolean isBroken = false;
+    public int health = 1;
 
     public NormalBrick(Image image, double x, double y, double height, double width) {
         super(image, x, y, height, width);
