@@ -13,7 +13,7 @@ public class NormalBrick extends Brick{
 
     public int health = 1;
 
-    private String imagePath = "/Sprite/NormalBrick.png";
+    private final String imagePath = "/Sprite/NormalBrick.png";
 
 
     public NormalBrick(double x, double y, double height, double width) {
