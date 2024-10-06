@@ -1,17 +1,17 @@
 package Sprite;
 
-import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 
-public class Brick extends Sprite{
+abstract class Brick extends Sprite{
 
-    @Override
-    public void draw(GraphicsContext gc) {
+    private int health;
+    private boolean isBroken;
+
+    public Brick(Image image, double x, double y, double height, double width){
+        super(image, x, y, height, width);
     }
 
-    @Override
-    public void destroy() {
+    public boolean isBroken(){
+        return isBroken;
     }
-
-    
-    
 }
