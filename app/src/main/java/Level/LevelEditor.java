@@ -52,7 +52,10 @@ public class LevelEditor extends Application{
         Button loadButton = new Button("Load Level");
         loadButton.setOnAction(e -> loadLevel(gc));
 
-        sideMenu.getChildren().addAll(saveButton, loadButton);
+        Button clearButton = new Button("Clear Level");
+        clearButton.setOnAction(e -> clearLevel(gc));
+
+        sideMenu.getChildren().addAll(saveButton, loadButton, clearButton);
 
         root.setCenter(canvas);
         root.setRight(sideMenu);
@@ -65,6 +68,7 @@ public class LevelEditor extends Application{
         primaryStage.setTitle("Level Editor");
         primaryStage.show();
     }
+
 
     private void handleMouseClick(MouseEvent e, GraphicsContext gc) {
         int x = (int) (e.getX() / TILE_SIZE) * TILE_SIZE;
@@ -115,15 +119,33 @@ public class LevelEditor extends Application{
             brick.draw(gc);
         }
     }
-
+    
+    /*
+     * 
+     * imports a level
+     */
     public void loadLevel(GraphicsContext gc) {
         //TODO: implement the function
         System.out.println("Loading level");
     }
 
+    /*
+     * saves current design of the level
+     */
     public void saveLevel() {
         //TODO: implement the function\
         System.out.println("Saving Level");
+    }
+
+    /*
+     * clears all bricks in current level
+     */
+    private void clearLevel(GraphicsContext gc) {
+
+        bricks.clear();
+
+        drawGrid(gc);
+        drawBricks(gc);
     }
 
     public static void main(String[] args){
