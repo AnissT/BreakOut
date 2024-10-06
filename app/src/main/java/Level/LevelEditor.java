@@ -70,6 +70,9 @@ public class LevelEditor extends Application{
     }
 
 
+    /*
+     * Generates or destroys brick object in the clicked grid
+     */
     private void handleMouseClick(MouseEvent e, GraphicsContext gc) {
         int x = (int) (e.getX() / TILE_SIZE) * TILE_SIZE;
         int y = (int) (e.getY() / TILE_SIZE) * TILE_SIZE;
@@ -114,6 +117,9 @@ public class LevelEditor extends Application{
         }
     }
 
+    /*
+     * Draws all the bricks
+     */
     private void drawBricks(GraphicsContext gc) {
         for (Brick brick : bricks) {
             brick.draw(gc);
