@@ -16,7 +16,7 @@ public class Paddle {
     private double deceleration;
 
     Paddle(Image sprite, double init_width, double init_height, double init_x, double init_y){
-        x = init_x;
+        x = 0;
         y = init_y;
         width = init_width;
         height = init_height;
