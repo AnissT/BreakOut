@@ -8,16 +8,18 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
+import Sprite.NormalBrick;
 /*
  *@author Zhang Wenxiang
  */
+import Sprite.*;
 
 public class LevelEditor extends Application{
 
     private static final int TILE_SIZE = 50;
     //number of tiles at width and height
-    private static final int GRID_WIDTH = 25;
-    private static final int GRID_HEIGHT = 25;
+    private static final int GRID_WIDTH = 10;
+    private static final int GRID_HEIGHT = 10;
 
 
     @Override
@@ -28,7 +30,12 @@ public class LevelEditor extends Application{
         Canvas canvas = new Canvas(GRID_WIDTH * TILE_SIZE, GRID_HEIGHT * TILE_SIZE);
         GraphicsContext gc = canvas.getGraphicsContext2D(); 
 
+        NormalBrick brick1 = new NormalBrick(TILE_SIZE, TILE_SIZE, TILE_SIZE, TILE_SIZE);
+
+    
+        
         drawGrid(gc);
+        brick1.draw(gc);
 
         root.setCenter(canvas);
 

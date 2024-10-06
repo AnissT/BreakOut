@@ -181,6 +181,7 @@ public abstract class Sprite {
     public void setImage(String imagePath) {
         try {
             // Load the image from the provided path
+            System.out.println("Loading image from: " + getClass().getResource(imagePath));
             this.image = new Image(getClass().getResource(imagePath).toExternalForm());
         } catch (NullPointerException e) {
             System.out.println("Image path not found: " + imagePath);
