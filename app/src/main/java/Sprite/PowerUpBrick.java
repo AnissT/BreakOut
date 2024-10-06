@@ -6,7 +6,7 @@ public class PowerUpBrick extends Brick{
 
     private final String imagePath = "/Sprite/PowerUpBrick.png";
 
-    public int health = 2;
+    public int health = 1;
 
 
     public PowerUpBrick(double x, double y, double height, double width) {
