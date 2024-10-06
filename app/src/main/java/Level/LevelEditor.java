@@ -10,7 +10,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-import Sprite.NormalBrick;
+import java.util.List;
+import java.util.ArrayList;
+
 /*
  *@author Zhang Wenxiang
  */
@@ -23,23 +25,26 @@ public class LevelEditor extends Application{
     private static final int GRID_WIDTH = 10;
     private static final int GRID_HEIGHT = 10;
 
+    public List<Brick> bricks = new ArrayList<>();
+
 
     @Override
     public void start(Stage primaryStage) throws Exception {
         
+        NormalBrick brick1 = new NormalBrick(TILE_SIZE, TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        bricks.add(brick1);
+
         BorderPane root = new BorderPane();
 
         Canvas canvas = new Canvas(GRID_WIDTH * TILE_SIZE, GRID_HEIGHT * TILE_SIZE);
         GraphicsContext gc = canvas.getGraphicsContext2D(); 
 
-        NormalBrick brick1 = new NormalBrick(TILE_SIZE, TILE_SIZE, TILE_SIZE, TILE_SIZE);
-
     
         
         drawGrid(gc);
-        brick1.draw(gc);
+        drawBricks(gc);
 
-         VBox sideMenu = new VBox();
+        VBox sideMenu = new VBox();
         Button saveButton = new Button("Save Level");
         saveButton.setOnAction(e -> saveLevel());
 
@@ -75,7 +80,12 @@ public class LevelEditor extends Application{
         for (int i = 0; i <= GRID_HEIGHT; i++) {
             gc.strokeLine(0, i * TILE_SIZE, GRID_WIDTH * TILE_SIZE, i * TILE_SIZE);
         }
+    }
 
+    private void drawBricks(GraphicsContext gc) {
+        for (Brick brick : bricks) {
+            brick.draw(gc);
+        }
     }
 
     public void loadLevel(GraphicsContext gc) {
@@ -87,6 +97,7 @@ public class LevelEditor extends Application{
     }
 
     public static void main(String[] args){
+        
         launch(args);
     }
     
