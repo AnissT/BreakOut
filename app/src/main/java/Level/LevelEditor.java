@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
@@ -27,6 +28,8 @@ public class LevelEditor extends Application{
     private static final int GRID_HEIGHT = 10;
 
     public List<Brick> bricks = new ArrayList<>();
+    //current selected brick type, normal brick by default
+    private String selectedBrickType = "StrongBrick"; 
 
 
     @Override
@@ -35,6 +38,9 @@ public class LevelEditor extends Application{
         NormalBrick brick1 = new NormalBrick(TILE_SIZE, TILE_SIZE, TILE_SIZE, TILE_SIZE);
         bricks.add(brick1);
 
+        /*
+         * Set ups
+         */
         BorderPane root = new BorderPane();
 
         Canvas canvas = new Canvas(GRID_WIDTH * TILE_SIZE, GRID_HEIGHT * TILE_SIZE);
@@ -45,6 +51,17 @@ public class LevelEditor extends Application{
 
         canvas.addEventHandler(MouseEvent.MOUSE_CLICKED, e -> handleMouseClick(e, gc));
 
+        /*
+         * creares a brick type selector
+         */
+        ComboBox<String> brickTypeSelector = new ComboBox<>();
+        brickTypeSelector.getItems().addAll("NormalBrick", "StrongBrick"); 
+        brickTypeSelector.setValue("NormalBrick"); // default choice
+        brickTypeSelector.setOnAction(e -> selectedBrickType = brickTypeSelector.getValue());
+
+        /*
+         * creates a sideMenu
+         */
         VBox sideMenu = new VBox();
         Button saveButton = new Button("Save Level");
         saveButton.setOnAction(e -> saveLevel());
@@ -55,12 +72,13 @@ public class LevelEditor extends Application{
         Button clearButton = new Button("Clear Level");
         clearButton.setOnAction(e -> clearLevel(gc));
 
-        sideMenu.getChildren().addAll(saveButton, loadButton, clearButton);
+        sideMenu.getChildren().addAll(brickTypeSelector, saveButton, loadButton, clearButton);
 
+        /*
+         * organizes the sidebar and the canvas
+         */
         root.setCenter(canvas);
         root.setRight(sideMenu);
-
-        root.setCenter(canvas);
 
         Scene scene = new Scene(root);
         primaryStage.setScene(scene);
@@ -91,7 +109,19 @@ public class LevelEditor extends Application{
         if (brickExists) {
             bricks.remove(clickedBrick);
         } else {
-            NormalBrick newBrick = new NormalBrick(x, y, TILE_SIZE, TILE_SIZE);
+            Brick newBrick;
+            switch (selectedBrickType) {
+                case "NormalBrick":
+                    newBrick = new NormalBrick(x, y, TILE_SIZE, TILE_SIZE);
+                    break;
+                case "StrongBrick":
+                    newBrick = new StrongBrick(x, y, TILE_SIZE, TILE_SIZE);
+                    break;
+                default:
+                    newBrick = new NormalBrick(x, y, TILE_SIZE, TILE_SIZE);
+                    break;
+            }
+
             bricks.add(newBrick);
         }
     

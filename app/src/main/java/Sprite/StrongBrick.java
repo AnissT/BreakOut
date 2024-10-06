@@ -4,6 +4,9 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class StrongBrick extends NormalBrick{
 
+    /*
+     * Apparently, strong bricks have more health
+     */
     public int health = 2;
 
     private String imagePath = "/Sprite/StrongBrick.png";
