@@ -29,14 +29,11 @@ public class LevelEditor extends Application{
 
     public List<Brick> bricks = new ArrayList<>();
     //current selected brick type, normal brick by default
-    private String selectedBrickType = "StrongBrick"; 
+    private String selectedBrickType = "NormalBrick"; 
 
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        
-        NormalBrick brick1 = new NormalBrick(TILE_SIZE, TILE_SIZE, TILE_SIZE, TILE_SIZE);
-        bricks.add(brick1);
 
         /*
          * Set ups
@@ -55,7 +52,7 @@ public class LevelEditor extends Application{
          * creares a brick type selector
          */
         ComboBox<String> brickTypeSelector = new ComboBox<>();
-        brickTypeSelector.getItems().addAll("NormalBrick", "StrongBrick"); 
+        brickTypeSelector.getItems().addAll("NormalBrick", "StrongBrick", "PowerUpBrick"); 
         brickTypeSelector.setValue("NormalBrick"); // default choice
         brickTypeSelector.setOnAction(e -> selectedBrickType = brickTypeSelector.getValue());
 
@@ -116,6 +113,9 @@ public class LevelEditor extends Application{
                     break;
                 case "StrongBrick":
                     newBrick = new StrongBrick(x, y, TILE_SIZE, TILE_SIZE);
+                    break;
+                case "PowerUpBrick":
+                    newBrick = new PowerUpBrick(x, y, TILE_SIZE, TILE_SIZE);
                     break;
                 default:
                     newBrick = new NormalBrick(x, y, TILE_SIZE, TILE_SIZE);
