@@ -22,10 +22,11 @@ import Sprite.*;
 
 public class LevelEditor extends Application{
 
-    private static final int TILE_SIZE = 50;
+    private static final int TILE_WIDTH = 50;
+    private static final int TILE_HEIGHT = 25;
     //number of tiles at width and height
     private static final int GRID_WIDTH = 10;
-    private static final int GRID_HEIGHT = 10;
+    private static final int GRID_HEIGHT = 20;
 
     public List<Brick> bricks = new ArrayList<>();
     //current selected brick type, normal brick by default
@@ -40,7 +41,7 @@ public class LevelEditor extends Application{
          */
         BorderPane root = new BorderPane();
 
-        Canvas canvas = new Canvas(GRID_WIDTH * TILE_SIZE, GRID_HEIGHT * TILE_SIZE);
+        Canvas canvas = new Canvas(GRID_WIDTH * TILE_WIDTH, GRID_HEIGHT * TILE_HEIGHT);
         GraphicsContext gc = canvas.getGraphicsContext2D(); 
 
         drawGrid(gc);
@@ -89,8 +90,8 @@ public class LevelEditor extends Application{
      * Generates or destroys brick object in the clicked grid
      */
     private void handleMouseClick(MouseEvent e, GraphicsContext gc) {
-        int x = (int) (e.getX() / TILE_SIZE) * TILE_SIZE;
-        int y = (int) (e.getY() / TILE_SIZE) * TILE_SIZE;
+        int x = (int) (e.getX() / TILE_WIDTH) * TILE_WIDTH;
+        int y = (int) (e.getY() / TILE_HEIGHT) * TILE_HEIGHT;
     
         boolean brickExists = false;
         Brick clickedBrick = null;
@@ -109,16 +110,16 @@ public class LevelEditor extends Application{
             Brick newBrick;
             switch (selectedBrickType) {
                 case "NormalBrick":
-                    newBrick = new NormalBrick(x, y, TILE_SIZE, TILE_SIZE);
+                    newBrick = new NormalBrick(x, y, TILE_WIDTH, TILE_HEIGHT);
                     break;
                 case "StrongBrick":
-                    newBrick = new StrongBrick(x, y, TILE_SIZE, TILE_SIZE);
+                    newBrick = new StrongBrick(x, y, TILE_WIDTH, TILE_HEIGHT);
                     break;
                 case "PowerUpBrick":
-                    newBrick = new PowerUpBrick(x, y, TILE_SIZE, TILE_SIZE);
+                    newBrick = new PowerUpBrick(x, y, TILE_WIDTH, TILE_HEIGHT);
                     break;
                 default:
-                    newBrick = new NormalBrick(x, y, TILE_SIZE, TILE_SIZE);
+                    newBrick = new NormalBrick(x, y, TILE_WIDTH, TILE_HEIGHT);
                     break;
             }
 
@@ -135,15 +136,15 @@ public class LevelEditor extends Application{
      */
     private void drawGrid(GraphicsContext gc) {
 
-        gc.clearRect(0, 0, GRID_WIDTH * TILE_SIZE, GRID_HEIGHT * TILE_SIZE);
+        gc.clearRect(0, 0, GRID_WIDTH * TILE_WIDTH, GRID_HEIGHT * TILE_HEIGHT);
         gc.setStroke(Color.BLACK);
         gc.setLineWidth(1);
 
         for (int i = 0; i <= GRID_WIDTH; i++) {
-            gc.strokeLine(i * TILE_SIZE, 0, i * TILE_SIZE, GRID_HEIGHT * TILE_SIZE);
+            gc.strokeLine(i * TILE_WIDTH, 0, i * TILE_WIDTH, GRID_HEIGHT * TILE_HEIGHT);
         }
         for (int i = 0; i <= GRID_HEIGHT; i++) {
-            gc.strokeLine(0, i * TILE_SIZE, GRID_WIDTH * TILE_SIZE, i * TILE_SIZE);
+            gc.strokeLine(0, i * TILE_HEIGHT, GRID_WIDTH * TILE_WIDTH, i * TILE_HEIGHT);
         }
     }
 
