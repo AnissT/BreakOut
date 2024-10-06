@@ -1,5 +1,7 @@
 package Sprite;
 
+import javafx.scene.image.Image;
+
 public class PowerUpBrick extends Brick{
 
     private final String imagePath = "/Sprite/PowerUpBrick.png";
@@ -12,6 +14,13 @@ public class PowerUpBrick extends Brick{
         super.setImage(this.imagePath);
         System.out.println("Image dimensions: width = " + this.image.getWidth() + ", height = " + this.image.getHeight());
 
+    }
+
+    /*
+     * contructor primarily used in tests
+     */
+    public PowerUpBrick(Image image, double x, double y, double height, double width) {
+        super(image, x, y, height, width);
     }
     
 }

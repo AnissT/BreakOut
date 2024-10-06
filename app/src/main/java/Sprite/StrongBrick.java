@@ -1,6 +1,7 @@
 package Sprite;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 
 public class StrongBrick extends Brick{
 
@@ -19,6 +20,14 @@ public class StrongBrick extends Brick{
         System.out.println("Image dimensions: width = " + this.image.getWidth() + ", height = " + this.image.getHeight());
 
     }
+
+    /*
+     * contructor primarily used in tests
+     */
+    public StrongBrick(Image image, double x, double y, double height, double width) {
+        super(image, x, y, height, width);
+    }
+
 
 
     

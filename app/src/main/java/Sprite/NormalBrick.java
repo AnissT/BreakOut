@@ -15,25 +15,17 @@ public class NormalBrick extends Brick{
 
     private final String imagePath = "/Sprite/NormalBrick.png";
 
-
     public NormalBrick(double x, double y, double height, double width) {
         super(null, x, y, height, width);
         super.setImage(this.imagePath);
         System.out.println("Image dimensions: width = " + this.image.getWidth() + ", height = " + this.image.getHeight());
-
     }
 
-    @Override
-    public void draw(GraphicsContext gc) {
-        if (!this.isBroken()) {
-            System.out.println("Drawing");
-            gc.drawImage(this.image, x, y, width, height);
-        } 
-    }
-
-    @Override
-    public void destroy() {
-        this.isBroken = true;
+    /*
+     * contructor primarily used in tests
+     */
+    public NormalBrick(Image image, double x, double y, double height, double width) {
+        super(image, x, y, height, width);
     }
 
     
