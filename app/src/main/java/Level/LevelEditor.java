@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -39,10 +40,10 @@ public class LevelEditor extends Application{
         Canvas canvas = new Canvas(GRID_WIDTH * TILE_SIZE, GRID_HEIGHT * TILE_SIZE);
         GraphicsContext gc = canvas.getGraphicsContext2D(); 
 
-    
-        
         drawGrid(gc);
         drawBricks(gc);
+
+        canvas.addEventHandler(MouseEvent.MOUSE_CLICKED, e -> handleMouseClick(e, gc));
 
         VBox sideMenu = new VBox();
         Button saveButton = new Button("Save Level");
@@ -63,6 +64,33 @@ public class LevelEditor extends Application{
 
         primaryStage.setTitle("Level Editor");
         primaryStage.show();
+    }
+
+    private void handleMouseClick(MouseEvent e, GraphicsContext gc) {
+        int x = (int) (e.getX() / TILE_SIZE) * TILE_SIZE;
+        int y = (int) (e.getY() / TILE_SIZE) * TILE_SIZE;
+    
+        boolean brickExists = false;
+        Brick clickedBrick = null;
+    
+        for (Brick brick : bricks) {
+            if (brick.getX() == x && brick.getY() == y) {
+                brickExists = true;
+                clickedBrick = brick;
+                break;
+            }
+        }
+    
+        if (brickExists) {
+            bricks.remove(clickedBrick);
+        } else {
+            NormalBrick newBrick = new NormalBrick(x, y, TILE_SIZE, TILE_SIZE);
+            bricks.add(newBrick);
+        }
+    
+        
+        drawGrid(gc);
+        drawBricks(gc);
     }
 
     /*
@@ -90,10 +118,12 @@ public class LevelEditor extends Application{
 
     public void loadLevel(GraphicsContext gc) {
         //TODO: implement the function
+        System.out.println("Loading level");
     }
 
     public void saveLevel() {
-        //TODO: implement the function
+        //TODO: implement the function\
+        System.out.println("Saving Level");
     }
 
     public static void main(String[] args){
