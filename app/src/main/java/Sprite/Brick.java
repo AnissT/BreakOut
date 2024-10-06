@@ -9,7 +9,7 @@ import javafx.scene.image.Image;
 abstract class Brick extends Sprite{
     
     //denotes how many times can the Brick still get hit
-    private int health;
+    protected int health;
     //denotes if the brick is broken(should be painted)
     protected boolean isBroken;
 
