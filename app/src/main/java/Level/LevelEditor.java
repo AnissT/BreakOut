@@ -4,7 +4,9 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -37,6 +39,18 @@ public class LevelEditor extends Application{
         drawGrid(gc);
         brick1.draw(gc);
 
+         VBox sideMenu = new VBox();
+        Button saveButton = new Button("Save Level");
+        saveButton.setOnAction(e -> saveLevel());
+
+        Button loadButton = new Button("Load Level");
+        loadButton.setOnAction(e -> loadLevel(gc));
+
+        sideMenu.getChildren().addAll(saveButton, loadButton);
+
+        root.setCenter(canvas);
+        root.setRight(sideMenu);
+
         root.setCenter(canvas);
 
         Scene scene = new Scene(root);
@@ -62,6 +76,14 @@ public class LevelEditor extends Application{
             gc.strokeLine(0, i * TILE_SIZE, GRID_WIDTH * TILE_SIZE, i * TILE_SIZE);
         }
 
+    }
+
+    public void loadLevel(GraphicsContext gc) {
+        //TODO: implement the function
+    }
+
+    public void saveLevel() {
+        //TODO: implement the function
     }
 
     public static void main(String[] args){
