@@ -5,6 +5,10 @@ import org.checkerframework.checker.units.qual.s;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+/*
+ * @author Zhang Wenxiang
+ */
+
 public class NormalBrick extends Brick{
 
     public static int health = 1;

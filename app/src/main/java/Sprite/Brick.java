@@ -2,6 +2,10 @@ package Sprite;
 
 import javafx.scene.image.Image;
 
+/*
+ * @author Zhang Wenxiang
+ */
+
 abstract class Brick extends Sprite{
     
     //denotes how many times can the Brick still get hit
