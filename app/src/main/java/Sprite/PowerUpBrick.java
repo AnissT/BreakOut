@@ -23,4 +23,9 @@ public class PowerUpBrick extends Brick{
         super(image, x, y, height, width);
     }
     
+    @Override
+    public void destroy(){
+        super.destroy();
+        //TODO : drop power ups when destroyed
+    }
 }
