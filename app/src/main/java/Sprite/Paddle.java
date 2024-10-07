@@ -48,6 +48,4 @@ public class Paddle extends Sprite{
     public void destroy() {
         
     }
-
-
 }
