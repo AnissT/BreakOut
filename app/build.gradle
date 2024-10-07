@@ -47,8 +47,17 @@ tasks.named('test') {
     }
 }
 
+sourceSets {
+    main {
+        resources {
+            srcDir 'src/resources'  
+        }
+    }
+}
+
+
 application {
     // Define the main class for the application.
-    mainClass = 'org.example.App'
+    mainClass = 'Level.LevelEditor'
 }
 
