@@ -5,28 +5,27 @@ import org.checkerframework.checker.units.qual.s;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+/*
+ * @author Zhang Wenxiang
+ */
+
 public class NormalBrick extends Brick{
 
-    public static int health = 1;
+    public int health = 1;
 
-    private boolean isBroken = false;
+    private final String imagePath = "/Sprite/NormalBrick.png";
 
+    public NormalBrick(double x, double y, double height, double width) {
+        super(null, x, y, height, width);
+        super.setImage(this.imagePath);
+        System.out.println("Image dimensions: width = " + this.image.getWidth() + ", height = " + this.image.getHeight());
+    }
+
+    /*
+     * contructor primarily used in tests
+     */
     public NormalBrick(Image image, double x, double y, double height, double width) {
         super(image, x, y, height, width);
-    }
-
-    @Override
-    public void draw(GraphicsContext gc) {
-        if (!this.isBroken) {
-            gc.drawImage(image, x, y, width, height);
-        } else {
-            return;
-        }
-    }
-
-    @Override
-    public void destroy() {
-        this.isBroken = true;
     }
 
     
