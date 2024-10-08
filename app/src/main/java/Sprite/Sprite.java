@@ -3,7 +3,7 @@ package Sprite;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.GamePanel;
+import panels.GamePanel;
 
 /**
  * Abstract class representing a sprite with an image and position,
