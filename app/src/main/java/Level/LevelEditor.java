@@ -11,9 +11,11 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.util.List;
+import java.io.File;
 import java.util.ArrayList;
 
 
@@ -38,8 +40,10 @@ public class LevelEditor extends Application{
     //current selected brick type, normal brick by default
     private String selectedBrickType = "NormalBrick"; 
 
+    //allows users to give a name to the level files
+    //allows users to search a level from the level files
     TextField fileNameInput;
-    
+    FileChooser fileChooser;
     @Override
     public void start(Stage primaryStage) throws Exception {
 
@@ -72,11 +76,18 @@ public class LevelEditor extends Application{
         /*
          * components in the frame
          */
-        
+
+        fileChooser = new FileChooser();
+        fileChooser.setTitle("Open Level File");
+            fileChooser.getExtensionFilters().addAll(
+                    new FileChooser.ExtensionFilter("JSON Files", "*.json")
+            );
+            fileChooser.setInitialDirectory(new File(LevelData.LEVEL_PATH));
+
+
         fileNameInput = new TextField();
         fileNameInput.setPromptText("Enter file name...");
-
-
+        
         Button saveButton = new Button("Save Level");
         saveButton.setOnAction(e -> saveLevel());
 
@@ -192,10 +203,11 @@ public class LevelEditor extends Application{
 
         System.out.println(fileName);
         if (!fileName.isEmpty()) {
-            System.out.println("Saving Level" + fileName);
             levelData.saveLevel(fileName); 
             System.out.println("Saved Level" + fileName);
         } else {
+
+            //TODO : change this log into a warning window or something
             System.out.println("Please enter a valid file name.");
         }
 
