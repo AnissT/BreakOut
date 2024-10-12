@@ -92,7 +92,7 @@ public class LevelEditor extends Application{
         saveButton.setOnAction(e -> saveLevel());
 
         Button loadButton = new Button("Load Level");
-        loadButton.setOnAction(e -> loadLevel(gc));
+        loadButton.setOnAction(e -> loadLevel(gc, primaryStage));
 
         Button clearButton = new Button("Clear Level");
         clearButton.setOnAction(e -> clearLevel(gc));
@@ -188,8 +188,18 @@ public class LevelEditor extends Application{
      * 
      * imports a level
      */
-    public void loadLevel(GraphicsContext gc) {
-        //TODO: implement the function
+    public void loadLevel(GraphicsContext gc, Stage primaryStage) {
+        
+        File selectedFile = fileChooser.showOpenDialog(primaryStage);
+            if (selectedFile != null) {
+                String filePath = selectedFile.getAbsolutePath();
+                levelData.loadLevel(filePath);  // 使用选中的文件路径加载关卡
+                drawGrid(gc);  // 加载后重新绘制网格和砖块
+                drawBricks(gc);
+            } else {
+                System.out.println("No file selected.");
+            }
+
         System.out.println("Loading level");
     }
 

@@ -96,6 +96,8 @@ public class LevelData {
         }
     }
 
+    
+
     /**
      * Converts BrickInfo to actual Brick object.
      *
