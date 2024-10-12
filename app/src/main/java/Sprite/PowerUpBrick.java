@@ -2,6 +2,10 @@ package Sprite;
 
 import javafx.scene.image.Image;
 
+/**
+ * @author Zhang Wenxiang
+ */
+
 public class PowerUpBrick extends Brick{
 
     private final String imagePath = "/Sprite/PowerUpBrick.png";
