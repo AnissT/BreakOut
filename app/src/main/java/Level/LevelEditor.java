@@ -6,6 +6,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
@@ -15,10 +16,12 @@ import javafx.stage.Stage;
 import java.util.List;
 import java.util.ArrayList;
 
+
+import Sprite.*;
+
 /**
  *@author Zhang Wenxiang
  */
-import Sprite.*;
 
 public class LevelEditor extends Application{
 
@@ -35,7 +38,8 @@ public class LevelEditor extends Application{
     //current selected brick type, normal brick by default
     private String selectedBrickType = "NormalBrick"; 
 
-
+    TextField fileNameInput;
+    
     @Override
     public void start(Stage primaryStage) throws Exception {
 
@@ -64,6 +68,15 @@ public class LevelEditor extends Application{
          * creates a sideMenu
          */
         VBox sideMenu = new VBox();
+
+        /*
+         * components in the frame
+         */
+        
+        fileNameInput = new TextField();
+        fileNameInput.setPromptText("Enter file name...");
+
+
         Button saveButton = new Button("Save Level");
         saveButton.setOnAction(e -> saveLevel());
 
@@ -73,7 +86,7 @@ public class LevelEditor extends Application{
         Button clearButton = new Button("Clear Level");
         clearButton.setOnAction(e -> clearLevel(gc));
 
-        sideMenu.getChildren().addAll(brickTypeSelector, saveButton, loadButton, clearButton);
+        sideMenu.getChildren().addAll(brickTypeSelector, fileNameInput, saveButton, loadButton, clearButton);
 
         /*
          * organizes the sidebar and the canvas
@@ -89,7 +102,7 @@ public class LevelEditor extends Application{
     }
 
 
-    /*
+    /**
      * Generates or destroys brick object in the clicked grid
      */
     private void handleMouseClick(MouseEvent e, GraphicsContext gc) {
@@ -134,7 +147,7 @@ public class LevelEditor extends Application{
         drawBricks(gc);
     }
 
-    /*
+    /**
      * Draws the grid in the editor
      */
     private void drawGrid(GraphicsContext gc) {
@@ -151,7 +164,7 @@ public class LevelEditor extends Application{
         }
     }
 
-    /*
+    /**
      * Draws all the bricks
      */
     private void drawBricks(GraphicsContext gc) {
@@ -160,7 +173,7 @@ public class LevelEditor extends Application{
         }
     }
     
-    /*
+    /**
      * 
      * imports a level
      */
@@ -169,15 +182,27 @@ public class LevelEditor extends Application{
         System.out.println("Loading level");
     }
 
-    /*
+    /**
      * saves current design of the level
      */
     public void saveLevel() {
-        //TODO: implement the function\
-        System.out.println("Saving Level");
+        System.out.println(bricks);
+
+        String fileName = fileNameInput.getText().trim();
+
+        System.out.println(fileName);
+        if (!fileName.isEmpty()) {
+            System.out.println("Saving Level" + fileName);
+            levelData.saveLevel(fileName); 
+            System.out.println("Saved Level" + fileName);
+        } else {
+            System.out.println("Please enter a valid file name.");
+        }
+
+        System.out.println("Saving Level" + fileName);
     }
 
-    /*
+    /**
      * clears all bricks in current level
      */
     private void clearLevel(GraphicsContext gc) {

@@ -17,7 +17,8 @@ import Sprite.Brick;
 
 public class LevelData {
     
-    public static final String LEVEL_PATH = "app/src/resources/levels/";
+    //public static final String LEVEL_PATH = "app/src/resources/levels/";
+    public static final String LEVEL_PATH = "D:\\CodePrac\\upcite\\pre-pro\\casse-briques\\app\\src\\resources\\levels\\";
 
     private List<Brick> bricks;
 
