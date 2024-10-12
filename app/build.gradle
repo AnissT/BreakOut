@@ -47,6 +47,14 @@ tasks.named('test') {
     }
 }
 
+sourceSets {
+    main {
+        resources {
+            srcDir 'src/resources'  
+        }
+    }
+}
+
 application {
     // Define the main class for the application.
     //mainClass = 'GameScene'
