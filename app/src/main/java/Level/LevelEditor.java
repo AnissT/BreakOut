@@ -193,8 +193,9 @@ public class LevelEditor extends Application{
         File selectedFile = fileChooser.showOpenDialog(primaryStage);
             if (selectedFile != null) {
                 String filePath = selectedFile.getAbsolutePath();
-                levelData.loadLevel(filePath);  // 使用选中的文件路径加载关卡
-                drawGrid(gc);  // 加载后重新绘制网格和砖块
+                levelData.loadLevel(filePath);  
+                
+                drawGrid(gc); 
                 drawBricks(gc);
             } else {
                 System.out.println("No file selected.");
@@ -214,14 +215,14 @@ public class LevelEditor extends Application{
         System.out.println(fileName);
         if (!fileName.isEmpty()) {
             levelData.saveLevel(fileName); 
-            System.out.println("Saved Level" + fileName);
+            System.out.println("Saved Level " + fileName);
         } else {
 
             //TODO : change this log into a warning window or something
             System.out.println("Please enter a valid file name.");
         }
 
-        System.out.println("Saving Level" + fileName);
+        System.out.println("Saving Level " + fileName);
     }
 
     /**

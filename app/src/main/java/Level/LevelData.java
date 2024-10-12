@@ -71,9 +71,10 @@ public class LevelData {
      *
      * @param fileName The filePath of the level data.
      */
-    public void loadLevel(String fileName) {
+    public void loadLevel(String filePath) {
         try {
-            String filePath = fileNameToPath(fileName);
+            
+            //String filePath = fileNameToPath(fileName);
 
             String json = new String(Files.readAllBytes(Paths.get(filePath)));
             Gson gson = new Gson();
