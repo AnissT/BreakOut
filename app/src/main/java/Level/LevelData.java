@@ -11,12 +11,14 @@ import com.google.gson.Gson;
 
 import Sprite.Brick;
 
-/*
+/**
  * @author Zhang Wenxiang
  */
 
 public class LevelData {
     
+    public static final String LEVEL_PATH = "app/src/resources/levels/";
+
     private List<Brick> bricks;
 
     /**
@@ -38,9 +40,12 @@ public class LevelData {
      *
      * @param filePath The file path to save the level data.
      */
-    public void saveLevel(String filePath) {
+    public void saveLevel(String fileName) {
+        String filePath = fileNameToPath(fileName);
+
         Gson gson = new Gson();
         String json = gson.toJson(bricks);  // Serialize bricks to JSON
+
         try {
             Files.write(Paths.get(filePath), json.getBytes());
             System.out.println("Level saved to " + filePath);
@@ -53,10 +58,12 @@ public class LevelData {
     /**
      * Loads current level's data from a JSON file.
      * 
-     * @param filePath The filePath to save the level data.
+     * @param fileName The filePath of the level data.
      */
-    public void loadLevel(String filePath) {
+    public void loadLevel(String fileName) {
         try {
+            String filePath = fileNameToPath(fileName);
+
             String json = new String(Files.readAllBytes(Paths.get(filePath)));
             Gson gson = new Gson();
 
@@ -68,4 +75,12 @@ public class LevelData {
         }
     }
 
+    /**
+     * 
+     * @param fileName name of Level file
+     * @return  relative path of level file
+     */
+    private String fileNameToPath(String fileName) {
+        return LEVEL_PATH + fileName + ".json";
+    }
 }

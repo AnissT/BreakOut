@@ -15,7 +15,7 @@ import javafx.stage.Stage;
 import java.util.List;
 import java.util.ArrayList;
 
-/*
+/**
  *@author Zhang Wenxiang
  */
 import Sprite.*;
@@ -29,6 +29,9 @@ public class LevelEditor extends Application{
     private static final int GRID_HEIGHT = 20;
 
     public List<Brick> bricks = new ArrayList<>();
+    
+    private LevelData levelData = new LevelData(bricks); 
+
     //current selected brick type, normal brick by default
     private String selectedBrickType = "NormalBrick"; 
 
