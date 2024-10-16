@@ -1,28 +1,31 @@
 package panels;
 
+import javafx.scene.Node;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.*;
+
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
 public class SuperClassPanel extends BorderPane {
     protected Image background;
 
-    public SuperClassPanel(Image image) {
+    public SuperClassPanel(Image image, String id) {
+        this.getStylesheets().add("/css/Panel.css");
         this.background = image;
-        this.setStyle("-fx-background-image: url('" + background.getUrl() + "'); " +
-                "-fx-background-repeat: no-repeat;" +
-                "-fx-background-position: center;" +
-                "-fx-background-size: cover;");
+        this.setId(id);
+        this.setOnKeyPressed(event -> {
+            int res = Keypressed(event);
+            if (res == 2) {
+                changePanel(new GamePanel());
+            }
+        });
 
-        this.setOnKeyPressed(event -> Keypressed(event));
-        System.out.println(background.toString());
     }
 
     public void changePanel(BorderPane newPane) {
@@ -34,9 +37,14 @@ public class SuperClassPanel extends BorderPane {
     public int Keypressed(KeyEvent event) {
         if (event.getCode() == KeyCode.RIGHT)
             return 1;
-        if (event.getCode() == KeyCode.LEFT)
+        else if (event.getCode() == KeyCode.LEFT)
             return -1;
+        else if (event.getCode() == KeyCode.ENTER)
+            return 2;
         return 0;
+    }
 
+    public void setBackground(Image background) {
+        this.background = background;
     }
 }

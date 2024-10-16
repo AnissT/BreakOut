@@ -1,0 +1,87 @@
+/*Code pour le WelcomePanel*/
+#Welcome {
+    -fx-background-image: url("/graphics/WelcomeImage.jpeg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+
+}
+
+
+/*code pour le style de game panel*/
+#GamePanel {
+    -fx-background-image: url("/graphics/GameImage.jpeg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+/*code pour le style de GameOverPanel*/
+#GameOver {
+    -fx-background-image: url("/graphics/GameOverImage.jpeg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+
+}
+
+
+#Start_the_game {
+    -fx-background-color: black;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-font-size: 20;
+
+}
+
+/*code pour le style de text game over */
+#GameOver {
+    -fx-fill: red;
+    -fx-font-family: Verdana;
+    -fx-max-width: auto;
+    -fx-font-size: 100;
+    -fx-font-weight: bold;
+}
+
+/*code pour le style du buton restart*/
+#Restart {
+    -fx-text-fill: white;
+    -fx-font-family: Verdana;
+    -fx-font-weight: bold;
+    -fx-background-color: black;
+    -fx-font-size: 30;
+    -fx-border-radius: 10px;
+    -fx-border-color: white;
+}
+
+/*le code pour le style du paneau winner */
+#WinnerPanel {
+    -fx-background-image: url("/graphics/WinnerImage.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+/*code pour le  style de texte Youwin*/
+#YouWin,
+#Score {
+    -fx-font-size: 100;
+    -fx-font-weight: bold;
+    -fx-font-family: Verdana, Geneva, Tahoma, sans-serif;
+    -fx-fill: black;
+}
+
+#Score {
+    -fx-font-size: 50;
+}
+
+#NextLevel {
+    -fx-text-fill: white;
+    -fx-font-family: Verdana;
+    -fx-font-weight: bold;
+    -fx-background-color: black;
+    -fx-font-size: 30;
+    -fx-border-radius: 10px;
+    -fx-border-color: white;
+
+}
