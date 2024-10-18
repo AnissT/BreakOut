@@ -4,6 +4,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import panels.GamePanel;
+import javafx.scene.Node;
 
 /**
  * Abstract class representing a sprite with an image and position,
@@ -13,7 +14,7 @@ import panels.GamePanel;
  * 
  * @author Zhang Wenxiang
  */
-public abstract class Sprite {
+public abstract class Sprite extends Node {
 
     protected Image image;
     protected double x;
