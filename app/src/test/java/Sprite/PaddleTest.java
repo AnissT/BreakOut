@@ -1,7 +1,6 @@
 package Sprite;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Before;
@@ -77,5 +76,15 @@ public class PaddleTest {
         paddle.decreaseWidth(); //decrease the width of the paddle
         assertTrue(paddle.getWidth() < old_width);
     }
+
+    @Test
+    public void InverseDirectionTest(){
+        double old_x = paddle.x;
+        paddle.setDirection(-1); // set direction to move left
+        paddle.setInverseDirection(true);
+        paddle.moveKeyboard(); // move the paddle to the left but inversed so move to the right
+        assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
+    }
+
 
 }
