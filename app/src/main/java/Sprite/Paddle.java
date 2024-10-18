@@ -4,6 +4,8 @@ package Sprite;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+import panels.GamePanel;
+
 /*
  *@author Roman Radice
 */
@@ -41,8 +43,8 @@ public class Paddle extends Sprite{
 
     private GamePanel gamepanel;
 
-    Paddle(Image image, double x, double y, double width, double height, GamePanel gamepanel){
-        super(image, x, y, height, width, gamepanel);
+    public Paddle(Image image, double x, double y, double width, double height, GamePanel gamepanel){
+        super(image, x, y, width, height, gamepanel);
         this.maxVelocity = startMaxVelocity;
         this.velocity = 0;
         this.direction = 0;
