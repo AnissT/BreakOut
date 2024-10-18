@@ -1,10 +1,8 @@
 package panels;
 
 import javafx.animation.RotateTransition;
-import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
-import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 
@@ -16,19 +14,20 @@ public class WinnerPanel extends SuperClassPanel {
         Text text1 = new Text("Score:");
         text.setId("YouWin");
         text1.setId("Score");
-        VBox vbox = new VBox();
-        RotateTransition rotate = new RotateTransition(Duration.seconds(2), text);
+        RotateTransition rotate = new RotateTransition(Duration.seconds(2), text);// code pour la rotation
         rotate.setByAngle(360);
         rotate.playFrom(Duration.seconds(1));
-        vbox.getChildren().addAll(text, text1);
         Button btn = new Button("Next level");
-        vbox.getChildren().add(btn);
         btn.setId("NextLevel");
-        btn.setOnAction(e -> super.changePanel(new WelcomePanel()));
-        btn.setDefaultButton(true);
-        vbox.setPadding(new Insets(100, 100, 100, 200));
-        vbox.setMargin(text1, new Insets(0, 0, 0, 150));
-        this.setCenter(vbox);
+        btn.setOnAction(e -> this.changePanel(new WelcomePanel()));//si le boutton est cliqué alors on change le paneau
+        this.getChildren().addAll(text, text1, btn);
+        btn.setLayoutX(350);
+        btn.setLayoutY(300);
+        text.setLayoutX(270);
+        text.setLayoutY(200);
+        text1.setLayoutX(300);
+        text1.setLayoutY(250);
+
     }
 
 }
