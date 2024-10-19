@@ -3,6 +3,7 @@ package Level;
 import java.io.IOException;
 import java.nio.file.Paths;
 import java.nio.file.Files;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,9 +19,7 @@ import Sprite.StrongBrick;
  */
 
 public class LevelData {
-    //TODO : figure out the right relative path to put in
-    //public static final String LEVEL_PATH = "app/src/resources/levels/";
-    public static final String LEVEL_PATH = "D:\\CodePrac\\upcite\\pre-pro\\casse-briques\\app\\src\\resources\\levels\\";
+    public static final String LEVEL_PATH = "levels/";
 
     private List<Brick> bricks;
 
@@ -125,4 +124,5 @@ public class LevelData {
     private String fileNameToPath(String fileName) {
         return LEVEL_PATH + fileName + ".json";
     }
+
 }

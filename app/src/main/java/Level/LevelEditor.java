@@ -237,7 +237,8 @@ public class LevelEditor extends Application{
     }
 
     public static void main(String[] args){
-        
+        File file = new File(LevelData.LEVEL_PATH);
+        System.out.println("Levels stored in: " + file.getAbsolutePath());
         launch(args);
     }
     
