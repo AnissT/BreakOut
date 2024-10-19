@@ -48,16 +48,7 @@ tasks.named('test') {
         html.required.set(true)      
     }
 }
-sourceSets {
-    main {
-        java {
-            srcDirs = ['src/main/java']
-        }
-        resources {
-            srcDirs = ['src/main/resources']
-        }
-    }
-}
+
 jar {
     from(sourceSets.main.resources.srcDirs) {
         include '**/*.png', '**/*.css'
