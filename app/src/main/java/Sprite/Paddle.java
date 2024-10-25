@@ -203,11 +203,7 @@ public class Paddle extends Sprite {
     public void moveMouse(double mouseX) {
         this.mouseIsMoving = true;
         this.x = mouseX;
-        if (this.x < 0) {
-            this.x = 0;
-        } else if (this.x > this.gamepanel.getWidth()) {
-            this.x = this.gamepanel.getWidth();
-        }
+        this.setX(mouseX);
     }
 
     /*
