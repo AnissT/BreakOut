@@ -1,6 +1,5 @@
 package panels;
 
-import Sprite.Brick;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -25,6 +24,9 @@ public class SuperClassPanel extends Pane {
             if (res == 2) {
                 changePanel(new GamePanel());
             }
+        });
+        this.setOnKeyReleased(event -> {
+
         });
         this.setFocused(true);
 
@@ -51,7 +53,11 @@ public class SuperClassPanel extends Pane {
             return -1;
         else if (event.getCode() == KeyCode.ENTER)
             return 2;
-        return 1;
+        return 0;
+    }
+
+    public boolean Keyrealeased(KeyEvent event) {
+        return event.getCode() == KeyCode.RIGHT || event.getCode() == KeyCode.LEFT;
     }
 
     /**

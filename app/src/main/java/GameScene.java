@@ -1,12 +1,11 @@
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.stage.Stage;
 import panels.*;
 
 public class GameScene extends Application {
-    private int width = 1000;
+    private int width = 960;
     private int height = 500;
 
     @Override

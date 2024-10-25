@@ -1,6 +1,5 @@
 package panels;
 
-import java.beans.EventHandler;
 import javafx.util.Duration;
 
 import Sprite.Brick;
@@ -12,21 +11,23 @@ import javafx.animation.Timeline;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 
 /* @author Rayane bettouche */
 public class GamePanel extends SuperClassPanel {
-  public Brick[][] gridbrick;
-  Canvas canvas = new Canvas();
-  GraphicsContext gc;
-  public Paddle paddle;
+  private Brick[][] gridbrick;
+  private Canvas canvas = new Canvas();
+  private GraphicsContext gc;
+  private Paddle paddle;
+  int height;
+  int width;
 
   public GamePanel() {
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
-    paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
-        20, this);
     this.canvas.setWidth(1000);
     this.canvas.setHeight(500);
+    paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
+        20, this);
     this.gc = canvas.getGraphicsContext2D();
     this.getChildren().add(canvas);
     gridbrick = fillGridBricks();
@@ -64,9 +65,12 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
-  void updatePane() {
+  private void updatePane() {
+    paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
+        20, this);
+    System.out.println();
     Timeline timeline = new Timeline();
-    KeyFrame keyFrame = new KeyFrame(Duration.millis(100), e -> extracted());
+    KeyFrame keyFrame = new KeyFrame(Duration.millis(10), e -> extracted());
     timeline.setCycleCount(Animation.INDEFINITE);
     timeline.getKeyFrames().add(keyFrame);
     timeline.play();
@@ -76,15 +80,22 @@ public class GamePanel extends SuperClassPanel {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
     fillBrick(gridbrick);
     movePaddle(paddle);
+    paddle.moveKeyboard();
     drawPaddle(paddle);
+
   }
 
-  public void movePaddle(Paddle paddle) {
+  private void movePaddle(Paddle paddle) {
     this.setOnKeyPressed(event -> {
-      System.out.println(Keypressed(event));
-      System.out.println(paddle.getX());
-      System.out.println(paddle.getVelocity());
       paddle.setDirection(Keypressed(event));
+    });
+    this.setOnKeyReleased(event -> {
+      if (this.Keyrealeased(event)) {
+        paddle.setDirection(0);
+      } else {
+        paddle.setDirection(paddle.getDirection());
+      }
+
     });
   }
 }
