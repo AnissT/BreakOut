@@ -53,8 +53,8 @@ public class Paddle extends Sprite{
     }
 
 
-    // TODO add acceleration
-    // TODO add deceleration
+    // TODO add acceleration ?
+    // TODO add deceleration ?
     
     /*
      * Decreases the width of the paddle by a factor defined in decreasePartWidth
@@ -144,7 +144,7 @@ public class Paddle extends Sprite{
     /*
      * Calculates the velocity of the paddle.
      */
-    public void deplacement(){
+    private void deplacement(){
         if (inverseDirection)
             velocity =  maxVelocity * -direction;
         else{
@@ -164,7 +164,7 @@ public class Paddle extends Sprite{
             this.x = 0;
         }
         else if (this.x > this.gamepanel.getWidth()){
-            this.x = this.gamepanel.getWidth();
+            this.x = this.gamepanel.getWidth() - this.width;
         }
     }
 
