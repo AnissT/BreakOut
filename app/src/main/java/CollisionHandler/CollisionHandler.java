@@ -16,7 +16,7 @@ public class CollisionHandler {
      * @param sprite1 any sprite that you want.
      * @param sprite2 any sprite that you want.
      * 
-     * @return true if there bounds are adjacent in the right of them or left.
+     * @return true if there bounds are adjacent in the right of them or left.Rectangle2D ballRect = ball.getBounds();
      */
     static boolean areRectanglesAdjacentHorizontal(Sprite sprite1, Sprite sprite2) {
         Rectangle2D r1 = sprite1.getBoundary();
@@ -82,15 +82,13 @@ public class CollisionHandler {
      * @param paddle The paddle object involved in the collision.
      */
     void HandleBallPaddleCollision(Ball ball, Paddle paddle){
-        Rectangle2D ballRect = ball.getBounds();
-        Rectangle2D paddleRect = paddle.getBounds();
         if(checkCollision(ball, paddle )){
             double relativeIntersectX = (ball.getX() + ball.getDiameter() / 2) - paddle.getX();
             double paddleCenter = paddle.getWidth() / 2;
-            double normalizedRelativeIntersectionX = 2*(relativeIntersectX - paddleCenter) / paddleCenter;
+            double normalizedRelativeIntersectionX = (relativeIntersectX - paddleCenter) / paddleCenter;
 
-            ball.setXVelocity(normalizedRelativeIntersectionX * Math.abs(ball.velocityY));
-            ball.setYVelocity(-ball.velocityY);
+            ball.setXVelocity(normalizedRelativeIntersectionX * Math.abs(ball.getXVelocity()));
+            ball.setYVelocity(-ball.getYVelocity());
         }
     
     }
