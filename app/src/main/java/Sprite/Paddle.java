@@ -175,7 +175,7 @@ public class Paddle extends Sprite {
     /**
      * Sets the x position of the paddle.
      * 
-     * @param x The new x position of the sprite.
+     * @param x The new x position of the paddle.
      */
     @Override
     public void setX(double x) {
