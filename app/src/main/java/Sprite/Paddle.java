@@ -30,7 +30,7 @@ public class Paddle extends Sprite {
     private static double decreaseVelocity = 0.5;
 
     // denotes the initial maximum velocity for the paddle
-    private static double startMaxVelocity = 2;
+    private static double startMaxVelocity = 5;
 
     // denotes the current maximum velocity of the paddle
     private double maxVelocity;
@@ -46,8 +46,6 @@ public class Paddle extends Sprite {
 
     // denotes if the paddle’s movement direction has been inverted
     private boolean inverseDirection;
-
-    private GamePanel gamepanel;
 
     public Paddle(Image image, double x, double y, double width, double height, GamePanel gamepanel) {
         super(image, x, y, width, height, gamepanel);
@@ -164,11 +162,13 @@ public class Paddle extends Sprite {
      * Moves the paddle based on keyboard input, if the mouse is not currently
      * moving.
      */
-    public void moveKeyboard(){
+
+    public void moveKeyboard() {
         if (mouseIsMoving)
             return;
         deplacement();
         this.setX(x + velocity);
+        System.out.println(velocity + " -|- " + x);
     }
 
     /**
@@ -176,17 +176,15 @@ public class Paddle extends Sprite {
      * 
      * @param x The new x position of the paddle.
      */
-    @Override
     public void setX(double x) {
         this.x = x;
         if (this.x < 0) {
             this.x = 0;
         }
-        else if (this.x > this.gamepanel.getWidth()) {
+        else if (this.x > this.gamepanel.getWidth() - this.width) {
             this.x = this.gamepanel.getWidth() - this.width;
         }
     }
-
 
     /*
      * Sets the flag indicating that the mouse has stopped moving.

@@ -48,7 +48,7 @@ public abstract class Sprite {
      * @param y         The initial y position of the sprite.
      * @param gamepanel The game scene that this sprite is part of.
      */
-    public Sprite(Image image, double x, double y, double width, double height) {
+    public Sprite(Image image, double x, double y, double height, double width) {
         this.image = image;
         this.x = x;
         this.y = y;

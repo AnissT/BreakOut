@@ -29,7 +29,7 @@ public class Brick extends Sprite {
     @Override
     public void draw(GraphicsContext gc) {
         if (!this.isBroken()) {
-            System.out.println("Drawing");
+
             gc.drawImage(this.image, x, y, width, height);
         }
     }
