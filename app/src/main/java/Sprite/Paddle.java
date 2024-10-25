@@ -30,6 +30,7 @@ public class Paddle extends Sprite {
     private static double decreaseVelocity = 0.5;
 
     // denotes the initial maximum velocity for the paddle
+
     private static double startMaxVelocity = 2;
 
     // denotes the current maximum velocity of the paddle
@@ -39,10 +40,6 @@ public class Paddle extends Sprite {
     // to the right, negative velocity indicate moving to the left, 0 indicate no
     // movement.
     private double velocity;
-
-    public double getVelocity() {
-        return velocity;
-    }
 
     // denotes the direction in which the paddle is moving, 1 indicate moving to the
     // right, -1 indicate moving to the left, and 0 mean no movement.
@@ -106,7 +103,7 @@ public class Paddle extends Sprite {
      * 
      */
     public void decreaseMaxVelocity() {
-        setMaxVelocity(this.velocity * decreaseVelocity);
+        setMaxVelocity(this.maxVelocity * decreaseVelocity);
     }
 
     /*
@@ -114,7 +111,7 @@ public class Paddle extends Sprite {
      * increaseVelocity.
      */
     public void increaseMaxVelocity() {
-        setMaxVelocity(this.velocity * increaseVelocity);
+        setMaxVelocity(this.maxVelocity * increaseVelocity);
     }
 
     /*
@@ -172,12 +169,10 @@ public class Paddle extends Sprite {
      */
 
     public void moveKeyboard() {
-
         if (mouseIsMoving)
             return;
         deplacement();
-        this.setX(this.x + velocity);
-        System.out.println(velocity + "|" + x);
+        this.setX(x + velocity);
     }
 
     /**
@@ -185,7 +180,6 @@ public class Paddle extends Sprite {
      * 
      * @param x The new x position of the paddle.
      */
-    @Override
     public void setX(double x) {
         this.x = x;
         if (this.x < 0) {
@@ -193,6 +187,7 @@ public class Paddle extends Sprite {
         } else if (this.x + this.getWidth() >= this.gamepanel.getWidth()) {
             this.x = this.gamepanel.getWidth() - this.getWidth();
         }
+
     }
 
     /*
