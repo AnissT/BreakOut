@@ -1,10 +1,13 @@
 package panels;
 
 import java.beans.EventHandler;
+import javafx.util.Duration;
 
 import Sprite.Brick;
 import Sprite.NormalBrick;
 import Sprite.Paddle;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -64,10 +67,21 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
+  void updatePane() {
+    Timeline timeline = new Timeline();
+    KeyFrame keyFrame = new KeyFrame(Duration.millis(50), e -> extracted());
+  }
+
+  private void extracted() {
+    gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
+    fillBrick(gridbrick);
+    movePaddle(paddle);
+  }
+
   public void movePaddle(Paddle paddle) {
     this.setOnKeyPressed(event -> {
       paddle.setDirection(Keypressed(event));
-      paddle.moveKeyboard();
+      paddle.moveKeyboard().play();
       drawPaddle(paddle);
     });
   }

@@ -164,12 +164,12 @@ public class Paddle extends Sprite {
      * Moves the paddle based on keyboard input, if the mouse is not currently
      * moving.
      */
-    public Timeline moveKeyboard(){
+    public Timeline moveKeyboard() {
         if (mouseIsMoving)
             return null;
         deplacement();
-        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(250), e -> this.setX(this.x + velocity)));
-        return timeline;   
+        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(50), e -> this.setX(this.x + velocity)));
+        return timeline;
     }
 
     /**
@@ -182,12 +182,10 @@ public class Paddle extends Sprite {
         this.x = x;
         if (this.x < 0) {
             this.x = 0;
-        }
-        else if (this.x > this.gamepanel.getWidth()) {
+        } else if (this.x > this.gamepanel.getWidth()) {
             this.x = this.gamepanel.getWidth();
         }
     }
-
 
     /*
      * Sets the flag indicating that the mouse has stopped moving.
