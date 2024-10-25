@@ -1,6 +1,7 @@
 
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.stage.Stage;
 import panels.*;
 
@@ -9,10 +10,9 @@ public class GameScene extends Application {
     private int height = 500;
 
     @Override
-    public void start(Stage primaryStage) throws Exception {
+    public void start(Stage primaryStage) {
         GamePanel rootpanel = new GamePanel();
         Scene scene = new Scene(rootpanel, width, height);
-
         rootpanel.requestFocus();
         primaryStage.setScene(scene);
         primaryStage.setTitle("Casse-briques");
@@ -20,7 +20,6 @@ public class GameScene extends Application {
         primaryStage.setResizable(false);
 
         primaryStage.show();
-
 
     }
 

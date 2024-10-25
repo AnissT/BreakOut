@@ -1,31 +1,36 @@
 package panels;
 
-import java.util.Random;
+import java.beans.EventHandler;
 
 import Sprite.Brick;
-import Sprite.PowerUpBrick;
+import Sprite.NormalBrick;
+import Sprite.Paddle;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
+import javafx.scene.image.ImageView;
 
 /* @author Rayane bettouche */
 public class GamePanel extends SuperClassPanel {
-  protected Brick[][] bricks;
-  protected GridPane brickPane;
+  public Brick[][] gridbrick;
+  Canvas canvas = new Canvas();
+  GraphicsContext gc;
+  public Paddle paddle;
 
   public GamePanel() {
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
-    this.brickPane = new GridPane(10, 5);
-    ColumnConstraints width = new ColumnConstraints(20);
-    RowConstraints height = new RowConstraints(50);
-    brickPane.getColumnConstraints().add(width);
-    brickPane.getRowConstraints().add(height);
-    this.bricks = initiateBricks(brickPane.getRowCount(), brickPane.getColumnCount());
-    fillBrick();
-    brickPane.setLayoutX(0);
-    brickPane.setLayoutY(0);
-    this.getChildren().add(brickPane);
+    this.canvas.setWidth(1000);
+    this.canvas.setHeight(500);
+    this.gc = canvas.getGraphicsContext2D();
+    this.getChildren().add(canvas);
+    gridbrick = fillGridBricks();
+    fillBrick(gridbrick);
+    paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
+        20, this);
+    drawPaddle(paddle);
+    this.setOnKeyPressed(event->{
+      movePaddle(paddle);
+    });                                                             
 
   }
 
@@ -35,25 +40,42 @@ public class GamePanel extends SuperClassPanel {
    * @return un tableau de briques qu on vas mettre dans la grille de gridpanel
    *
    */
-  public Brick[][] initiateBricks(int rows, int columns) {
-    Brick[][] res = new Brick[rows][columns];
-    for (int i = 0; i < rows; i++) {
-      for (int j = 0; j < columns; j++) {
-        res[i][j] = new PowerUpBrick(0, 0, 10, 10);
+  public Brick[][] fillGridBricks() {
+    Brick[][] bricks = new Brick[5][12];
+    for (int i = 0; i < bricks.length; i++) {
+      for (int j = 0; j < bricks[i].length; j++) {
+        NormalBrick normalBrick = new NormalBrick(80 * j, 30 * i, 30, 80);
+        bricks[i][j] = normalBrick;
       }
     }
-    return res;
+    return bricks;
   }
 
-  /**
-   * cette fonction place les briques dans le grille brickpane
-   */
-  public void fillBrick() {
-    for (int i = 0; i < brickPane.getRowCount(); i++) {
-      for (int j = 0; j < brickPane.getColumnCount(); j++) {
-        brickPane.add(bricks[i][j], i, j);
+  public void drawPaddle(Paddle paddle) {
+    ImageView imageView = new ImageView(paddle.getImage());
+    imageView.setFitHeight(paddle.getHeight());
+    imageView.setFitWidth(paddle.getWidth());
+    gc.drawImage(imageView.getImage(), paddle.getX(), paddle.getY());
+
+  }
+
+  public void fillBrick(Brick[][] tab) {
+    for (int i = 0; i < tab.length; i++) {
+      for (int j = 0; j < tab[i].length; j++) {
+        ImageView image = new ImageView(tab[i][j].getImage());
+        image.setFitWidth(82);
+        image.setFitHeight(30);
+        gc.drawImage(image.getImage(), image.getFitWidth() * j, image.getFitHeight() * i);
       }
+
     }
   }
 
+  public void movePaddle(Paddle paddle) {
+    this.setOnKeyPressed(event -> {
+      paddle.setDirection(Keypressed(event));
+      paddle.moveKeyboard();
+      drawPaddle(paddle);
+    });
+  }
 }
