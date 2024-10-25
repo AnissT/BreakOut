@@ -14,7 +14,7 @@ import javafx.scene.Node;
  * 
  * @author Zhang Wenxiang
  */
-public abstract class Sprite extends Node {
+public abstract class Sprite {
 
     protected Image image;
     protected double x;
