@@ -100,7 +100,7 @@ public class Paddle extends Sprite {
      * 
      */
     public void decreaseMaxVelocity() {
-        setMaxVelocity(this.velocity * decreaseVelocity);
+        setMaxVelocity(this.maxVelocity * decreaseVelocity);
     }
 
     /*
@@ -108,7 +108,7 @@ public class Paddle extends Sprite {
      * increaseVelocity.
      */
     public void increaseMaxVelocity() {
-        setMaxVelocity(this.velocity * increaseVelocity);
+        setMaxVelocity(this.maxVelocity * increaseVelocity);
     }
 
     /*
@@ -168,7 +168,7 @@ public class Paddle extends Sprite {
         if (mouseIsMoving)
             return;
         deplacement();
-        this.setX(this.x + velocity);
+        this.setX(x + velocity);
     }
 
     /**
@@ -183,7 +183,7 @@ public class Paddle extends Sprite {
             this.x = 0;
         }
         else if (this.x > this.gamepanel.getWidth()) {
-            this.x = this.gamepanel.getWidth();
+            this.x = this.gamepanel.getWidth() - this.width;
         }
     }
 
