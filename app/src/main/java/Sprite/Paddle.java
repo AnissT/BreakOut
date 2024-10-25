@@ -164,12 +164,11 @@ public class Paddle extends Sprite {
      * Moves the paddle based on keyboard input, if the mouse is not currently
      * moving.
      */
-    public Timeline moveKeyboard(){
+    public void moveKeyboard(){
         if (mouseIsMoving)
-            return null;
+            return;
         deplacement();
-        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(250), e -> this.setX(this.x + velocity)));
-        return timeline;   
+        this.setX(this.x + velocity);
     }
 
     /**
