@@ -1,6 +1,8 @@
 package Sprite;
 
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -158,7 +160,7 @@ public class Paddle extends Sprite{
     public void moveKeyboard(){
         if (mouseIsMoving)
             return;
-        deplacement();
+        deplacement();        
         this.x += velocity;
         if (this.x < 0){
             this.x = 0;
