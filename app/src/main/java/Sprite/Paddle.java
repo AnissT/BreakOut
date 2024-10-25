@@ -1,5 +1,7 @@
 package Sprite;
 
+import javafx.util.Duration;
+import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -162,18 +164,30 @@ public class Paddle extends Sprite {
      * Moves the paddle based on keyboard input, if the mouse is not currently
      * moving.
      */
-    public void moveKeyboard() {
+    public Timeline moveKeyboard(){
         if (mouseIsMoving)
-            return;
+            return null;
         deplacement();
-        this.x += velocity;
+        Timeline timeline = new Timeline(new KeyFrame(Duration.millis(250), e -> this.setX(this.x + velocity)));
+        return timeline;   
+    }
 
+    /**
+     * Sets the x position of the paddle.
+     * 
+     * @param x The new x position of the paddle.
+     */
+    @Override
+    public void setX(double x) {
+        this.x = x;
         if (this.x < 0) {
             this.x = 0;
-        } else if (this.x > this.gamepanel.getWidth()) {
+        }
+        else if (this.x > this.gamepanel.getWidth()) {
             this.x = this.gamepanel.getWidth();
         }
     }
+
 
     /*
      * Sets the flag indicating that the mouse has stopped moving.
