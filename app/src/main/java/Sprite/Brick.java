@@ -3,7 +3,7 @@ package Sprite;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
-/*
+/**
  * @author Zhang Wenxiang
  */
 
@@ -19,7 +19,7 @@ public class Brick extends Sprite {
         this.isBroken = false;
     }
 
-    /*
+    /**
      * @return returns if the brick is broken
      */
     public boolean isBroken() {

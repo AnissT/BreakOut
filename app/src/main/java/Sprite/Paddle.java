@@ -86,8 +86,16 @@ public class Paddle extends Sprite {
     }
 
     /*
+     * get the width of the paddle.
+     */
+    public double getWidth() {
+        return this.width;
+    }
+
+    /*
      * Decreases the maximum velocity of the paddle by a factor defined in
      * decreaseVelocity.
+     * 
      */
     public void decreaseMaxVelocity() {
         setMaxVelocity(this.velocity * decreaseVelocity);
@@ -111,6 +119,13 @@ public class Paddle extends Sprite {
     }
 
     /*
+     * get the maximum velocity for the paddle.
+     */
+    public double getMaxVelocity() {
+        return this.maxVelocity;
+    }
+
+    /*
      * Sets the direction of the paddle's movement.
      *
      * @param dir The direction in which the paddle should move.
@@ -120,6 +135,16 @@ public class Paddle extends Sprite {
      */
     public void setDirection(int dir) {
         this.direction = dir;
+    }
+
+    /*
+     * Sets the inverse movement direction for the paddle.
+     * 
+     * @param inverse A boolean value. If true, the paddle's movements are inversed.
+     * If false, the paddle behaves normally.
+     */
+    public void setInverseDirection(boolean inverse) {
+        inverseDirection = inverse;
     }
 
     /*
