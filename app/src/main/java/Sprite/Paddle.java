@@ -168,7 +168,6 @@ public class Paddle extends Sprite {
             return;
         deplacement();
         this.setX(x + velocity);
-        System.out.println(velocity + " -|- " + x);
     }
 
     /**
