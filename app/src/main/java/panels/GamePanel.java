@@ -6,6 +6,7 @@ import javafx.util.Duration;
 import Sprite.Brick;
 import Sprite.NormalBrick;
 import Sprite.Paddle;
+import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.canvas.Canvas;
@@ -22,18 +23,14 @@ public class GamePanel extends SuperClassPanel {
 
   public GamePanel() {
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+    paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
+        20, this);
     this.canvas.setWidth(1000);
     this.canvas.setHeight(500);
     this.gc = canvas.getGraphicsContext2D();
     this.getChildren().add(canvas);
     gridbrick = fillGridBricks();
-    fillBrick(gridbrick);
-    paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
-        20, this);
-    drawPaddle(paddle);
-    this.setOnKeyPressed(event -> {
-      movePaddle(paddle);
-    });
+    updatePane();
 
   }
 
@@ -69,20 +66,25 @@ public class GamePanel extends SuperClassPanel {
 
   void updatePane() {
     Timeline timeline = new Timeline();
-    KeyFrame keyFrame = new KeyFrame(Duration.millis(50), e -> extracted());
+    KeyFrame keyFrame = new KeyFrame(Duration.millis(100), e -> extracted());
+    timeline.setCycleCount(Animation.INDEFINITE);
+    timeline.getKeyFrames().add(keyFrame);
+    timeline.play();
   }
 
   private void extracted() {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
     fillBrick(gridbrick);
     movePaddle(paddle);
+    drawPaddle(paddle);
   }
 
   public void movePaddle(Paddle paddle) {
     this.setOnKeyPressed(event -> {
+      System.out.println(Keypressed(event));
+      System.out.println(paddle.getX());
+      System.out.println(paddle.getVelocity());
       paddle.setDirection(Keypressed(event));
-      paddle.moveKeyboard().play();
-      drawPaddle(paddle);
     });
   }
 }

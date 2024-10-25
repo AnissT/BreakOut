@@ -51,7 +51,7 @@ public class SuperClassPanel extends Pane {
             return -1;
         else if (event.getCode() == KeyCode.ENTER)
             return 2;
-        return 0;
+        return 1;
     }
 
     /**
