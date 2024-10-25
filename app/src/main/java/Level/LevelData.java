@@ -37,7 +37,7 @@ public class LevelData {
         return this.bricks;
     }
 
-   /**
+    /**
      * Saves the current level's brick data to a JSON file.
      * Instead of saving the Brick objects directly, it saves the BrickInfo.
      *
@@ -49,7 +49,7 @@ public class LevelData {
         // Brick -> BrickInfo
         List<BrickInfo> brickInfos = new ArrayList<>();
         for (Brick brick : bricks) {
-            brickInfos.add(new BrickInfo(brick));  
+            brickInfos.add(new BrickInfo(brick));
         }
 
         // save brickinfo as JSON file
@@ -72,16 +72,17 @@ public class LevelData {
      */
     public void loadLevel(String filePath) {
         try {
-            
-            //String filePath = fileNameToPath(fileName);
+
+            // String filePath = fileNameToPath(fileName);
 
             String json = new String(Files.readAllBytes(Paths.get(filePath)));
             Gson gson = new Gson();
 
             // gets brick info from JSON file
-            List<BrickInfo> brickInfos = gson.fromJson(json, new TypeToken<List<BrickInfo>>() {}.getType());
+            List<BrickInfo> brickInfos = gson.fromJson(json, new TypeToken<List<BrickInfo>>() {
+            }.getType());
 
-            // BrickInfo -> Brick 
+            // BrickInfo -> Brick
             bricks.clear();
             for (BrickInfo info : brickInfos) {
                 Brick brick = createBrickFromInfo(info);
@@ -95,8 +96,6 @@ public class LevelData {
             e.printStackTrace();
         }
     }
-
-    
 
     /**
      * Converts BrickInfo to actual Brick object.
@@ -119,7 +118,7 @@ public class LevelData {
     /**
      * 
      * @param fileName name of Level file
-     * @return  relative path of level file
+     * @return relative path of level file
      */
     private String fileNameToPath(String fileName) {
         return LEVEL_PATH + fileName + ".json";

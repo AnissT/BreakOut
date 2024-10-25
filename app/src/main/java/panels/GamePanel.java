@@ -28,9 +28,9 @@ public class GamePanel extends SuperClassPanel {
     paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
         20, this);
     drawPaddle(paddle);
-    this.setOnKeyPressed(event->{
+    this.setOnKeyPressed(event -> {
       movePaddle(paddle);
-    });                                                             
+    });
 
   }
 
@@ -45,6 +45,7 @@ public class GamePanel extends SuperClassPanel {
     for (int i = 0; i < bricks.length; i++) {
       for (int j = 0; j < bricks[i].length; j++) {
         NormalBrick normalBrick = new NormalBrick(80 * j, 30 * i, 30, 80);
+        System.out.println(getWidth());
         bricks[i][j] = normalBrick;
       }
     }
@@ -52,22 +53,14 @@ public class GamePanel extends SuperClassPanel {
   }
 
   public void drawPaddle(Paddle paddle) {
-    ImageView imageView = new ImageView(paddle.getImage());
-    imageView.setFitHeight(paddle.getHeight());
-    imageView.setFitWidth(paddle.getWidth());
-    gc.drawImage(imageView.getImage(), paddle.getX(), paddle.getY());
-
+    paddle.draw(gc);
   }
 
   public void fillBrick(Brick[][] tab) {
     for (int i = 0; i < tab.length; i++) {
       for (int j = 0; j < tab[i].length; j++) {
-        ImageView image = new ImageView(tab[i][j].getImage());
-        image.setFitWidth(82);
-        image.setFitHeight(30);
-        gc.drawImage(image.getImage(), image.getFitWidth() * j, image.getFitHeight() * i);
+        tab[i][j].draw(gc);
       }
-
     }
   }
 
