@@ -14,10 +14,10 @@ import javafx.scene.paint.Color; // Defines colors in JavaFX, allowing creation 
 
  public class Ball extends Sprite {
 
-    private double xVelocity ;
-    private double yVelocity ; 
-    private double diameter ;
-    private Color color ;
+    private float xVelocity ;
+    private float yVelocity ; 
+    private int diameter ;
+    private color color ;
 
 
 /* Constructor of the class Ball using the third constructor of the sup class Sprite.java
@@ -31,8 +31,8 @@ import javafx.scene.paint.Color; // Defines colors in JavaFX, allowing creation 
      * @param gamepanel The game scene that the ball  is part of.
 */
 
-public Ball ( Image image , double x , double y , double diameter , double xVelocity, double yVelocity, Color color , GamePanel gamepanel){
-    super(image , x , y , diameter , diameter , gamepanel ) ;
+public Ball ( int x , int y , int diameter , float xVelocity, float yVelocity, color color , gamePanel gamepanel , Image image ){
+    super(x , y , diameter , diameter , gamepanel ) ;
     this.color = color ;
     this.xVelocity = xVelocity ;
     this.yVelocity = yVelocity ;
@@ -77,11 +77,11 @@ public Rectangle2D getBounds() {
 
 /* Setters and getters for accessing and modifying the ball's velocity, diameter and color that can be useful for other methods */
 
-public double getXVelocity(){
+public float getXVelocity(){
     return xVelocity ;
 }
 
-public double getYVelocity(){
+public float getYVelocity(){
     return yVelocity ;
 }
 
@@ -93,7 +93,7 @@ public void setYVelocity(float yVelocity){
     this.yVelocity = yVelocity ;
 }
 
-public double  getDiameter(){
+public int  getDiameter(){
     return diameter ;
 }
 
@@ -101,15 +101,12 @@ public void setDiameter(int diameter){
     this.diameter = diameter ; 
 }
 
-public void setColor( Color color ){
+public void setColor( color color ){
     this.color = color ;
 }
 
-public Color getColor(){
+public color getColor(){
     return color ;
 }
-
-@Override
-public void destroy() {}//idk if we can destroy the ball
 
  }
