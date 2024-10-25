@@ -31,7 +31,7 @@
     -fx-font-weight: bold;
     -fx-text-fill: white;
     -fx-font-size: 20;
-   
+
 
 }
 
@@ -42,8 +42,8 @@
     -fx-max-width: auto;
     -fx-font-size: 100;
     -fx-font-weight: bold;
-    
-   
+
+
 }
 
 /*code pour le style du buton restart*/
@@ -55,7 +55,7 @@
     -fx-font-size: 30;
     -fx-border-radius: 10px;
     -fx-border-color: white;
-    
+
 }
 
 /*le code pour le style du paneau winner */
@@ -87,5 +87,11 @@
     -fx-font-size: 30;
     -fx-border-radius: 10px;
     -fx-border-color: white;
+
+}
+
+#BrickPane {
+    -fx-border-color: black;
+    -fx-border-width: 2px;
 
 }

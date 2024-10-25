@@ -3,6 +3,7 @@ package Sprite;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import panels.GamePanel;
 import javafx.scene.Node;
 
@@ -14,7 +15,7 @@ import javafx.scene.Node;
  * 
  * @author Zhang Wenxiang
  */
-public abstract class Sprite extends Node {
+public abstract class Sprite {
 
     protected Image image;
     protected double x;
@@ -173,6 +174,15 @@ public abstract class Sprite extends Node {
      */
     public double getHeight() {
         return height;
+    }
+
+    // cette methode elle est rajoute par rayane bettouche
+
+    /**
+     * @return returns the image that is in the field image
+     */
+    public Image getImage() {
+        return image;
     }
 
     /**
