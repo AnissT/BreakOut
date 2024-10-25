@@ -6,19 +6,24 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.util.List;
+import java.io.File;
 import java.util.ArrayList;
 
-/*
+
+import Sprite.*;
+
+/**
  *@author Zhang Wenxiang
  */
-import Sprite.*;
 
 public class LevelEditor extends Application{
 
@@ -29,10 +34,16 @@ public class LevelEditor extends Application{
     private static final int GRID_HEIGHT = 20;
 
     public List<Brick> bricks = new ArrayList<>();
+    
+    private LevelData levelData = new LevelData(bricks); 
+
     //current selected brick type, normal brick by default
     private String selectedBrickType = "NormalBrick"; 
 
-
+    //allows users to give a name to the level files
+    //allows users to search a level from the level files
+    TextField fileNameInput;
+    FileChooser fileChooser;
     @Override
     public void start(Stage primaryStage) throws Exception {
 
@@ -61,16 +72,32 @@ public class LevelEditor extends Application{
          * creates a sideMenu
          */
         VBox sideMenu = new VBox();
+
+        /*
+         * components in the frame
+         */
+
+        fileChooser = new FileChooser();
+        fileChooser.setTitle("Open Level File");
+            fileChooser.getExtensionFilters().addAll(
+                    new FileChooser.ExtensionFilter("JSON Files", "*.json")
+            );
+            fileChooser.setInitialDirectory(new File(LevelData.LEVEL_PATH));
+
+
+        fileNameInput = new TextField();
+        fileNameInput.setPromptText("Enter file name...");
+        
         Button saveButton = new Button("Save Level");
         saveButton.setOnAction(e -> saveLevel());
 
         Button loadButton = new Button("Load Level");
-        loadButton.setOnAction(e -> loadLevel(gc));
+        loadButton.setOnAction(e -> loadLevel(gc, primaryStage));
 
         Button clearButton = new Button("Clear Level");
         clearButton.setOnAction(e -> clearLevel(gc));
 
-        sideMenu.getChildren().addAll(brickTypeSelector, saveButton, loadButton, clearButton);
+        sideMenu.getChildren().addAll(brickTypeSelector, fileNameInput, saveButton, loadButton, clearButton);
 
         /*
          * organizes the sidebar and the canvas
@@ -86,7 +113,7 @@ public class LevelEditor extends Application{
     }
 
 
-    /*
+    /**
      * Generates or destroys brick object in the clicked grid
      */
     private void handleMouseClick(MouseEvent e, GraphicsContext gc) {
@@ -131,7 +158,7 @@ public class LevelEditor extends Application{
         drawBricks(gc);
     }
 
-    /*
+    /**
      * Draws the grid in the editor
      */
     private void drawGrid(GraphicsContext gc) {
@@ -148,7 +175,7 @@ public class LevelEditor extends Application{
         }
     }
 
-    /*
+    /**
      * Draws all the bricks
      */
     private void drawBricks(GraphicsContext gc) {
@@ -157,24 +184,48 @@ public class LevelEditor extends Application{
         }
     }
     
-    /*
+    /**
      * 
      * imports a level
      */
-    public void loadLevel(GraphicsContext gc) {
-        //TODO: implement the function
+    public void loadLevel(GraphicsContext gc, Stage primaryStage) {
+        
+        File selectedFile = fileChooser.showOpenDialog(primaryStage);
+            if (selectedFile != null) {
+                String filePath = selectedFile.getAbsolutePath();
+                levelData.loadLevel(filePath);  
+                
+                drawGrid(gc); 
+                drawBricks(gc);
+            } else {
+                System.out.println("No file selected.");
+            }
+
         System.out.println("Loading level");
     }
 
-    /*
+    /**
      * saves current design of the level
      */
     public void saveLevel() {
-        //TODO: implement the function\
-        System.out.println("Saving Level");
+        System.out.println(bricks);
+
+        String fileName = fileNameInput.getText().trim();
+
+        System.out.println(fileName);
+        if (!fileName.isEmpty()) {
+            levelData.saveLevel(fileName); 
+            System.out.println("Saved Level " + fileName);
+        } else {
+
+            //TODO : change this log into a warning window or something
+            System.out.println("Please enter a valid file name.");
+        }
+
+        System.out.println("Saving Level " + fileName);
     }
 
-    /*
+    /**
      * clears all bricks in current level
      */
     private void clearLevel(GraphicsContext gc) {
@@ -186,7 +237,8 @@ public class LevelEditor extends Application{
     }
 
     public static void main(String[] args){
-        
+        File file = new File(LevelData.LEVEL_PATH);
+        System.out.println("Levels stored in: " + file.getAbsolutePath());
         launch(args);
     }
     
