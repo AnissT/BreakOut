@@ -2,7 +2,7 @@ package Sprite;
 
 import javafx.scene.canvas.GraphicsContext; // Provides a graphics context for drawing shapes, images, and text on a canvas.
 import javafx.scene.image.Image; // Represents an image and allows for loading and manipulating images in a JavaFX application.
-import javafx.geometry.Rectangle2D; // Represents a two-dimensional rectangle defined by its (x, y) coordinates, width, and height, useful for collision detection.
+import java.awt.geom.Ellipse2D; // // Represents a two-dimensional circle defined by its (x, y) coordinates and diameter.
 
 
 
@@ -53,15 +53,14 @@ public void draw(GraphicsContext gc) {
 }
 
 
-/*
- * Returns the bounds of the ball as a Rectangle2D for collision detection.
- * The bounds are defined by the position (x, y) and the diameter of the ball.
+/**
+ * Returns the bounds of the ball as an Ellipse2D for collision detection.
+ * The bounds are defined by the ball's position (x, y) and diameter.
  *
- * @return A Rectangle2D representing the bounds of the ball.
+ * @return An Ellipse2D representing the circular bounds of the ball.
  */
-
-public Rectangle2D getBounds() {
-    return new Rectangle2D(x, y, diameter, diameter);
+public Ellipse2D getBounds() {
+    return new Ellipse2D.Double(x, y, diameter, diameter);
 }
 
 
