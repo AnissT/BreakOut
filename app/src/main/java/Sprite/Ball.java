@@ -3,7 +3,6 @@ package Sprite;
 import javafx.scene.canvas.GraphicsContext; // Provides a graphics context for drawing shapes, images, and text on a canvas.
 import javafx.scene.image.Image; // Represents an image and allows for loading and manipulating images in a JavaFX application.
 import javafx.geometry.Rectangle2D; // Represents a two-dimensional rectangle defined by its (x, y) coordinates, width, and height, useful for collision detection.
-import javafx.scene.paint.Color; // Defines colors in JavaFX, allowing creation of colors using RGB values, color names, or opacities.
 
 
 
@@ -17,7 +16,6 @@ import javafx.scene.paint.Color; // Defines colors in JavaFX, allowing creation 
     private float xVelocity ;
     private float yVelocity ; 
     private int diameter ;
-    private color color ;
 
 
 /* Constructor of the class Ball using the third constructor of the sup class Sprite.java
@@ -25,15 +23,13 @@ import javafx.scene.paint.Color; // Defines colors in JavaFX, allowing creation 
      * @param x The initial x position of the ball.
      * @param y The initial y position of the ball.
      * @param diameter  width  and height of the sprite.
-     * @param color the color of the ball 
      * @param xVelocity The initial horizontal velocity of the ball.
      * @param yVelocity The initial vertical velocity of the ball.
      * @param gamepanel The game scene that the ball  is part of.
 */
 
-public Ball ( int x , int y , int diameter , float xVelocity, float yVelocity, color color , gamePanel gamepanel , Image image ){
+public Ball ( int x , int y , int diameter , float xVelocity, float yVelocity, gamePanel gamepanel , Image image ){
     super(x , y , diameter , diameter , gamepanel ) ;
-    this.color = color ;
     this.xVelocity = xVelocity ;
     this.yVelocity = yVelocity ;
 }
@@ -46,19 +42,14 @@ public void move(){
 }
 
 
-/* This method draws the ball on the screen , even if we don't privode an image 
+/* This method draws the ball on the screen 
  * @param gc The GraphicsContext used to draw the ball
 */
 
+
 @Override
-public void draw(GraphicsContext gc ){
-    if (image != null){
-        gc.drawImage(image, x, y, diameter , diameter );
-    }
-    else{
-        gc.setFill(color);
-        gc.fillOval(x, y, diameter, diameter);
-    }
+public void draw(GraphicsContext gc) {
+    gc.drawImage(image, x, y, diameter, diameter);
 }
 
 
@@ -99,14 +90,6 @@ public int  getDiameter(){
 
 public void setDiameter(int diameter){
     this.diameter = diameter ; 
-}
-
-public void setColor( color color ){
-    this.color = color ;
-}
-
-public color getColor(){
-    return color ;
 }
 
  }
