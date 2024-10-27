@@ -2,10 +2,8 @@ package Sprite;
 
 import javafx.scene.canvas.GraphicsContext; // Provides a graphics context for drawing shapes, images, and text on a canvas.
 import javafx.scene.image.Image; // Represents an image and allows for loading and manipulating images in a JavaFX application.
-import javafx.geometry.Rectangle2D; // Represents a two-dimensional rectangle defined by its (x, y) coordinates, width, and height, useful for collision detection.
-import javafx.scene.paint.Color; // Defines colors in JavaFX, allowing creation of colors using RGB values, color names, or opacities.
-
-
+import java.awt.geom.Ellipse2D; // // Represents a two-dimensional circle defined by its (x, y) coordinates and diameter.
+import panels.GamePanel;
 
 /* Represents the ball that bounces and break the bricks 
 
@@ -14,10 +12,9 @@ import javafx.scene.paint.Color; // Defines colors in JavaFX, allowing creation 
 
  public class Ball extends Sprite {
 
-    private float xVelocity ;
-    private float yVelocity ; 
-    private int diameter ;
-    private color color ;
+    private double xVelocity ;
+    private double yVelocity ; 
+    private double diameter ;
 
 
 /* Constructor of the class Ball using the third constructor of the sup class Sprite.java
@@ -25,17 +22,16 @@ import javafx.scene.paint.Color; // Defines colors in JavaFX, allowing creation 
      * @param x The initial x position of the ball.
      * @param y The initial y position of the ball.
      * @param diameter  width  and height of the sprite.
-     * @param color the color of the ball 
      * @param xVelocity The initial horizontal velocity of the ball.
      * @param yVelocity The initial vertical velocity of the ball.
-     * @param gamepanel The game scene that the ball  is part of.
+     * @param GamePanel The game scene that the ball  is part of.
 */
 
-public Ball ( int x , int y , int diameter , float xVelocity, float yVelocity, color color , gamePanel gamepanel , Image image ){
-    super(x , y , diameter , diameter , gamepanel ) ;
-    this.color = color ;
+public Ball ( double x , double y , double diameter , double xVelocity, double yVelocity, GamePanel gamepanel , Image image ){
+    super(image , x , y , diameter , diameter , gamepanel ) ;
     this.xVelocity = xVelocity ;
     this.yVelocity = yVelocity ;
+    this.diameter = diameter ; 
 }
 
 /* This method updates the ball's position based on velocity */
@@ -46,67 +42,72 @@ public void move(){
 }
 
 
-/* This method draws the ball on the screen , even if we don't privode an image 
+/* This method draws the ball on the screen 
  * @param gc The GraphicsContext used to draw the ball
 */
 
+
 @Override
-public void draw(GraphicsContext gc ){
-    if (image != null){
-        gc.drawImage(image, x, y, diameter , diameter );
-    }
-    else{
-        gc.setFill(color);
-        gc.fillOval(x, y, diameter, diameter);
-    }
+public void draw(GraphicsContext gc) {
+    gc.drawImage(image, x, y, diameter, diameter);
 }
 
 
-/*
- * Returns the bounds of the ball as a Rectangle2D for collision detection.
- * The bounds are defined by the position (x, y) and the diameter of the ball.
+/**
+ * Returns the bounds of the ball as an Ellipse2D for collision detection.
+ * The bounds are defined by the ball's position (x, y) and diameter.
  *
- * @return A Rectangle2D representing the bounds of the ball.
+ * @return An Ellipse2D representing the circular bounds of the ball.
  */
-
-public Rectangle2D getBounds() {
-    return new Rectangle2D(x, y, diameter, diameter);
+public Ellipse2D getBounds() {
+    return new Ellipse2D.Double(x, y, diameter, diameter);
 }
 
 
 
 /* Setters and getters for accessing and modifying the ball's velocity, diameter and color that can be useful for other methods */
 
-public float getXVelocity(){
+public double getXVelocity(){
     return xVelocity ;
 }
 
-public float getYVelocity(){
+public double getYVelocity(){
     return yVelocity ;
 }
 
-public void setXVelocity(float xVelocity){
+public void setXVelocity(double xVelocity){
     this.xVelocity = xVelocity ;
 }
 
-public void setYVelocity(float yVelocity){
+public void setYVelocity(double yVelocity){
     this.yVelocity = yVelocity ;
 }
 
-public int  getDiameter(){
+public double  getDiameter(){
     return diameter ;
 }
 
-public void setDiameter(int diameter){
+public void setDiameter(double diameter){
     this.diameter = diameter ; 
 }
 
-public void setColor( color color ){
-    this.color = color ;
-}
 
-public color getColor(){
-    return color ;
+/**
+ * Destroys the ball by releasing its resources and resetting its state.
+ *
+ * <p>This method sets the image of the ball to <code>null</code> to free up memory,
+ * moves the ball's position off-screen by setting its coordinates to <code>-1</code>,
+ * and stops its movement by setting the horizontal and vertical velocities to <code>0</code>.</p>
+ *
+ * <p>After calling this method, the ball is considered inactive and 
+ * will not be drawn or moved until it is re-initialized.</p>
+ */
+public void destroy(){
+        this.image = null;
+        this.x = -1;
+        this.y = -1; 
+        this.xVelocity = 0;
+        this.yVelocity = 0;
 }
 
  }
