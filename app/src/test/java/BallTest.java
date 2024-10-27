@@ -1,4 +1,3 @@
-package Sprite;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -6,10 +5,9 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.Test;
-
+import Sprite.*;
 
 import panels.GamePanel;
-
 
 public class BallTest {
 
@@ -19,22 +17,22 @@ public class BallTest {
     private int diameter = 30;
     private float xVelocity = 5.0f;
     private float yVelocity = -3.0f;
-    private GamePanel panel ; 
+    private GamePanel panel;
 
     @Before
-    public void setup(){
-     panel = new GamePanel() ;
-     ball = new Ball(initialX, initialY, diameter, xVelocity, yVelocity,  panel , null) ; 
-   }
+    public void setup() {
+        panel = new GamePanel();
+        ball = new Ball(initialX, initialY, diameter, xVelocity, yVelocity, panel, null);
+    }
 
-@Test
+    @Test
     public void testInitialXPosition() {
-        assertEquals( initialX, ball.getX());
+        assertEquals(initialX, ball.getX());
     }
 
     @Test
     public void testInitialYPosition() {
-        assertEquals( initialY, ball.getY());
+        assertEquals(initialY, ball.getY());
     }
 
     @Test
@@ -61,20 +59,5 @@ public class BallTest {
     public void testGamePanelNotNull() {
         assertNotNull(ball.getGamePanel());
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }
