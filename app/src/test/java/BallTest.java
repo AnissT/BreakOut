@@ -13,18 +13,18 @@ import panels.GamePanel;
 
 public class BallTest {
 
-   private Ball ball;
+    private Ball ball;
     private int initialX = 50;
     private int initialY = 100;
     private int diameter = 30;
     private float xVelocity = 5.0f;
     private float yVelocity = -3.0f;
-    private gamePanel panel ; 
+    private GamePanel panel ; 
 
     @Before
     public void setup(){
-     panel = new gamePanel() ;
-    Ball ball = new Ball(initialX, initialY, diameter, xVelocity, yVelocity,  panel , null) ; 
+     panel = new GamePanel() ;
+     ball = new Ball(initialX, initialY, diameter, xVelocity, yVelocity,  panel , null) ; 
    }
 
 @Test

@@ -25,10 +25,10 @@ import java.awt.geom.Ellipse2D; // // Represents a two-dimensional circle define
      * @param diameter  width  and height of the sprite.
      * @param xVelocity The initial horizontal velocity of the ball.
      * @param yVelocity The initial vertical velocity of the ball.
-     * @param gamepanel The game scene that the ball  is part of.
+     * @param GamePanel The game scene that the ball  is part of.
 */
 
-public Ball ( int x , int y , int diameter , float xVelocity, float yVelocity, gamePanel gamepanel , Image image ){
+public Ball ( int x , int y , int diameter , float xVelocity, float yVelocity, GamePanel gamepanel , Image image ){
     super(x , y , diameter , diameter , gamepanel ) ;
     this.xVelocity = xVelocity ;
     this.yVelocity = yVelocity ;
