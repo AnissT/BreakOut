@@ -91,4 +91,23 @@ public void setDiameter(int diameter){
     this.diameter = diameter ; 
 }
 
+
+/**
+ * Destroys the ball by releasing its resources and resetting its state.
+ *
+ * <p>This method sets the image of the ball to <code>null</code> to free up memory,
+ * moves the ball's position off-screen by setting its coordinates to <code>-1</code>,
+ * and stops its movement by setting the horizontal and vertical velocities to <code>0</code>.</p>
+ *
+ * <p>After calling this method, the ball is considered inactive and 
+ * will not be drawn or moved until it is re-initialized.</p>
+ */
+public void destroy(){
+        this.image = null;
+        this.x = -1;
+        this.y = -1; 
+        this.xVelocity = 0;
+        this.yVelocity = 0;
+}
+
  }
