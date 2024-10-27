@@ -4,7 +4,7 @@ import javafx.scene.canvas.GraphicsContext; // Provides a graphics context for d
 import javafx.scene.image.Image; // Represents an image and allows for loading and manipulating images in a JavaFX application.
 import java.awt.geom.Ellipse2D; // // Represents a two-dimensional circle defined by its (x, y) coordinates and diameter.
 
-
+import panels.GamePanel;
 
 /* Represents the ball that bounces and break the bricks 
 
@@ -13,9 +13,9 @@ import java.awt.geom.Ellipse2D; // // Represents a two-dimensional circle define
 
  public class Ball extends Sprite {
 
-    private float xVelocity ;
-    private float yVelocity ; 
-    private int diameter ;
+    private double xVelocity ;
+    private double yVelocity ; 
+    private double diameter ;
 
 
 /* Constructor of the class Ball using the third constructor of the sup class Sprite.java
@@ -28,10 +28,11 @@ import java.awt.geom.Ellipse2D; // // Represents a two-dimensional circle define
      * @param GamePanel The game scene that the ball  is part of.
 */
 
-public Ball ( int x , int y , int diameter , float xVelocity, float yVelocity, GamePanel gamepanel , Image image ){
-    super(x , y , diameter , diameter , gamepanel ) ;
+public Ball ( int x , int y , double diameter , float xVelocity, float yVelocity, GamePanel gamepanel , Image image ){
+    super(image , x , y , diameter , diameter , gamepanel ) ;
     this.xVelocity = xVelocity ;
     this.yVelocity = yVelocity ;
+    this.diameter = diameter ; 
 }
 
 /* This method updates the ball's position based on velocity */
@@ -67,27 +68,27 @@ public Ellipse2D getBounds() {
 
 /* Setters and getters for accessing and modifying the ball's velocity, diameter and color that can be useful for other methods */
 
-public float getXVelocity(){
+public double getXVelocity(){
     return xVelocity ;
 }
 
-public float getYVelocity(){
+public double getYVelocity(){
     return yVelocity ;
 }
 
-public void setXVelocity(float xVelocity){
+public void setXVelocity(double xVelocity){
     this.xVelocity = xVelocity ;
 }
 
-public void setYVelocity(float yVelocity){
+public void setYVelocity(double yVelocity){
     this.yVelocity = yVelocity ;
 }
 
-public int  getDiameter(){
+public double  getDiameter(){
     return diameter ;
 }
 
-public void setDiameter(int diameter){
+public void setDiameter(double diameter){
     this.diameter = diameter ; 
 }
 
