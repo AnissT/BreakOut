@@ -19,7 +19,7 @@ public class StrongBrick extends Brick{
 
 
     public StrongBrick(double x, double y, double width, double height) {
-        super(null, x, y, height, width);
+        super(null, x, y, width, height);
         super.setImage(this.imagePath);
         System.out.println("Image dimensions: width = " + this.image.getWidth() + ", height = " + this.image.getHeight());
 
@@ -29,7 +29,7 @@ public class StrongBrick extends Brick{
      * contructor primarily used in tests
      */
     public StrongBrick(Image image, double x, double y, double width, double height) {
-        super(image, x, y, height, width);
+        super(image, x, y, width, height);
     }
 
 
