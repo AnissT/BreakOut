@@ -3,7 +3,6 @@ package Sprite;
 import javafx.scene.canvas.GraphicsContext; // Provides a graphics context for drawing shapes, images, and text on a canvas.
 import javafx.scene.image.Image; // Represents an image and allows for loading and manipulating images in a JavaFX application.
 import java.awt.geom.Ellipse2D; // // Represents a two-dimensional circle defined by its (x, y) coordinates and diameter.
-
 import panels.GamePanel;
 
 /* Represents the ball that bounces and break the bricks 
@@ -28,7 +27,7 @@ import panels.GamePanel;
      * @param GamePanel The game scene that the ball  is part of.
 */
 
-public Ball ( int x , int y , double diameter , float xVelocity, float yVelocity, GamePanel gamepanel , Image image ){
+public Ball ( double x , double y , double diameter , double xVelocity, double yVelocity, GamePanel gamepanel , Image image ){
     super(image , x , y , diameter , diameter , gamepanel ) ;
     this.xVelocity = xVelocity ;
     this.yVelocity = yVelocity ;
