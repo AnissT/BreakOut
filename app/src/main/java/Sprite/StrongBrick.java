@@ -3,6 +3,10 @@ package Sprite;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+/**
+ *@author Zhang Wenxiang
+ */
+
 public class StrongBrick extends Brick{
 
     /*

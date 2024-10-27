@@ -1,11 +1,14 @@
 package Sprite;
 
+import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.geometry.Rectangle2D;
+import javafx.scene.image.ImageView;
+import panels.GamePanel;
+import javafx.scene.Node;
 
 /**
- * Abstract class representing a sprite with an image and position, 
+ * Abstract class representing a sprite with an image and position,
  * intended for use in games or graphical applications. This class provides
  * methods for drawing the sprite, detecting collisions, and destroying it.
  * Subclasses should implement specific behavior for update and interaction.
@@ -14,19 +17,20 @@ import javafx.geometry.Rectangle2D;
  */
 public abstract class Sprite {
 
-    protected Image image; 
-    protected double x;  
-    protected double y; 
-    protected double width;  
-    protected double height; 
-    protected GamePanel gamepanel;  
+    protected Image image;
+    protected double x;
+    protected double y;
+    protected double width;
+    protected double height;
+    protected GamePanel gamepanel;
 
     /**
      * Constructor for the Sprite.
      * 
-     * @param image The image to be used for the sprite.
-     * @param x The initial x position of the sprite.
-     * @param y The initial y position of the sprite.
+     * @param image     The image to be used for the sprite.
+     * @param x         The initial x position of the sprite.
+     * @param y         The initial y position of the sprite.
+     * @param gamepanel The game scene that this sprite is part of.
      */
     public Sprite(Image image, double x, double y) {
         this.image = image;
@@ -36,16 +40,15 @@ public abstract class Sprite {
         this.height = image.getHeight();
     }
 
-     /**
+    /**
      * Constructor for the Sprite.
      * 
-     * @param image The image to be used for the sprite.
-     * @param x The initial x position of the sprite.
-     * @param y The initial y position of the sprite.
-     * @param width width of the sprite.
-     * @param height height of the sprite
+     * @param image     The image to be used for the sprite.
+     * @param x         The initial x position of the sprite.
+     * @param y         The initial y position of the sprite.
+     * @param gamepanel The game scene that this sprite is part of.
      */
-    public Sprite(Image image, double x, double y, double width, double height) {
+    public Sprite(Image image, double x, double y, double height, double width) {
         this.image = image;
         this.x = x;
         this.y = y;
@@ -53,14 +56,14 @@ public abstract class Sprite {
         this.height = height;
     }
 
-     /**
+    /**
      * Constructor for the Sprite.
      * 
-     * @param image The image to be used for the sprite.
-     * @param x The initial x position of the sprite.
-     * @param y The initial y position of the sprite.
-     * @param width width of the sprite.
-     * @param height height of the sprite
+     * @param image     The image to be used for the sprite.
+     * @param x         The initial x position of the sprite.
+     * @param y         The initial y position of the sprite.
+     * @param width     width of the sprite.
+     * @param height    height of the sprite
      * @param gamepanel The game scene that this sprite is part of.
      */
     public Sprite(Image image, double x, double y, double width, double height, GamePanel gamepanel) {
@@ -71,7 +74,7 @@ public abstract class Sprite {
         this.height = height;
         this.gamepanel = gamepanel;
     }
-    
+
     /**
      * Abstract method for drawing the sprite. Must be implemented by subclasses.
      * 
@@ -98,7 +101,8 @@ public abstract class Sprite {
     }
 
     /**
-     * Returns the boundary of the sprite as a Rectangle2D, used for collision detection.
+     * Returns the boundary of the sprite as a Rectangle2D, used for collision
+     * detection.
      * 
      * @return The boundary of the sprite.
      */
@@ -117,7 +121,6 @@ public abstract class Sprite {
         this.x += dx;
         this.y += dy;
     }
-
 
     /**
      * Gets the x position of the sprite.
@@ -171,6 +174,15 @@ public abstract class Sprite {
      */
     public double getHeight() {
         return height;
+    }
+
+    // cette methode elle est rajoute par rayane bettouche
+
+    /**
+     * @return returns the image that is in the field image
+     */
+    public Image getImage() {
+        return image;
     }
 
     /**

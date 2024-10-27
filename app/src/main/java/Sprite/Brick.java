@@ -3,34 +3,35 @@ package Sprite;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
-/*
+/**
  * @author Zhang Wenxiang
  */
 
-public class Brick extends Sprite{
-    
-    //denotes how many times can the Brick still get hit
+public class Brick extends Sprite {
+
+    // denotes how many times can the Brick still get hit
     protected int health;
-    //denotes if the brick is broken(should be painted)
+    // denotes if the brick is broken(should be painted)
     protected boolean isBroken;
 
-    public Brick(Image image, double x, double y, double height, double width){
+    public Brick(Image image, double x, double y, double height, double width) {
         super(image, x, y, height, width);
         this.isBroken = false;
     }
 
-    /*
+    /**
      * @return returns if the brick is broken
      */
-    public boolean isBroken(){
+    public boolean isBroken() {
         return isBroken;
     }
+
     @Override
     public void draw(GraphicsContext gc) {
         if (!this.isBroken()) {
-            System.out.println("Drawing");
+
             gc.drawImage(this.image, x, y, width, height);
-        } 
+        }
     }
 
     @Override
