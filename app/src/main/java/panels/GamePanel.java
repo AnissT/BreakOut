@@ -12,7 +12,6 @@ import javafx.animation.Timeline;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.util.Duration;
 import Sprite.Sprite;
 
 /* @author Rayane bettouche */
@@ -33,9 +32,6 @@ public class GamePanel extends SuperClassPanel {
 
   private Ball ball;
   private CollisionHandler collisionHandler;
-
-  int height;
-  int width;
 
   public GamePanel() {
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
@@ -92,6 +88,7 @@ public class GamePanel extends SuperClassPanel {
     timeline.setCycleCount(Animation.INDEFINITE);
     timeline.getKeyFrames().add(keyFrame);
     timeline.play();
+
   }
 
   private void extracted() {
@@ -109,6 +106,7 @@ public class GamePanel extends SuperClassPanel {
           collisionHandler.HandleBallBrickCollision(ball, brick);
       }
     }
+
   }
 
   /**

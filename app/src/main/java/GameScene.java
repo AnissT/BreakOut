@@ -1,7 +1,6 @@
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import panels.*;
 
@@ -11,14 +10,7 @@ public class GameScene extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // StackPane rootpanel = new StackPane();
-        GamePanel rootpanel = new GamePanel();
-        GameOver gameOver = new GameOver();
-        WelcomePanel welcomePanel = new WelcomePanel();
-        welcomePanel.setVisible(true);
-        // gamePanel.setVisible(false);
-        gameOver.setVisible(false);
-        // rootpanel.getChildren().addAll(welcomePanel, gamePanel, gameOver);
+        StackPane rootpanel = new StackPane(new WinnerPanel(),new GameOver(),new GamePanel(),new WelcomePanel());
         Scene scene = new Scene(rootpanel, width, height);
         rootpanel.requestFocus();
         primaryStage.setScene(scene);

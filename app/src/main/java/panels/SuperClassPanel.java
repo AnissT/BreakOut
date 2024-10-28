@@ -9,6 +9,15 @@ import javafx.scene.layout.Pane;
 public class SuperClassPanel extends Pane {
 
     protected Image background;
+    protected StackPane stackPane;
+
+    public StackPane getStackPane() {
+        return stackPane;
+    }
+
+    public void setStackPane(StackPane stackPane) {
+        this.stackPane = stackPane;
+    }
 
     /**
      * @param image l'image du fond qui vas apparaitre à l'arriere plan
@@ -29,7 +38,6 @@ public class SuperClassPanel extends Pane {
 
         });
         this.setFocused(true);
-
     }
 
     /**
