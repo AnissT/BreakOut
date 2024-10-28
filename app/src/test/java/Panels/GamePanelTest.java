@@ -54,9 +54,9 @@ public class GamePanelTest {
         assertEquals(1000, gamePanel.getCanvas().getWidth(), 5);
 
     }
-
+//teste pour la methode movePaddle
     @Test
     void movePaddleTest() {
-
     }
+
 }

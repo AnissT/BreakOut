@@ -65,7 +65,7 @@ public class CollisionHandler {
      * @param ball  any ball that you want.
      * @param brick any brick that you want.
      */
-    void HandleBallBrickCollision(Ball ball, Brick brick) {
+    public void HandleBallBrickCollision(Ball ball, Brick brick) {
         if (checkCollision(ball, brick)) {
             if (areRectanglesAdjacentVertical(ball, brick)) {
                 ball.setXVelocity(-ball.getXVelocity());
@@ -73,6 +73,7 @@ public class CollisionHandler {
             } else {
                 ball.setYVelocity(-ball.getYVelocity());
             }
+            brick.setBroken(true);
         }
     }
 
@@ -85,7 +86,7 @@ public class CollisionHandler {
      * @param ball   The ball object involved in the collision.
      * @param paddle The paddle object involved in the collision.
      */
-    void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
+    public void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
             double relativeIntersectX = (ball.getX() + ball.getDiameter() / 2) - paddle.getX();
             double paddleCenter = paddle.getWidth() / 2;

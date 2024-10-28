@@ -14,6 +14,10 @@ public class Brick extends Sprite {
     // denotes if the brick is broken(should be painted)
     protected boolean isBroken;
 
+    public void setBroken(boolean isBroken) {
+        this.isBroken = isBroken;
+    }
+
     public Brick(Image image, double x, double y, double height, double width) {
         super(image, x, y, height, width);
         this.isBroken = false;

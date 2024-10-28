@@ -1,7 +1,8 @@
 package panels;
 
 import javafx.util.Duration;
-
+import CollisionHandler.CollisionHandler;
+import Sprite.Ball;
 import Sprite.Brick;
 import Sprite.NormalBrick;
 import Sprite.Paddle;
@@ -12,22 +13,38 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.util.Duration;
+import Sprite.Sprite;
 
 /* @author Rayane bettouche */
 public class GamePanel extends SuperClassPanel {
   private Brick[][] gridbrick;
   private Canvas canvas = new Canvas();
+
+  public Canvas getCanvas() {
+    return canvas;
+  }
+
   private GraphicsContext gc;
   private Paddle paddle;
+
+  public Paddle getPaddle() {
+    return paddle;
+  }
+
+  private Ball ball;
+  private CollisionHandler collisionHandler;
+
   int height;
   int width;
 
   public GamePanel() {
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
-    this.canvas.setWidth(1000);
+    this.canvas.setWidth(960);
     this.canvas.setHeight(500);
     paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
         20, this);
+    ball = new Ball(450, 200, 20, 1, 1, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+    collisionHandler = new CollisionHandler();
     this.gc = canvas.getGraphicsContext2D();
     this.getChildren().add(canvas);
     gridbrick = fillGridBricks();
@@ -53,8 +70,12 @@ public class GamePanel extends SuperClassPanel {
     return bricks;
   }
 
-  public void drawPaddle(Paddle paddle) {
-    paddle.draw(gc);
+  public void drawSprite(Sprite sprite) {
+    sprite.draw(gc);
+  }
+
+  void drawBall() {
+    ball.draw(gc);
   }
 
   public void fillBrick(Brick[][] tab) {
@@ -66,9 +87,6 @@ public class GamePanel extends SuperClassPanel {
   }
 
   private void updatePane() {
-    paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100,
-        20, this);
-    System.out.println();
     Timeline timeline = new Timeline();
     KeyFrame keyFrame = new KeyFrame(Duration.millis(10), e -> extracted());
     timeline.setCycleCount(Animation.INDEFINITE);
@@ -81,10 +99,21 @@ public class GamePanel extends SuperClassPanel {
     fillBrick(gridbrick);
     movePaddle(paddle);
     paddle.moveKeyboard();
-    drawPaddle(paddle);
-
+    drawSprite(paddle);
+    drawSprite(ball);
+    ball.move();
+    collisionHandler.HandleBallPaddleCollision(ball, paddle);
+    for (int i = 0; i < gridbrick.length; i++) {
+      for (Brick brick : gridbrick[i]) {
+        if (!brick.isBroken())
+          collisionHandler.HandleBallBrickCollision(ball, brick);
+      }
+    }
   }
 
+  /**
+   * @param paddle
+   */
   private void movePaddle(Paddle paddle) {
     this.setOnKeyPressed(event -> {
       paddle.setDirection(Keypressed(event));
@@ -98,4 +127,5 @@ public class GamePanel extends SuperClassPanel {
 
     });
   }
+
 }
