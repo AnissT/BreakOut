@@ -1,46 +1,103 @@
 package CollisionHandler;
 
-import org.checkerframework.checker.units.qual.s;
+import java.awt.geom.Ellipse2D;
 
-import com.google.common.collect.Sets;
-
-import Sprite.*;
+import Sprite.Ball;
+import Sprite.Brick;
+import Sprite.Paddle;
+import Sprite.Sprite;
 import javafx.geometry.Rectangle2D;
+import panels.GamePanel;
 
 public class CollisionHandler {
 
+    private static boolean intersects(Sprite sprite1, Sprite sprite2) {
+        return sprite1.getBoundary().intersects(sprite2.getBoundary());
+    }
+
+    private static boolean intersects(Ball ball, Sprite sprite) {
+        Ellipse2D ellipse = ball.getBounds();
+        Rectangle2D rectangle = sprite.getBoundary();
+        double radius = ellipse.getHeight() / 2;
+        double closestX = Math.max(rectangle.getMinX(),
+                Math.min(ellipse.getCenterX(), rectangle.getMinX() + rectangle.getWidth()));
+        double closestY = Math.max(rectangle.getMinY(),
+                Math.min(ellipse.getCenterY(), rectangle.getMinY() + rectangle.getHeight()));
+        double distanceX = (ellipse.getCenterX() - closestX) / radius;
+        double distanceY = (ellipse.getCenterY() - closestY) / radius;
+        return (distanceX * distanceX + distanceY * distanceY) <= 1;
+    }
+
     /**
      * 
-     * check if two bounds of sprites are adjacent in the top of right or left
+     * check if two bounds of sprites are adjacent in the top of right or left.
      * 
-     * @param sprite1 any sprite that you want.
-     * @param sprite2 any sprite that you want.
+     * @param rectangle1 bounds of sprite.
+     * @param rectangle2 bounds of sprite.
      * 
-     * @return true if there bounds are adjacent in the right of them or
-     *         left.Rectangle2D ballRect = ball.getBounds();
+     * @return true if there bounds are adjacent in the right of them or left.
      */
-    static boolean areRectanglesAdjacentHorizontal(Sprite sprite1, Sprite sprite2) {
-        Rectangle2D r1 = sprite1.getBoundary();
-        Rectangle2D r2 = sprite2.getBoundary();
-        return (r1.getMinY() + r1.getHeight() == r2.getMinY() || r2.getMinY() + r2.getHeight() == r1.getMinY()) &&
-                (r1.getMinX() <= r2.getMinX() + r2.getWidth() && r2.getMinX() <= r1.getMinX() + r1.getWidth());
+    private static boolean areRectanglesAdjacentHorizontal(Sprite sprite1, Sprite sprite2) {
+        Rectangle2D rectangle1 = sprite1.getBoundary();
+        Rectangle2D rectangle2 = sprite2.getBoundary();
+        return (rectangle1.getMinY() + rectangle1.getHeight() == rectangle2.getMinY()
+                || rectangle2.getMinY() + rectangle2.getHeight() == rectangle1.getMinY()) &&
+                (rectangle1.getMinX() <= rectangle2.getMinX() + rectangle2.getWidth()
+                        && rectangle2.getMinX() <= rectangle1.getMinX() + rectangle1.getWidth());
 
     }
 
     /**
      * 
-     * check if two bounds of sprites are adjacent in the top of them or bottom
+     * check if two bounds of sprites are adjacent in the top of right or left.
      * 
-     * @param sprite1 any sprite that you want.
-     * @param sprite2 any sprite that you want.
+     * @param ellipse   bounds of ball.
+     * @param rectangle bounds of sprite.
+     * 
+     * @return true if there bounds are adjacent in the right of them or left.
+     */
+    private static boolean areRectanglesAdjacentHorizontal(Ball ball, Sprite sprite) {
+        Ellipse2D ellipse = ball.getBounds();
+        Rectangle2D rectangle = sprite.getBoundary();
+        double closestY = Math.max(rectangle.getMinY(),
+                Math.min(ellipse.getCenterY(), rectangle.getMinY() + rectangle.getWidth()));
+        return intersects(ball, sprite) && (closestY == rectangle.getMinY() || closestY == rectangle.getMaxY());
+    }
+
+    /**
+     * 
+     * check if two bounds of sprites are adjacent in the top of them or bottom.
+     * 
+     * @param rectangle1 bounds of sprite.
+     * @param rectangle2 bounds of sprite.
      * 
      * @return true if there bounds are adjacent in the top of them or bottom.
      */
-    static boolean areRectanglesAdjacentVertical(Sprite sprite1, Sprite sprite2) {
-        Rectangle2D r1 = sprite1.getBoundary();
-        Rectangle2D r2 = sprite2.getBoundary();
-        return (r1.getMinX() + r1.getWidth() == r2.getMinX() || r2.getMinX() + r2.getWidth() == r1.getMinX()) &&
-                (r1.getMinY() <= r2.getMinY() + r2.getHeight() && r2.getMinY() <= r1.getMinY() + r1.getHeight());
+    private static boolean areRectanglesAdjacentVertical(Sprite sprite1, Sprite sprite2) {
+        Rectangle2D rectangle1 = sprite1.getBoundary();
+        Rectangle2D rectangle2 = sprite2.getBoundary();
+        return (rectangle1.getMinX() + rectangle1.getWidth() == rectangle2.getMinX()
+                || rectangle2.getMinX() + rectangle2.getWidth() == rectangle1.getMinX()) &&
+                (rectangle1.getMinY() <= rectangle2.getMinY() + rectangle2.getHeight()
+                        && rectangle2.getMinY() <= rectangle1.getMinY() + rectangle1.getHeight());
+    }
+
+    /**
+     * 
+     * check if two bounds of sprites are adjacent in the top of them or bottom.
+     * 
+     * @param ellipse   bounds of ball.
+     * @param rectangle bounds of sprite.
+     * 
+     * @return true if there bounds are adjacent/intersect in the top of them or
+     *         bottom.
+     */
+    private static boolean areRectanglesAdjacentVertical(Ball ball, Sprite sprite) {
+        Ellipse2D ellipse = ball.getBounds();
+        Rectangle2D rectangle = sprite.getBoundary();
+        double closestX = Math.max(rectangle.getMinX(),
+                Math.min(ellipse.getCenterX(), rectangle.getMinX() + rectangle.getWidth()));
+        return intersects(ball, sprite) && (closestX == rectangle.getMinX() || closestX == rectangle.getMaxX());
     }
 
     /**
@@ -53,8 +110,8 @@ public class CollisionHandler {
      * @return true if there is collision else false.
      */
     static boolean checkCollision(Sprite sprite1, Sprite sprite2) {
-        return sprite1.getBoundary().intersects(sprite2.getBoundary())
-                || areRectanglesAdjacentHorizontal(sprite1, sprite2) || areRectanglesAdjacentVertical(sprite1, sprite2);
+        return intersects(sprite1, sprite2) || areRectanglesAdjacentHorizontal(sprite1, sprite2)
+                || areRectanglesAdjacentVertical(sprite1, sprite2);
     }
 
     /**
@@ -65,9 +122,22 @@ public class CollisionHandler {
      * @param ball  any ball that you want.
      * @param brick any brick that you want.
      */
-    public void HandleBallBrickCollision(Ball ball, Brick brick) {
+    static void HandleBallBrickCollision(Ball ball, Brick brick) {
         if (checkCollision(ball, brick)) {
-            if (areRectanglesAdjacentVertical(ball, brick)) {
+            brick.health--;
+            if (brick.health == 0) {
+                brick.destroy();
+            }
+            if (areRectanglesAdjacentVertical(ball, brick) && areRectanglesAdjacentHorizontal(ball, brick)) {
+                if (Math.abs(ball.getXVelocity()) < Math.abs(ball.getYVelocity())) {
+                    ball.setYVelocity(-ball.getYVelocity());
+                } else if (Math.abs(ball.getYVelocity()) < Math.abs(ball.getXVelocity())) {
+                    ball.setXVelocity(-ball.getXVelocity());
+                } else {
+                    ball.setXVelocity(-ball.getXVelocity());
+                    ball.setYVelocity(-ball.getYVelocity());
+                }
+            } else if (areRectanglesAdjacentVertical(ball, brick)) {
                 ball.setXVelocity(-ball.getXVelocity());
 
             } else {
@@ -86,7 +156,7 @@ public class CollisionHandler {
      * @param ball   The ball object involved in the collision.
      * @param paddle The paddle object involved in the collision.
      */
-    public void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
+    public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
             double relativeIntersectX = (ball.getX() + ball.getDiameter() / 2) - paddle.getX();
             double paddleCenter = paddle.getWidth() / 2;
@@ -97,4 +167,41 @@ public class CollisionHandler {
         }
 
     }
+
+    /**
+     * 
+     * Handles the collision between the ball and the Game panel.
+     * 
+     * @param ball      The ball object involved in the collision.
+     * @param gamePanel The game panel.
+     */
+    static void HandleSpriteGamepanelCollision(Sprite sprite, GamePanel gamepanel) {
+        HandleSpriteGamepanelCollision(sprite, gamepanel);
+    }
+
+    private static void HandleSpriteGamepanelCollision(Ball ball, GamePanel gamepanel) {
+        double centerX = ball.getBounds().getCenterX();
+        double centerY = ball.getBounds().getCenterY();
+        double radius = ball.getBounds().getHeight() / 2;
+
+        if (centerX + radius == gamepanel.getCanvas().getWidth() || centerX - radius == 0) {
+            ball.setXVelocity(-ball.getXVelocity());
+        } else if (centerY + radius == gamepanel.getCanvas().getHeight()) {
+            ball.setYVelocity(-ball.getYVelocity());
+        }
+    }
+
+    private static void HandleSpriteGamepanelCollision(Paddle paddle, GamePanel gamepanel) {
+        if (paddle.getX() + paddle.getWidth() == gamepanel.getCanvas().getWidth() && paddle.getDirection() >= 0) {
+            paddle.setDirection(0);
+        } else {
+            paddle.setDirection(-1);
+        }
+        if (paddle.getX() == 0 && paddle.getDirection() <= 0) {
+            paddle.setDirection(0);
+        } else {
+            paddle.setDirection(1);
+        }
+    }
+
 }
