@@ -15,8 +15,8 @@ public class NormalBrick extends Brick {
     // modification du chemin de l'image
     private final String imagePath = "/graphics/BriquesBlue.png";
 
-    public NormalBrick(double x, double y, double height, double width) {
-        super(null, x, y, height, width);
+    public NormalBrick(double x, double y, double width, double height) {
+        super(null, x, y, width, height);
         super.setImage(this.imagePath);
 
     }
@@ -24,8 +24,8 @@ public class NormalBrick extends Brick {
     /*
      * contructor primarily used in tests
      */
-    public NormalBrick(Image image, double x, double y, double height, double width) {
-        super(image, x, y, height, width);
+    public NormalBrick(Image image, double x, double y, double width, double height) {
+        super(image, x, y, width, height);
     }
 
 }
