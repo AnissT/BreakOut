@@ -122,10 +122,10 @@ public class CollisionHandler {
      * @param ball  any ball that you want.
      * @param brick any brick that you want.
      */
-    static void HandleBallBrickCollision(Ball ball, Brick brick) {
+    public static void HandleBallBrickCollision(Ball ball, Brick brick) {
         if (checkCollision(ball, brick)) {
-            brick.health--;
-            if (brick.health == 0) {
+            brick.setHealth(brick.getHealth() - 1);
+            if (brick.getHealth() == 0) {
                 brick.destroy();
             }
             if (areRectanglesAdjacentVertical(ball, brick) && areRectanglesAdjacentHorizontal(ball, brick)) {
@@ -175,18 +175,14 @@ public class CollisionHandler {
      * @param ball      The ball object involved in the collision.
      * @param gamePanel The game panel.
      */
-    static void HandleSpriteGamepanelCollision(Sprite sprite, GamePanel gamepanel) {
-        HandleSpriteGamepanelCollision(sprite, gamepanel);
-    }
-
-    private static void HandleSpriteGamepanelCollision(Ball ball, GamePanel gamepanel) {
+    public static void HandleSpriteGamepanelCollision(Ball ball, GamePanel gamepanel) {
         double centerX = ball.getBounds().getCenterX();
         double centerY = ball.getBounds().getCenterY();
         double radius = ball.getBounds().getHeight() / 2;
 
-        if (centerX + radius == gamepanel.getCanvas().getWidth() || centerX - radius == 0) {
+        if (centerX + radius >= gamepanel.getCanvas().getWidth() || centerX - radius <= 0) {
             ball.setXVelocity(-ball.getXVelocity());
-        } else if (centerY + radius == gamepanel.getCanvas().getHeight()) {
+        } else if (centerY <= 0) {
             ball.setYVelocity(-ball.getYVelocity());
         }
     }

@@ -31,7 +31,7 @@ public class Paddle extends Sprite {
 
     // denotes the initial maximum velocity for the paddle
 
-    private static double startMaxVelocity = 2;
+    private static double startMaxVelocity = 4;
 
     // denotes the current maximum velocity of the paddle
     private double maxVelocity;
