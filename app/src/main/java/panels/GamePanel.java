@@ -16,7 +16,7 @@ import Sprite.Sprite;
 
 /* @author Rayane Bettouche */
 public class GamePanel extends SuperClassPanel {
-
+  
   // Timeline pour gérer l'animation du jeu
   private Timeline timeline;
   private boolean isWinner;
