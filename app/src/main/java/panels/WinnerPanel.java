@@ -1,6 +1,7 @@
 package panels;
 
 import javafx.animation.RotateTransition;
+import javafx.event.Event;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.text.Text;
@@ -19,8 +20,10 @@ public class WinnerPanel extends SuperClassPanel {
         rotate.playFrom(Duration.seconds(1));
         Button btn = new Button("Next level");
         btn.setId("NextLevel");
-        btn.setOnAction(e -> this.changePanel(new WelcomePanel()));//si le boutton est cliqué alors on change le paneau
         this.getChildren().addAll(text, text1, btn);
+        btn.setOnAction(event -> {
+            this.getStackPane().changeWinnerOrLoserToWelcome();
+        });
         btn.setLayoutX(350);
         btn.setLayoutY(300);
         text.setLayoutX(270);
