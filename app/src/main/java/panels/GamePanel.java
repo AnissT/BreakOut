@@ -19,7 +19,6 @@ public class GamePanel extends SuperClassPanel {
 
   // Timeline pour gérer l'animation du jeu
   private Timeline timeline;
-  private boolean isWinner;
 
   public Timeline getTimeline() {
     return timeline;
@@ -48,6 +47,14 @@ public class GamePanel extends SuperClassPanel {
 
   // Raquette du joueur
   private Paddle paddle;
+
+  public Paddle getPaddle() {
+    return paddle;
+  }
+
+  public void setPaddle(Paddle paddle) {
+    this.paddle = paddle;
+  }
 
   // Balle du jeu
   private Ball ball;
@@ -166,7 +173,9 @@ public class GamePanel extends SuperClassPanel {
 
     // Vérifie si le joueur a perdu
     if (verifyLosing())
-      getStackPane().changeGameToLoser();
+      getStackPane().changeGameToLoser();// elle change le paneau actuel
+    // si le joueur a gagne alors le paneau actuel est redirigé vers le winner
+    // paneal
     if (isWinner())
       getStackPane().changeGameTowinner();
   }
