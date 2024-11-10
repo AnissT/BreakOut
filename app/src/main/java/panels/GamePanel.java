@@ -69,11 +69,21 @@ public class GamePanel extends SuperClassPanel {
     this.canvas.setHeight(500);
 
     // Initialisation de la raquette
-    paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100, 20,
-        this);
+    try {
+      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100, 20,
+          this);
+    } catch (Exception e) {
+      System.out.println("l'image du paddle n'a pas ete trouve");
+    }
 
     // Initialisation de la balle
-    ball = new Ball(450, 200, 20, 3, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+    try {
+      ball = new Ball(450, 200, 20, 3, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+
+    } catch (Exception e) {
+      System.out.println("l'image de la balle n'a pas ete trouve");
+      // TODO: handle exception
+    }
 
     // Obtention du contexte graphique pour le dessin
     this.gc = canvas.getGraphicsContext2D();
