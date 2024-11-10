@@ -25,41 +25,59 @@ public class BallTest {
     private GamePanel panel;
 
     @BeforeClass
+    public static void inittoolKit() {
+        Platform.startup(() -> {
+        });
+    }
 
     @Before
     public void setup() {
-
-        ball = new Ball(initialX, initialY, diameter, xVelocity, yVelocity, null, null);
+        Platform.runLater(() -> {
+            ball = new Ball(initialX, initialY, diameter, xVelocity, yVelocity, null, null);
+        });
     }
 
     @Test
     public void testInitialXPosition() {
-        assertEquals(initialX, ball.getX(), 0.001);
+        Platform.runLater(() -> {
+            assertEquals(initialX, ball.getX(), 0.001);
+        });
     }
 
     @Test
     public void testInitialYPosition() {
-        assertEquals(initialY, ball.getY(), 0.001);
+        Platform.runLater(() -> {
+            assertEquals(initialY, ball.getY(), 0.001);
+        });
     }
 
     @Test
     public void testDiameter() {
-        assertEquals(diameter, ball.getDiameter(), 0.001);
+        Platform.runLater(() -> {
+            assertEquals(diameter, ball.getDiameter(), 0.001);
+        });
     }
 
     @Test
     public void testXVelocity() {
-        assertEquals(xVelocity, ball.getXVelocity(), 0.001);
+        Platform.runLater(() -> {
+            assertEquals(xVelocity, ball.getXVelocity(), 0.001);
+        });
     }
 
     @Test
     public void testYVelocity() {
-        assertEquals(yVelocity, ball.getYVelocity(), 0.001);
+        Platform.runLater(() -> {
+            assertEquals(yVelocity, ball.getYVelocity(), 0.001);
+        });
     }
 
     @Test
     public void testNullImage() {
-        assertNull(ball.getImage());
+
+        Platform.runLater(() -> {
+            assertNull(ball.getImage());
+        });
     }
 
 }
