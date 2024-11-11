@@ -1,16 +1,11 @@
+package Sprite;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import Panels.GameOverTest;
-import Panels.GamePanelTest;
-import Sprite.*;
-import javafx.application.Application;
 import javafx.application.Platform;
 import panels.GamePanel;
 
