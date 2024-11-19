@@ -11,8 +11,17 @@ public class WelcomePanel extends SuperClassPanel {
 
     // Constructeur du panneau d'accueil
     public WelcomePanel() {
-        // Appelle le constructeur de la classe parente avec l'image de fond et l'identifiant
-        super(new Image(WelcomePanel.class.getResourceAsStream("/graphics/WelcomeImage.jpeg")), "Welcome");
+        super(null, "Welcome");
+        // Appelle le constructeur de la classe parente avec l'image de fond et
+        // l'identifiant
+        try {
+            Image background = new Image(WelcomePanel.class.getResourceAsStream("/graphics/WelcomeImage.jpeg"));
+            setBackground(background);
+
+        } catch (Exception e) {
+            System.out.println("l'image du nackground ne peut etre charge");
+
+        }
 
         // Création d'un bouton pour démarrer le jeu
         Button btn = new Button("Start the game");
