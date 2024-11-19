@@ -1,17 +1,16 @@
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.stage.Stage;
 import panels.*;
 
 public class GameScene extends Application {
-    private int width = 1000;
+    private int width = 960;
     private int height = 500;
 
     @Override
     public void start(Stage primaryStage) {
-        GamePanel rootpanel = new GamePanel();
+        StackPane rootpanel = new StackPane(new WinnerPanel(),new GameOver(),new GamePanel(),new WelcomePanel());
         Scene scene = new Scene(rootpanel, width, height);
         rootpanel.requestFocus();
         primaryStage.setScene(scene);

@@ -30,7 +30,8 @@ public class Paddle extends Sprite {
     private static double decreaseVelocity = 0.5;
 
     // denotes the initial maximum velocity for the paddle
-    private static double startMaxVelocity = 5;
+
+    private static double startMaxVelocity = 4;
 
     // denotes the current maximum velocity of the paddle
     private double maxVelocity;
@@ -43,6 +44,10 @@ public class Paddle extends Sprite {
     // denotes the direction in which the paddle is moving, 1 indicate moving to the
     // right, -1 indicate moving to the left, and 0 mean no movement.
     private int direction;
+
+    public int getDirection() {
+        return direction;
+    }
 
     // denotes if the paddle’s movement direction has been inverted
     private boolean inverseDirection;
@@ -179,10 +184,10 @@ public class Paddle extends Sprite {
         this.x = x;
         if (this.x < 0) {
             this.x = 0;
+        } else if (this.x + this.getWidth() >= this.gamepanel.getWidth()) {
+            this.x = this.gamepanel.getWidth() - this.getWidth();
         }
-        else if (this.x > this.gamepanel.getWidth() - this.width) {
-            this.x = this.gamepanel.getWidth() - this.width;
-        }
+
     }
 
     /*
