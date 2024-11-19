@@ -45,15 +45,18 @@ public class Paddle extends Sprite {
     // right, -1 indicate moving to the left, and 0 mean no movement.
     private int direction;
 
-    public int getDirection() {
-        return direction;
-    }
-
     // denotes if the paddle’s movement direction has been inverted
     private boolean inverseDirection;
 
+    private State state;
+
+    enum State{
+        NORMAL, FAST, SLOW, INCREASE_WIDTH, DECREASE_WIDTH, THREE_BALL
+    }
+
     public Paddle(Image image, double x, double y, double width, double height, GamePanel gamepanel) {
         super(image, x, y, width, height, gamepanel);
+        this.state = State.NORMAL;
         this.maxVelocity = startMaxVelocity;
         this.velocity = 0;
         this.direction = 0;
@@ -63,6 +66,28 @@ public class Paddle extends Sprite {
 
     // TODO add acceleration
     // TODO add deceleration
+
+    public State getState(){
+        return this.state;
+    }
+
+    public void setState(State state){
+        this.state = state;
+    }
+
+    public void resetState(){
+        this.state = State.NORMAL;
+    }
+
+    /*
+     * Gets the position of the paddle.
+     * Positive values indicate rightward movement,
+     * negative values indicate leftward movement.
+     * 0 mean no movement.
+     */
+    public int getDirection() {
+        return direction;
+    }
 
     /*
      * Decreases the width of the paddle by a factor defined in decreasePartWidth
@@ -215,7 +240,15 @@ public class Paddle extends Sprite {
      */
     @Override
     public void draw(GraphicsContext gc) {
-        gc.drawImage(this.image, x, y, width, height);
+        switch (state) {
+            case NORMAL:
+                gc.drawImage(this.image, x, y, width, height);
+                break;
+        
+            default:
+                break;
+        }
+        //gc.drawImage(this.image, x, y, width, height);
     }
 
     /*

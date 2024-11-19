@@ -31,6 +31,10 @@ public class GamePanel extends SuperClassPanel {
   // Tableau de briques qui représente la grille de briques
   private Brick[][] gridbrick;
 
+  public Brick[][] getGridbrick() {
+    return gridbrick;
+  }
+
   // Canvas pour le rendu graphique du jeu
   private Canvas canvas = new Canvas();
 
