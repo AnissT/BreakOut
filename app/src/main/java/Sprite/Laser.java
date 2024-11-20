@@ -13,6 +13,8 @@ public class Laser extends Sprite {
 
     private Brick[] xChemin;
 
+    private String pathLaser = "graphics/LaserBeam.png";
+
     //TODO ADD POWER
 
 
@@ -28,6 +30,11 @@ public class Laser extends Sprite {
         else if (bricksToDestroys != null){
             height = gamepanel.getHeight() - y;
         }
+    }
+
+    public Laser(double x, double y, GamePanel gamepanel){
+        this(null, x, y, gamepanel);
+        super.setImage(pathLaser);
     }
 
     int getSizeXChemin(){
@@ -92,8 +99,7 @@ public class Laser extends Sprite {
 
     @Override
     public void draw(GraphicsContext gc) {
-        gc.setFill(Color.RED);
-        gc.fillRect(x, y, width, height);
+        gc.drawImage(image, x, y, width, height);
     }
 
     @Override
