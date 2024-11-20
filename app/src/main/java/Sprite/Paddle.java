@@ -1,7 +1,9 @@
 package Sprite;
 
 import javafx.util.Duration;
+import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -48,12 +50,27 @@ public class Paddle extends Sprite {
     // denotes if the paddle’s movement direction has been inverted
     private boolean inverseDirection;
 
+    //
+    private double timeTransitionState = 10;
+
+    private PauseTransition transition;
+
+    private String pathImgNormal = "/graphics/emptygift.png";
+    private String pathImgFast = "/graphics/fastgift.png";
+    private String pathImgSlow = "/graphics/slowgift.png";
+    private String pathImgIncreaseWidth = "/graphics/flechesexterieurs.png";
+    private String pathImgDecreaseWidth = "/graphics/flechesinterieurs.png";
+    private String pathImgThreeBall = "/graphics/threeballs.png";
+
+
+
     private State state;
 
     enum State{
         NORMAL, FAST, SLOW, INCREASE_WIDTH, DECREASE_WIDTH, THREE_BALL
     }
 
+    
     public Paddle(Image image, double x, double y, double width, double height, GamePanel gamepanel) {
         super(image, x, y, width, height, gamepanel);
         this.state = State.NORMAL;
@@ -64,6 +81,11 @@ public class Paddle extends Sprite {
         this.mouseIsMoving = false;
     }
 
+    public Paddle(double x, double y, double width, double height, GamePanel gamepanel) {
+        this(null, x, y, width, height, gamepanel);
+        super.setImage(pathImgNormal);
+    }
+
     // TODO add acceleration
     // TODO add deceleration
 
@@ -72,11 +94,45 @@ public class Paddle extends Sprite {
     }
 
     public void setState(State state){
+        if (transition != null && transition.getStatus() == Animation.Status.RUNNING){
+            transition.stop();
+            transition = null;
+        }
+        boolean createTransition = true;
+        switch (state) {
+            case NORMAL:
+                createTransition = false;
+                super.setImage(pathImgNormal);
+                break;
+            case FAST:
+                super.setImage(pathImgFast);
+                break;
+            case SLOW:
+                super.setImage(pathImgSlow);
+                break;
+            case INCREASE_WIDTH:
+                super.setImage(pathImgIncreaseWidth);
+                break;
+            case DECREASE_WIDTH:
+                super.setImage(pathImgDecreaseWidth);
+                break;
+            case THREE_BALL:
+                super.setImage(pathImgThreeBall);
+                break;
+            default:
+                createTransition = false;
+                break;
+        }
+        if (createTransition){
+            transition = new PauseTransition(Duration.seconds(timeTransitionState));
+            transition.setOnFinished(event -> this.resetState());
+            transition.play();
+        }
         this.state = state;
     }
 
     public void resetState(){
-        this.state = State.NORMAL;
+        setState(State.NORMAL);
     }
 
     /*
@@ -240,15 +296,7 @@ public class Paddle extends Sprite {
      */
     @Override
     public void draw(GraphicsContext gc) {
-        switch (state) {
-            case NORMAL:
-                gc.drawImage(this.image, x, y, width, height);
-                break;
-        
-            default:
-                break;
-        }
-        //gc.drawImage(this.image, x, y, width, height);
+        gc.drawImage(this.image, x, y, width, height);
     }
 
     /*
