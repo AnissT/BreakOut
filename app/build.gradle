@@ -15,7 +15,6 @@ plugins {
 repositories {
     // Use Maven Central for resolving dependencies.
     mavenCentral()
-     jcenter() 
 }
 
 dependencies {
@@ -24,8 +23,8 @@ dependencies {
 
     // This dependency is used by the application.
     implementation libs.guava
+implementation 'com.google.code.gson:gson:2.8.6'
     
-implementation libs.gson
     implementation "org.openjfx:javafx-controls:21"
     implementation "org.openjfx:javafx-fxml:21"
     implementation "org.openjfx:javafx-swing:21"
@@ -64,5 +63,5 @@ tasks.jar {
 application {
     // Define the main class for the application.
     //mainClass = 'GameScene'
-    mainClass = 'GameScene'
+    mainClass = 'Main.GameScene'
 }
