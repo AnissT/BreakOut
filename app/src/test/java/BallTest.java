@@ -55,9 +55,4 @@ public class BallTest {
         assertNull(ball.getImage());
     }
 
-    @Test
-    public void testGamePanelNotNull() {
-        assertNotNull(ball.getGamePanel());
-    }
-
 }

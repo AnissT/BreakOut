@@ -81,6 +81,9 @@ public class GamePanel extends SuperClassPanel {
     updatePane();
   }
 
+  public Paddle getPaddle(){
+    return paddle;
+  }
   /**
    * Remplit la grille de briques avec des briques normales.
    * 
