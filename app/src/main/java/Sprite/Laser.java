@@ -46,7 +46,7 @@ public class Laser extends Sprite {
                                                          // based on the brick positions
         }
 
-        PauseTransition pause = new PauseTransition(Duration.seconds(timeLife));
+        PauseTransition pause = new PauseTransition(Duration.seconds(timeLife)); // Transition to destroy the laser after timeLife seconds
         pause.setOnFinished(event -> {
             this.destroy();
         });
