@@ -1,101 +1,81 @@
 package Sprite;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
 import panels.GamePanel;
 
 public class Laser extends Sprite {
     public static double timeLife = 2;
 
-    private double width = 10;
+    private double width;
     private double height;
 
-    private Brick[] xChemin;
+    private List<Brick> bricksInPath;
+    private List<Brick> bricksToDestroys;
+
 
     private String pathLaser = "graphics/LaserBeam.png";
 
-    //TODO ADD POWER
 
-
-
-    public Laser(Image image, double x, double y, GamePanel gamepanel){
+    public Laser(Image image, double x, double y,double width, GamePanel gamepanel){
         super(image, x, y, gamepanel);
-        xChemin = new Brick[getSizeXChemin()];
-        fillXChemin();
-        Brick[] bricksToDestroys = getBricksToDestroy();
-        if (bricksToDestroys != null && bricksToDestroys.length > 0){
-            height = bricksToDestroys[0].getY() - y;
-        }
-        else if (bricksToDestroys != null){
-            height = gamepanel.getHeight() - y;
+        this.width = width;
+        bricksInPath = new ArrayList<Brick>();
+        findBricksInPath();
+        bricksToDestroys = new ArrayList<Brick>();
+        findBricksToDestroy();
+        height = gamepanel.getHeight() - y;
+        if (bricksToDestroys.size() > 0){
+            height = bricksToDestroys.get(0).getY() - y;
         }
     }
 
-    public Laser(double x, double y, GamePanel gamepanel){
-        this(null, x, y, gamepanel);
+    public Laser(double x, double y, double width, GamePanel gamepanel){
+        this(null, x, y, width, gamepanel);
         super.setImage(pathLaser);
     }
 
-    int getSizeXChemin(){
-        Brick[][] bricks = gamepanel.getGridbrick();
-        int size = 0;
-        for (int i = 0; i < bricks.length; i++){
-            for (int j = 0; j < bricks[i].length; j++){
-                double xBrick = bricks[i][j].getX();
-                double width = bricks[i][j].getWidth();
-                boolean isBroken = bricks[i][j].isBroken();
-                if (x >= xBrick && x <= xBrick + width && !isBroken){
-                    size++;
-                }
-            }
-        }
-        return size;
+    // A helper method to check if the brick intersects the laser's path
+    private boolean isBrickInPath(Brick brick) {
+        double xBrick = brick.getX();
+        double width = brick.getWidth();
+        return x >= xBrick && x <= xBrick + width && !brick.isBroken();
     }
 
-    void fillXChemin(){
-        if (xChemin == null)
-            return;
+    private void findBricksInPath(){
         Brick[][] bricks = gamepanel.getGridbrick();
-        int cpt = 0;
         for (int i = 0; i < bricks.length; i++){
             for (int j = 0; j < bricks[i].length; j++){
-                double xBrick = bricks[i][j].getX();
-                double width = bricks[i][j].getWidth();
-                boolean isBroken = bricks[i][j].isBroken();
-                if (x >= xBrick && x <= xBrick + width && !isBroken){
-                    xChemin[cpt++] = bricks[i][j];
+                if (isBrickInPath(bricks[i][j])){
+                    bricksInPath.add(bricks[i][j]);
                 }
             }
         }
     }
 
-    Brick[] getBricksToDestroy(){
-        if (xChemin == null)
-            return null; 
-        
-        int size = 1;
-        double minY = xChemin[0].getY();
-        for (int i = 1; i < xChemin.length; i++){
-            if (xChemin[i].getY() < minY){
-                size = 1;
-                minY = xChemin[i].getY();
-            }
-            else if (xChemin[i].getY() == minY){
-                size += 1;
+    private void findBricksToDestroy(){
+        if (bricksInPath.size() == 0)
+            return; 
+
+        double minY = bricksInPath.get(0).getY();
+        for (int i = 1; i < bricksInPath.size(); i++){
+            if (bricksInPath.get(i).getY() < minY){
+                minY = bricksInPath.get(i).getY();
             }
         }
-        Brick[] bricks = new Brick[size];
-        int cpt = 0;
-        for (int i = 1; i < xChemin.length; i++){
-            if (xChemin[i].getY() == minY){
-                bricks[cpt++] = xChemin[i];
+        for (int i = 1; i < bricksInPath.size(); i++){
+            if (bricksInPath.get(i).getY() == minY){
+                bricksToDestroys.add(bricksInPath.get(i));
             }
         }
-        return bricks;
     }
 
-
+    public List<Brick> getBricksToDestroy(){
+        return bricksToDestroys;
+    }
 
     @Override
     public void draw(GraphicsContext gc) {
