@@ -102,6 +102,9 @@ public class Bonus extends Sprite {
     }
 
 
+    public boolean isDestroy(){
+        return isDestroy;
+    }
 
     @Override
     public void draw(GraphicsContext gc) {

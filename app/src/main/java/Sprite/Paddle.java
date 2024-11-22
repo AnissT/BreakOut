@@ -48,11 +48,13 @@ public class Paddle extends Sprite {
     // denotes if the paddle’s movement direction has been inverted
     private boolean inverseDirection;
 
-    //
+    // denotes the duration for state transition in seconds
     private double timeTransitionState = 10;
 
+    // denotes a PauseTransition to handle state change after a delay
     private PauseTransition transition;
 
+    //denotes the paths to the images associated with each state
     private String pathImgNormal = "/graphics/emptygift.png";
     private String pathImgFast = "/graphics/fastgift.png";
     private String pathImgSlow = "/graphics/slowgift.png";
@@ -60,12 +62,17 @@ public class Paddle extends Sprite {
     private String pathImgDecreaseWidth = "/graphics/flechesinterieurs.png";
     private String pathImgThreeBall = "/graphics/threeballs.png";
 
-
-
+    // denotes the current state of the object
     private State state;
 
-    enum State{
-        NORMAL, FAST, SLOW, INCREASE_WIDTH, DECREASE_WIDTH, THREE_BALL
+    // denotes an enumeration of possible states
+    enum State {
+        NORMAL,         // Default state with no effect
+        FAST,           // Bonus to speed up
+        SLOW,           // Bonus to slow down
+        INCREASE_WIDTH, // Bonus to increase paddle width
+        DECREASE_WIDTH, // Bonus to decrease paddle width
+        THREE_BALL      // Bonus to spawn three balls
     }
 
     
@@ -84,22 +91,16 @@ public class Paddle extends Sprite {
         super.setImage(pathImgNormal);
     }
 
-    // TODO add acceleration
-    // TODO add deceleration
-
     public State getState(){
         return this.state;
     }
 
+    // Method to change the state and update the associated image
     public void setState(State state){
-        if (transition != null && transition.getStatus() == Animation.Status.RUNNING){
-            transition.stop();
-            transition = null;
-        }
-        boolean createTransition = true;
+        // Update the image based on the current state
+        this.state = state;
         switch (state) {
             case NORMAL:
-                createTransition = false;
                 super.setImage(pathImgNormal);
                 break;
             case FAST:
@@ -118,20 +119,25 @@ public class Paddle extends Sprite {
                 super.setImage(pathImgThreeBall);
                 break;
             default:
-                createTransition = false;
                 break;
         }
-        if (createTransition){
-            transition = new PauseTransition(Duration.seconds(timeTransitionState));
-            transition.setOnFinished(event -> this.resetState());
-            transition.play();
-        }
-        this.state = state;
+        startTransitionToNormal();
     }
 
-    public void resetState(){
-        setState(State.NORMAL);
+    // Method to start a transition back to the NORMAL state
+    private void startTransitionToNormal() {
+        if (transition != null) {
+            transition.stop(); // Stop any ongoing transition
+        }
+
+        // Create a new PauseTransition
+        if (state != State.NORMAL){
+            transition = new PauseTransition(Duration.seconds(timeTransitionState));
+            transition.setOnFinished(event -> setState(State.NORMAL)); // Return to NORMAL state after the duration
+            transition.play(); // Start the transition
+        }
     }
+
 
     /*
      * Gets the position of the paddle.
