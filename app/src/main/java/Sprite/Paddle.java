@@ -256,7 +256,6 @@ public class Paddle extends Sprite {
      * Moves the paddle based on keyboard input, if the mouse is not currently
      * moving.
      */
-
     public void moveKeyboard() {
         if (mouseIsMoving)
             return;
