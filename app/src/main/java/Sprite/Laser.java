@@ -65,7 +65,7 @@ public class Laser extends Sprite {
     private boolean isBrickInPath(Brick brick) {
         double xBrick = brick.getX();
         double width = brick.getWidth();
-        return x >= xBrick && x <= xBrick + width && !brick.isBroken(); // Returns true if the brick intersects the
+        return x > xBrick && x < xBrick + width && !brick.isBroken(); // Returns true if the brick intersects the
                                                                         // laser's path and is not broken
     }
 
@@ -104,6 +104,14 @@ public class Laser extends Sprite {
     // Getter method to retrieve the list of bricks to destroy
     public List<Brick> getBricksToDestroy() {
         return bricksToDestroys;
+    }
+
+    public List<Brick> getBricksInPath() {
+        return bricksInPath;
+    }
+
+    public boolean isDestroy(){
+        return isDestroy;
     }
 
     // Override the draw method to display the laser on the game panel

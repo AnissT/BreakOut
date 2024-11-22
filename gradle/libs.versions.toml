@@ -4,11 +4,13 @@
 [versions]
 guava = "33.2.1-jre"
 junit = "4.13.2"
+mockito = "3.12.4"
 testfx = "4.0.14"
 gson = "2.8.8"
 
 [libraries]
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit = { module = "junit:junit", version.ref = "junit" }
+mockito = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 testfx = { module = "org.testfx:testfx", version.ref = "testfx" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" } 
