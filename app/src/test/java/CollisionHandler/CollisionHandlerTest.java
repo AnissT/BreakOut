@@ -27,7 +27,7 @@ public class CollisionHandlerTest {
 
     private Brick brick;
     private Paddle paddle;
-    private panels.GamePanel gamePanel;
+    private panels.Gamepanel gamePanel;
 
     @BeforeClass
     public static void inittoolKit() {

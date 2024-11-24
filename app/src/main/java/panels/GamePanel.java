@@ -1,6 +1,10 @@
 package panels;
 
 import javafx.util.Duration;
+
+import java.nio.file.Paths;
+import java.util.ArrayList;
+
 import CollisionHandler.CollisionHandler;
 import Sprite.Ball;
 import Sprite.Brick;
@@ -10,12 +14,13 @@ import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import Sprite.Sprite;
+import CollisionHandler.SoundLauncher;
+import Level.LevelData;
 
 /* @author Rayane Bettouche */
-public class GamePanel extends SuperClassPanel {
+public class Gamepanel extends SuperClassPanel {
 
   // Timeline pour gérer l'animation du jeu
   private Timeline timeline;
@@ -29,14 +34,7 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Tableau de briques qui représente la grille de briques
-  private Brick[][] gridbrick;
-
-  public Brick[][] getGridbrick() {
-    return gridbrick;
-  }
-
-  // Canvas pour le rendu graphique du jeu
-  private Canvas canvas = new Canvas();
+  ArrayList<Brick> bricks = new ArrayList<>();
 
   public Canvas getCanvas() {
     return canvas;
@@ -47,7 +45,6 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Contexte graphique du canvas
-  private GraphicsContext gc;
 
   // Raquette du joueur
   private Paddle paddle;
@@ -62,11 +59,30 @@ public class GamePanel extends SuperClassPanel {
 
   // Balle du jeu
   private Ball ball;
+  private int level = 1;
+
+  public int getLevel() {
+    return level;
+  }
+
+  public void setLevel(int level) {
+    this.level = level;
+  }
+
+  private int score;
+
+  public int getScore() {
+    return score;
+  }
+
+  public void setScore(int score) {
+    this.score = score;
+  }
 
   // Constructeur de la classe GamePanel
-  public GamePanel() {
+  public Gamepanel(int level) {
     // Appelle le constructeur de la superclasse avec une image de fond
-    super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+    super(new Image(Gamepanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
 
     // Définition des dimensions du canvas
     this.canvas.setWidth(960);
@@ -82,8 +98,7 @@ public class GamePanel extends SuperClassPanel {
 
     // Initialisation de la balle
     try {
-      ball = new Ball(450, 200, 20, 3, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
-
+      ball = new Ball(450, 200, 20, 3, 5, this, new Image(Gamepanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
       System.out.println("l'image de la balle n'a pas ete trouve");
       // TODO: handle exception
@@ -96,7 +111,11 @@ public class GamePanel extends SuperClassPanel {
     this.getChildren().add(canvas);
 
     // Remplissage de la grille de briques
-    gridbrick = fillGridBricks();
+this.level=level;
+    LevelData data = new LevelData(bricks);
+    System.out.println(
+        "levels/Level" + level + ".json");
+    data.loadLevel("levels/Level" + level + ".json");
 
     // Mise à jour du panneau (démarre l'animation)
     updatePane();
@@ -107,17 +126,6 @@ public class GamePanel extends SuperClassPanel {
    * 
    * @return un tableau de briques à mettre dans la grille
    */
-  public Brick[][] fillGridBricks() {
-    Brick[][] bricks = new Brick[5][12]; // Création d'une grille de briques
-    for (int i = 0; i < bricks.length; i++) {
-      for (int j = 0; j < bricks[i].length; j++) {
-        // Création d'une nouvelle brique normale à chaque position
-        NormalBrick normalBrick = new NormalBrick(80 * j, 30 * i, 30, 80);
-        bricks[i][j] = normalBrick;
-      }
-    }
-    return bricks;
-  }
 
   // Dessine un sprite donné sur le canvas
   public void drawSprite(Sprite sprite) {
@@ -130,11 +138,11 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Dessine toutes les briques dans le tableau donné
-  public void fillBrick(Brick[][] tab) {
-    for (int i = 0; i < tab.length; i++) {
-      for (int j = 0; j < tab[i].length; j++) {
-        tab[i][j].draw(gc);
-      }
+  public void fillBrick() {
+    for (Brick brick : bricks) {
+
+      brick.draw(gc);
+
     }
   }
 
@@ -156,12 +164,12 @@ public class GamePanel extends SuperClassPanel {
    * @return un boolean qui indiqu si le joueur a gagne ou pas
    */
   private boolean isWinner() {
-    for (int i = 0; i < gridbrick.length; i++) {
-      for (Brick brick : gridbrick[i]) {
-        if (!brick.isBroken())
-          return false;// si il reste une brique dans la grille alors le joueur n'a pas encore gagné
-      }
+
+    for (Brick brick : bricks) {
+      if (!brick.isBroken())
+        return false;// si il reste une brique dans la grille alors le joueur n'a pas encore gagné
     }
+
     return true;
   }
 
@@ -169,7 +177,7 @@ public class GamePanel extends SuperClassPanel {
   // jeu
   private void extracted() {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
-    fillBrick(gridbrick); // Dessine les briques
+    fillBrick(); // Dessine les briques
     movePaddle(paddle); // Déplace la raquette
     paddle.moveKeyboard(); // Gère les mouvements de la raquette
     drawSprite(paddle); // Dessine la raquette
@@ -178,20 +186,23 @@ public class GamePanel extends SuperClassPanel {
     // Gère les collisions
     CollisionHandler.HandleBallPaddleCollision(ball, paddle);
     CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
-    for (int i = 0; i < gridbrick.length; i++) {
-      for (Brick brick : gridbrick[i]) {
-        if (!brick.isBroken())
-          CollisionHandler.HandleBallBrickCollision(ball, brick);
-      }
-    }
 
+    for (Brick brick : bricks) {
+      if (!brick.isBroken())
+        CollisionHandler.HandleBallBrickCollision(ball, brick);
+    }
+    SoundLauncher soundLauncher = new SoundLauncher();
     // Vérifie si le joueur a perdu
-    if (verifyLosing())
+    if (verifyLosing()) {
       getStackPane().changeGameToLoser();// elle change le paneau actuel
-    // si le joueur a gagne alors le paneau actuel est redirigé vers le winner
-    // paneal
-    if (isWinner())
+      // si le joueur a gagne alors le paneau actuel est redirigé vers le winner
+      // paneal
+      soundLauncher.play(Gamepanel.class.getResourceAsStream("/audio/bb-gameover.wav").toString());
+    }
+    if (isWinner()) {
+      soundLauncher.play(getClass().getResourceAsStream("/audio/bb-newtlevel.wav").toString());
       getStackPane().changeGameTowinner();
+    }
   }
 
   // Gère le mouvement de la raquette avec les événements clavier

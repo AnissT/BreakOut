@@ -1,5 +1,7 @@
 package panels;
 
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -15,15 +17,17 @@ public class SuperClassPanel extends Pane {
 
     protected Image background; // Image de fond du panneau
 
-    protected StackPane stackPane; // Référence au StackPane associé
+    protected StackPanel stackPane; // Référence au StackPane associé
+    protected GraphicsContext gc;
+    protected Canvas canvas;
 
     // Getter pour le StackPane
-    public StackPane getStackPane() {
+    public StackPanel getStackPane() {
         return stackPane;
     }
 
     // Setter pour le StackPane
-    public void setStackPane(StackPane stackPane) {
+    public void setStackPane(StackPanel stackPane) {
         this.stackPane = stackPane;
     }
 
@@ -42,7 +46,8 @@ public class SuperClassPanel extends Pane {
             System.out.println("erreure de chargement du fichier css");
         }
         this.background = image; // Définit l'image de fond
-
+        this.canvas = new Canvas();
+        gc = canvas.getGraphicsContext2D();
         this.setId(id); // Définit l'identifiant du panneau
         this.setFocused(true); // Donne le focus à ce panneau pour capter les événements clavier
     }

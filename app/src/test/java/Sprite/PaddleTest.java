@@ -8,10 +8,10 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import javafx.application.Platform;
-import panels.GamePanel;
+import panels.Gamepanel;
 
 public class PaddleTest {
-    private GamePanel gamepanel;
+    private Gamepanel gamepanel;
     private Paddle paddle;
     private static double delta = 0.0000001;
 
@@ -25,7 +25,7 @@ public class PaddleTest {
     public void setup() {
         Platform.runLater(() -> {
 
-            gamepanel = new GamePanel();
+            gamepanel = new Gamepanel();
             paddle = new Paddle(null, 0, 0, 40, 5, gamepanel);
         });
     }

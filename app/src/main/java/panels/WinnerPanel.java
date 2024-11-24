@@ -1,7 +1,6 @@
 package panels;
 
 import javafx.animation.RotateTransition;
-import javafx.event.Event;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.text.Text;

@@ -8,7 +8,7 @@ import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
-import panels.GamePanel;
+import panels.Gamepanel;
 
 /*
  *@author Roman Radice
@@ -71,7 +71,7 @@ public class Paddle extends Sprite {
     }
 
     
-    public Paddle(Image image, double x, double y, double width, double height, GamePanel gamepanel) {
+    public Paddle(Image image, double x, double y, double width, double height, Gamepanel gamepanel) {
         super(image, x, y, width, height, gamepanel);
         this.state = State.NORMAL;
         this.maxVelocity = startMaxVelocity;
@@ -81,7 +81,7 @@ public class Paddle extends Sprite {
         this.mouseIsMoving = false;
     }
 
-    public Paddle(double x, double y, double width, double height, GamePanel gamepanel) {
+    public Paddle(double x, double y, double width, double height, Gamepanel gamepanel) {
         this(null, x, y, width, height, gamepanel);
         super.setImage(pathImgNormal);
     }

@@ -12,7 +12,7 @@ import javafx.application.Platform;
 import panels.*;
 
 public class GamePanelTest {
-    GamePanel gamePanel;
+    Gamepanel gamePanel;
     Brick[][] gridBricks;
 
     @BeforeClass
@@ -24,7 +24,7 @@ public class GamePanelTest {
     @Before
     public void setUp() {
         Platform.runLater(() -> {
-            gamePanel = new GamePanel();
+            gamePanel = new Gamepanel();
             gridBricks = gamePanel.fillGridBricks();
         });
     }

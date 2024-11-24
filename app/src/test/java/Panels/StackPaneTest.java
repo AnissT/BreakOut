@@ -12,9 +12,9 @@ import panels.*;
 
 public class StackPaneTest {
 
-    private StackPane stackPane;
+    private StackPanel stackPane;
     private GameOver gameOver;
-    private GamePanel gamePanel;
+    private Gamepanel gamePanel;
     private WelcomePanel welcomePanel;
     private WinnerPanel winnerPanel;
 
@@ -30,11 +30,11 @@ public class StackPaneTest {
         // Instancie les panneaux
         Platform.runLater(() -> {
             gameOver = new GameOver();
-            gamePanel = new GamePanel();
+            gamePanel = new Gamepanel();
             welcomePanel = new WelcomePanel();
             winnerPanel = new WinnerPanel();
             // Initialise le StackPane avec les panneaux
-            stackPane = new StackPane(winnerPanel, gameOver, gamePanel, welcomePanel);
+            stackPane = new StackPanel(winnerPanel, gameOver, gamePanel, welcomePanel);
         });
         waiting();
     }

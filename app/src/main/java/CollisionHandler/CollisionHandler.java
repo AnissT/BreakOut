@@ -7,7 +7,7 @@ import Sprite.Brick;
 import Sprite.Paddle;
 import Sprite.Sprite;
 import javafx.geometry.Rectangle2D;
-import panels.GamePanel;
+import panels.Gamepanel;
 
 public class CollisionHandler {
 
@@ -179,7 +179,7 @@ public class CollisionHandler {
      * @param ball      The ball object involved in the collision.
      * @param gamePanel The game panel.
      */
-    public static void HandleSpriteGamepanelCollision(Ball ball, GamePanel gamepanel) {
+    public static void HandleSpriteGamepanelCollision(Ball ball, Gamepanel gamepanel) {
         double centerX = ball.getBounds().getCenterX();
         double centerY = ball.getBounds().getCenterY();
         double radius = ball.getBounds().getHeight() / 2;
@@ -191,7 +191,7 @@ public class CollisionHandler {
         }
     }
 
-    private static void HandleSpriteGamepanelCollision(Paddle paddle, GamePanel gamepanel) {
+    private static void HandleSpriteGamepanelCollision(Paddle paddle, Gamepanel gamepanel) {
         if (paddle.getX() + paddle.getWidth() == gamepanel.getCanvas().getWidth() && paddle.getDirection() >= 0) {
             paddle.setDirection(0);
         } else {
