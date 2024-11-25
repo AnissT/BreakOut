@@ -29,7 +29,7 @@ public class LevelEditor extends Application {
     private static final int TILE_WIDTH = 80;
     private static final int TILE_HEIGHT = 30;
     // number of tiles at width and height
-    private static final int GRID_WIDTH = 10;
+    private static final int GRID_WIDTH = 12;
     private static final int GRID_HEIGHT = 20;
 
     public List<Brick> bricks = new ArrayList<>();
