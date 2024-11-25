@@ -21,6 +21,14 @@ public class SuperClassPanel extends Pane {
     protected GraphicsContext gc;
     protected Canvas canvas;
 
+    public Canvas getCanvas() {
+        return canvas;
+    }
+
+    public void setCanvas(Canvas canvas) {
+        this.canvas = canvas;
+    }
+
     // Getter pour le StackPane
     public StackPanel getStackPane() {
         return stackPane;
@@ -43,11 +51,12 @@ public class SuperClassPanel extends Pane {
         try {
             this.getStylesheets().add("/css/Panel.css"); // Ajoute la feuille de style CSS
         } catch (NullPointerException e) {
-            System.out.println("erreure de chargement du fichier css");
+            e.printStackTrace();
         }
         this.background = image; // Définit l'image de fond
         this.canvas = new Canvas();
         gc = canvas.getGraphicsContext2D();
+        getChildren().add(canvas);
         this.setId(id); // Définit l'identifiant du panneau
         this.setFocused(true); // Donne le focus à ce panneau pour capter les événements clavier
     }
