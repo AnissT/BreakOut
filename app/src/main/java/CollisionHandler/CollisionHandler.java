@@ -7,7 +7,7 @@ import Sprite.Brick;
 import Sprite.Paddle;
 import Sprite.Sprite;
 import javafx.geometry.Rectangle2D;
-import panels.Gamepanel;
+import panels.GamePanel;
 
 public class CollisionHandler {
 
@@ -158,18 +158,14 @@ public class CollisionHandler {
      */
     public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
-            double ballCenterX = ball.getX() + ball.getDiameter() / 2;
-            double paddleX = paddle.getX();
-            double paddleWidth = paddle.getWidth();
-            double impactPosition = 1.5 * (ballCenterX - paddleX) / paddleWidth;
-            double maxVelocityChange = Math
-                    .sqrt(ball.getYVelocity() * ball.getYVelocity() + ball.getXVelocity() * ball.getXVelocity());
-            double newVelocityX = (impactPosition - 0.75) * maxVelocityChange;
+            double relativeIntersectX = (ball.getX() + ball.getDiameter() / 2) - paddle.getX();
+            double paddleCenter = paddle.getWidth() / 2;
+            double normalizedRelativeIntersectionX = (relativeIntersectX - paddleCenter) / paddleCenter;
 
-            ball.setXVelocity(newVelocityX);
-            ball.setYVelocity(
-                    -Math.sqrt(maxVelocityChange * maxVelocityChange - ball.getXVelocity() * ball.getXVelocity()));
+            ball.setXVelocity((float) normalizedRelativeIntersectionX * Math.abs(ball.getXVelocity()));
+            ball.setYVelocity(-ball.getYVelocity());
         }
+
     }
 
     /**
@@ -179,7 +175,7 @@ public class CollisionHandler {
      * @param ball      The ball object involved in the collision.
      * @param gamePanel The game panel.
      */
-    public static void HandleSpriteGamepanelCollision(Ball ball, Gamepanel gamepanel) {
+    public static void HandleSpriteGamepanelCollision(Ball ball, GamePanel gamepanel) {
         double centerX = ball.getBounds().getCenterX();
         double centerY = ball.getBounds().getCenterY();
         double radius = ball.getBounds().getHeight() / 2;
@@ -191,7 +187,7 @@ public class CollisionHandler {
         }
     }
 
-    private static void HandleSpriteGamepanelCollision(Paddle paddle, Gamepanel gamepanel) {
+    private static void HandleSpriteGamepanelCollision(Paddle paddle, GamePanel gamepanel) {
         if (paddle.getX() + paddle.getWidth() == gamepanel.getCanvas().getWidth() && paddle.getDirection() >= 0) {
             paddle.setDirection(0);
         } else {
