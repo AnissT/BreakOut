@@ -1,24 +1,20 @@
 package panels;
 
 import javafx.util.Duration;
-
-import java.nio.file.Paths;
-import java.util.ArrayList;
-
 import CollisionHandler.CollisionHandler;
 import Sprite.Ball;
 import Sprite.Brick;
-import Sprite.NormalBrick;
 import Sprite.Paddle;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.control.ToolBar;
+import Level.*;
 import javafx.scene.image.Image;
 import Sprite.Sprite;
-import CollisionHandler.SoundLauncher;
-import Level.LevelData;
+
+import java.util.ArrayList;
+
+import CollisionHandler.*;
 
 /* @author Rayane Bettouche */
 public class GamePanel extends SuperClassPanel {
@@ -27,6 +23,7 @@ public class GamePanel extends SuperClassPanel {
   private int WIDTH = 960;
   private int HEIGHT = 500;
   private Timeline timeline;
+  private SoundLauncher soundLauncher;
 
   public Timeline getTimeline() {
     return timeline;
@@ -37,20 +34,9 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Tableau de briques qui représente la grille de briques
-  ArrayList<Brick> bricks = new ArrayList<>();
-
-  // Contexte graphique du canvas
 
   // Raquette du joueur
   private Paddle paddle;
-
-  public Paddle getPaddle() {
-    return paddle;
-  }
-
-  public void setPaddle(Paddle paddle) {
-    this.paddle = paddle;
-  }
 
   // Balle du jeu
   private Ball ball;
@@ -65,6 +51,7 @@ public class GamePanel extends SuperClassPanel {
   }
 
   GamePanelToolBar toolBar;
+  ArrayList<Brick> bricks = new ArrayList<>();
 
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
@@ -73,6 +60,7 @@ public class GamePanel extends SuperClassPanel {
     this.level = level;
     toolBar = new GamePanelToolBar();
     getChildren().add(toolBar);
+    SoundLauncher soundLauncher = new SoundLauncher();
     // Définition des dimensions du canvas
     this.canvas.setWidth(WIDTH);
     this.canvas.setHeight(HEIGHT);
@@ -121,10 +109,9 @@ public class GamePanel extends SuperClassPanel {
 
   // Dessine toutes les briques dans le tableau donné
   public void fillBrick() {
+
     for (Brick brick : bricks) {
-
       brick.draw(gc);
-
     }
   }
 
@@ -146,7 +133,6 @@ public class GamePanel extends SuperClassPanel {
    * @return un boolean qui indiqu si le joueur a gagne ou pas
    */
   private boolean isWinner() {
-
     for (Brick brick : bricks) {
       if (!brick.isBroken())
         return false;// si il reste une brique dans la grille alors le joueur n'a pas encore gagné
@@ -173,7 +159,7 @@ public class GamePanel extends SuperClassPanel {
       if (!brick.isBroken())
         CollisionHandler.HandleBallBrickCollision(ball, brick);
     }
-    SoundLauncher soundLauncher = new SoundLauncher();
+
     // Vérifie si le joueur a perdu
     if (verifyLosing()) {
       getStackPane().changeGameToLoser();// elle change le paneau actuel

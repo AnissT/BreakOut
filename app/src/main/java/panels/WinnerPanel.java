@@ -1,6 +1,7 @@
 package panels;
 
 import javafx.animation.RotateTransition;
+import javafx.event.Event;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.text.Text;
@@ -9,17 +10,7 @@ import javafx.util.Duration;
 public class WinnerPanel extends SuperClassPanel {
 
     public WinnerPanel() {
-        super(null, "WinnerPanel");
-        // Appelle le constructeur de la classe parente avec l'image de fond et
-        // l'identifiant
-        try {
-            Image background = new Image(WelcomePanel.class.getResourceAsStream("/graphics/WinnerImage.jpeg"));
-            setBackground(background);
-
-        } catch (Exception e) {
-            System.out.println("l'image du nackground ne peut etre charge");
-
-        }
+        super(new Image(WinnerPanel.class.getResourceAsStream("/graphics/WinnerImage.png")), "WinnerPanel");
         Text text = new Text("You win");
         Text text1 = new Text("Score:");
         text.setId("YouWin");

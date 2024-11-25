@@ -60,30 +60,32 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
         // Initialisation des états de visibilité
         welcomePanel.setVisible(true); // Affiche le panneau d'accueil au départ
-
         // Ajoute tous les panneaux au StackPane
         this.getChildren().addAll(welcomePanel);
     }
 
     // Change l'affichage du WelcomePanel vers le GamePanel
     public void changeWelcomeTogame() {
-        if (welcomePanel.getSeleceted_level() > 0 && welcomePanel.getSeleceted_level() < 10)
+        if (welcomePanel.getSeleceted_level() > 0 && welcomePanel.getSeleceted_level() < 10) {
             gamePanel = new GamePanel(welcomePanel.seleceted_level);
-        getChildren().add(gamePanel);
-        gamePanel.setStackPane(this);
-        System.out.println(gamePanel.getLevel());
-        welcomePanel.setVisible(false); // Cache le panneau d'accueil
-        gamePanel.setVisible(true); // Affiche le panneau de jeu
-        gamePanel.requestFocus(); // Demande le focus pour le panneau de jeu
+            getChildren().add(gamePanel);
+            gamePanel.setStackPane(this);
+            welcomePanel.setVisible(false); // Cache le panneau d'accueil
+            gamePanel.setVisible(true); // Affiche le panneau de jeu
+            gamePanel.getTimeline().play(); // Démarre la timeline du jeu
+            gamePanel.requestFocus(); // Demande le focus pour le panneau de jeu
+        }
     }
 
     // Change l'affichage du GamePanel vers le WinnerPanel
     public void changeGameTowinner() {
         // Crée une transition de pause de 1 seconde avant de montrer le panneau de
         // victoire
+
         WinnerPanel winnerPanel = new WinnerPanel();
         winnerPanel.setStackPane(this);
         getChildren().add(winnerPanel);
+
         PauseTransition pauseTransition = new PauseTransition(Duration.millis(1000));
         pauseTransition.play(); // Démarre la pause
         gamePanel.setVisible(false);
@@ -93,9 +95,11 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
     // Change l'affichage du GamePanel vers le GameOver
     public void changeGameToLoser() {
+
         gameOver = new GameOver();
         gameOver.setStackPane(this);
         getChildren().add(gameOver);
+
         gamePanel.setVisible(false); // Cache le panneau de jeu
         gameOver.setVisible(true); // Affiche le panneau de fin de jeu
         gameOver.requestFocus(); // Demande le focus pour le panneau de fin de jeu
