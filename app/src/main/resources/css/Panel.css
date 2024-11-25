@@ -116,3 +116,7 @@
     -fx-font-weight: bold;
     -fx-text-fill: yellow;
 }
+
+#toolbar {
+    -fx-background-color: rgb(167, 164, 164);
+}
