@@ -8,7 +8,7 @@ import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
-import panels.Gamepanel;
+import panels.GamePanel;
 
 /*
  *@author Roman Radice
@@ -62,17 +62,14 @@ public class Paddle extends Sprite {
     private String pathImgDecreaseWidth = "/graphics/flechesinterieurs.png";
     private String pathImgThreeBall = "/graphics/threeballs.png";
 
-
-
     private State state;
 
-    enum State{
+    enum State {
         NORMAL, FAST, SLOW, INCREASE_WIDTH, DECREASE_WIDTH, THREE_BALL
     }
 
-    
-    public Paddle(Image image, double x, double y, double width, double height, Gamepanel gamepanel) {
-        super(image, x, y, width, height, gamepanel);
+    public Paddle(Image image, double x, double y, double width, double height, GamePanel gamePanel) {
+        super(image, x, y, width, height, gamePanel);
         this.state = State.NORMAL;
         this.maxVelocity = startMaxVelocity;
         this.velocity = 0;
@@ -81,7 +78,7 @@ public class Paddle extends Sprite {
         this.mouseIsMoving = false;
     }
 
-    public Paddle(double x, double y, double width, double height, Gamepanel gamepanel) {
+    public Paddle(double x, double y, double width, double height, GamePanel gamepanel) {
         this(null, x, y, width, height, gamepanel);
         super.setImage(pathImgNormal);
     }
@@ -89,12 +86,12 @@ public class Paddle extends Sprite {
     // TODO add acceleration
     // TODO add deceleration
 
-    public State getState(){
+    public State getState() {
         return this.state;
     }
 
-    public void setState(State state){
-        if (transition != null && transition.getStatus() == Animation.Status.RUNNING){
+    public void setState(State state) {
+        if (transition != null && transition.getStatus() == Animation.Status.RUNNING) {
             transition.stop();
             transition = null;
         }
@@ -123,7 +120,7 @@ public class Paddle extends Sprite {
                 createTransition = false;
                 break;
         }
-        if (createTransition){
+        if (createTransition) {
             transition = new PauseTransition(Duration.seconds(timeTransitionState));
             transition.setOnFinished(event -> this.resetState());
             transition.play();
@@ -131,7 +128,7 @@ public class Paddle extends Sprite {
         this.state = state;
     }
 
-    public void resetState(){
+    public void resetState() {
         setState(State.NORMAL);
     }
 

@@ -21,7 +21,7 @@ import CollisionHandler.SoundLauncher;
 import Level.LevelData;
 
 /* @author Rayane Bettouche */
-public class Gamepanel extends SuperClassPanel {
+public class GamePanel extends SuperClassPanel {
 
   // Timeline pour gérer l'animation du jeu
   private int WIDTH = 960;
@@ -67,9 +67,9 @@ public class Gamepanel extends SuperClassPanel {
   GamePanelToolBar toolBar;
 
   // Constructeur de la classe GamePanel
-  public Gamepanel(int level) {
+  public GamePanel(int level) {
     // Appelle le constructeur de la superclasse avec une image de fond
-    super(new Image(Gamepanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+    super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
     this.level = level;
     toolBar = new GamePanelToolBar();
     getChildren().add(toolBar);
@@ -89,7 +89,7 @@ public class Gamepanel extends SuperClassPanel {
 
     // Initialisation de la balle
     try {
-      ball = new Ball(450, 200, 20, 3, 5, this, new Image(Gamepanel.class.getResourceAsStream("/graphics/Ball.png")));
+      ball = new Ball(450, 200, 20, 3, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -179,7 +179,7 @@ public class Gamepanel extends SuperClassPanel {
       getStackPane().changeGameToLoser();// elle change le paneau actuel
       // si le joueur a gagne alors le paneau actuel est redirigé vers le winner
       // paneal
-      soundLauncher.play(Gamepanel.class.getResourceAsStream("/audio/bb-gameover.wav").toString());
+      soundLauncher.play(GamePanel.class.getResourceAsStream("/audio/bb-gameover.wav").toString());
     }
     if (isWinner()) {
       soundLauncher.play(getClass().getResourceAsStream("/audio/bb-newtlevel.wav").toString());

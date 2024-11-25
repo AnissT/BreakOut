@@ -4,7 +4,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import panels.Gamepanel;
+import panels.GamePanel;
 import javafx.scene.Node;
 
 /**
@@ -22,7 +22,7 @@ public abstract class Sprite {
     protected double y;
     protected double width;
     protected double height;
-    protected Gamepanel gamepanel;
+    protected GamePanel gamepanel;
 
     /**
      * Constructor for the Sprite.
@@ -48,7 +48,7 @@ public abstract class Sprite {
      * @param y         The initial y position of the sprite.
      * @param gamepanel The game scene that this sprite is part of.
      */
-    public Sprite(Image image, double x, double y, Gamepanel gamepanel) {
+    public Sprite(Image image, double x, double y, GamePanel gamepanel) {
         this.image = image;
         this.x = x;
         this.y = y;
@@ -81,7 +81,7 @@ public abstract class Sprite {
      * @param height    height of the sprite
      * @param gamepanel The game scene that this sprite is part of.
      */
-    public Sprite(Image image, double x, double y, double width, double height, Gamepanel gamepanel) {
+    public Sprite(Image image, double x, double y, double width, double height, GamePanel gamepanel) {
         this.image = image;
         this.x = x;
         this.y = y;

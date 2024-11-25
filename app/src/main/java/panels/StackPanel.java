@@ -17,13 +17,13 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     }
 
     // Panneau de jeu
-    private Gamepanel gamePanel;
+    private GamePanel gamePanel;
 
-    public Gamepanel getGamePanel() {
+    public GamePanel getGamePanel() {
         return gamePanel;
     }
 
-    public void setGamePanel(Gamepanel gamePanel) {
+    public void setGamePanel(GamePanel gamePanel) {
         this.gamePanel = gamePanel;
     }
 
@@ -68,7 +68,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     // Change l'affichage du WelcomePanel vers le GamePanel
     public void changeWelcomeTogame() {
         if (welcomePanel.getSeleceted_level() > 0 && welcomePanel.getSeleceted_level() < 10)
-            gamePanel = new Gamepanel(welcomePanel.seleceted_level);
+            gamePanel = new GamePanel(welcomePanel.seleceted_level);
         getChildren().add(gamePanel);
         gamePanel.setStackPane(this);
         System.out.println(gamePanel.getLevel());
