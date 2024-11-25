@@ -16,7 +16,7 @@ import javafx.scene.layout.Pane;
 public class SuperClassPanel extends Pane {
 
     protected Image background; // Image de fond du panneau
-    protected StackPane stackPane; // Référence au StackPane associé
+    protected StackPanel stackPane; // Référence au StackPane associé
     protected Canvas canvas;
     protected GraphicsContext gc;
 
