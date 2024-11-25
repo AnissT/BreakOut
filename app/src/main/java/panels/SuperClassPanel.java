@@ -30,12 +30,12 @@ public class SuperClassPanel extends Pane {
     }
 
     // Getter pour le StackPane
-    public StackPanel getStackPane() {
+    public StackPanel getStackPanel() {
         return stackPane;
     }
 
     // Setter pour le StackPane
-    public void setStackPane(StackPanel stackPane) {
+    public void setStackPanel(StackPanel stackPane) {
         this.stackPane = stackPane;
     }
 

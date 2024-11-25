@@ -56,7 +56,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
         // Lien des panneaux avec le StackPane
 
-        welcomePanel.setStackPane(this);
+        welcomePanel.setStackPanel(this);
 
         // Initialisation des états de visibilité
         welcomePanel.setVisible(true); // Affiche le panneau d'accueil au départ
@@ -69,7 +69,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         if (welcomePanel.getSeleceted_level() > 0 && welcomePanel.getSeleceted_level() < 10) {
             gamePanel = new GamePanel(welcomePanel.seleceted_level);
             getChildren().add(gamePanel);
-            gamePanel.setStackPane(this);
+            gamePanel.setStackPanel(this);
             welcomePanel.setVisible(false); // Cache le panneau d'accueil
             gamePanel.setVisible(true); // Affiche le panneau de jeu
             gamePanel.getTimeline().play(); // Démarre la timeline du jeu
@@ -83,7 +83,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         // victoire
 
         WinnerPanel winnerPanel = new WinnerPanel();
-        winnerPanel.setStackPane(this);
+        winnerPanel.setStackPanel(this);
         getChildren().add(winnerPanel);
 
         PauseTransition pauseTransition = new PauseTransition(Duration.millis(1000));
@@ -97,7 +97,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     public void changeGameToLoser() {
 
         gameOver = new GameOver();
-        gameOver.setStackPane(this);
+        gameOver.setStackPanel(this);
         getChildren().add(gameOver);
 
         gamePanel.setVisible(false); // Cache le panneau de jeu

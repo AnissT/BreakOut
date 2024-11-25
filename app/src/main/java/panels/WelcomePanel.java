@@ -62,7 +62,7 @@ public class WelcomePanel extends SuperClassPanel {
         // Action à réaliser lorsque le bouton est cliqué
         btn.setOnAction(event -> {
             System.out.println("boutton clique ");
-            this.getStackPane().changeWelcomeTogame(); // Change le panneau d'accueil pour le panneau de jeu
+            this.getStackPanel().changeWelcomeTogame(); // Change le panneau d'accueil pour le panneau de jeu
 
         });
 

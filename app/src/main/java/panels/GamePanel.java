@@ -4,6 +4,7 @@ import javafx.util.Duration;
 import CollisionHandler.CollisionHandler;
 import Sprite.Ball;
 import Sprite.Brick;
+import Sprite.NormalBrick;
 import Sprite.Paddle;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
@@ -60,7 +61,7 @@ public class GamePanel extends SuperClassPanel {
     this.level = level;
     toolBar = new GamePanelToolBar();
     getChildren().add(toolBar);
-    SoundLauncher soundLauncher = new SoundLauncher();
+
     // Définition des dimensions du canvas
     this.canvas.setWidth(WIDTH);
     this.canvas.setHeight(HEIGHT);
@@ -96,6 +97,17 @@ public class GamePanel extends SuperClassPanel {
    * 
    * @return un tableau de briques à mettre dans la grille
    */
+  public Brick[][] fillGridBricks() {
+    Brick[][] bricks = new Brick[5][12]; // Création d'une grille de briques
+    for (int i = 0; i < bricks.length; i++) {
+      for (int j = 0; j < bricks[i].length; j++) {
+        // Création d'une nouvelle brique normale à chaque position
+        NormalBrick normalBrick = new NormalBrick(80 * j, 30 * i, 30, 80);
+        bricks[i][j] = normalBrick;
+      }
+    }
+    return bricks;
+  }
 
   // Dessine un sprite donné sur le canvas
   public void drawSprite(Sprite sprite) {
@@ -137,7 +149,6 @@ public class GamePanel extends SuperClassPanel {
       if (!brick.isBroken())
         return false;// si il reste une brique dans la grille alors le joueur n'a pas encore gagné
     }
-
     return true;
   }
 
@@ -160,17 +171,28 @@ public class GamePanel extends SuperClassPanel {
         CollisionHandler.HandleBallBrickCollision(ball, brick);
     }
 
+    for (Brick brick : bricks) {
+      if (!brick.isBroken())
+        CollisionHandler.HandleBallBrickCollision(ball, brick);
+    }
+
     // Vérifie si le joueur a perdu
     if (verifyLosing()) {
-      getStackPane().changeGameToLoser();// elle change le paneau actuel
+      getStackPanel().changeGameToLoser();// elle change le paneau actuel
       // si le joueur a gagne alors le paneau actuel est redirigé vers le winner
       // paneal
       soundLauncher.play(GamePanel.class.getResourceAsStream("/audio/bb-gameover.wav").toString());
     }
     if (isWinner()) {
       soundLauncher.play(getClass().getResourceAsStream("/audio/bb-newtlevel.wav").toString());
-      getStackPane().changeGameTowinner();
+      getStackPanel().changeGameTowinner();
     }
+    // Vérifie si le joueur a perdu
+    if (verifyLosing())
+      getStackPanel().changeGameToLoser();
+    if (isWinner())
+      getStackPanel().changeGameTowinner();
+
   }
 
   // Gère le mouvement de la raquette avec les événements clavier

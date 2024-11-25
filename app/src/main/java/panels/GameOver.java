@@ -39,7 +39,7 @@ public class GameOver extends SuperClassPanel {
         btn.setId("Restart"); // Attribue un identifiant au bouton
         btn.setDefaultButton(true);
         btn.setOnAction(event -> {
-            this.getStackPane().changeWinnerOrLoserToWelcome();
+            this.getStackPanel().changeWinnerOrLoserToWelcome();
             ;
         });
         // Positionnement du texte et du bouton
