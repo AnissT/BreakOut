@@ -58,14 +58,16 @@ public class WelcomePanel extends SuperClassPanel {
         btn.setLayoutX(400); // Position X du bouton
         btn.setLayoutY(350); // Position Y du bouton
         btn.setDefaultButton(true); // Définit ce bouton comme le bouton par défaut
-
+        this.getChildren().add(btn);
         // Action à réaliser lorsque le bouton est cliqué
         btn.setOnAction(event -> {
+            System.out.println("boutton clique ");
             this.getStackPane().changeWelcomeTogame(); // Change le panneau d'accueil pour le panneau de jeu
+
         });
 
         // Ajoute le bouton au panneau
-        this.getChildren().add(btn);
+
     }
 
 }
