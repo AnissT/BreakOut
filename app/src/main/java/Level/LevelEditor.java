@@ -18,32 +18,32 @@ import java.util.List;
 import java.io.File;
 import java.util.ArrayList;
 
+
 import Sprite.*;
 
 /**
- * @author Zhang Wenxiang
+ *@author Zhang Wenxiang
  */
 
-public class LevelEditor extends Application {
+public class LevelEditor extends Application{
 
-    private static final int TILE_WIDTH = 80;
-    private static final int TILE_HEIGHT = 30;
-    // number of tiles at width and height
+    private static final int TILE_WIDTH = 50;
+    private static final int TILE_HEIGHT = 25;
+    //number of tiles at width and height
     private static final int GRID_WIDTH = 10;
     private static final int GRID_HEIGHT = 20;
 
     public List<Brick> bricks = new ArrayList<>();
+    
+    private LevelData levelData = new LevelData(bricks); 
 
-    private LevelData levelData = new LevelData(bricks);
+    //current selected brick type, normal brick by default
+    private String selectedBrickType = "NormalBrick"; 
 
-    // current selected brick type, normal brick by default
-    private String selectedBrickType = "NormalBrick";
-
-    // allows users to give a name to the level files
-    // allows users to search a level from the level files
+    //allows users to give a name to the level files
+    //allows users to search a level from the level files
     TextField fileNameInput;
     FileChooser fileChooser;
-
     @Override
     public void start(Stage primaryStage) throws Exception {
 
@@ -53,7 +53,7 @@ public class LevelEditor extends Application {
         BorderPane root = new BorderPane();
 
         Canvas canvas = new Canvas(GRID_WIDTH * TILE_WIDTH, GRID_HEIGHT * TILE_HEIGHT);
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        GraphicsContext gc = canvas.getGraphicsContext2D(); 
 
         drawGrid(gc);
         drawBricks(gc);
@@ -64,7 +64,7 @@ public class LevelEditor extends Application {
          * creares a brick type selector
          */
         ComboBox<String> brickTypeSelector = new ComboBox<>();
-        brickTypeSelector.getItems().addAll("NormalBrick", "StrongBrick", "PowerUpBrick");
+        brickTypeSelector.getItems().addAll("NormalBrick", "StrongBrick", "PowerUpBrick"); 
         brickTypeSelector.setValue("NormalBrick"); // default choice
         brickTypeSelector.setOnAction(e -> selectedBrickType = brickTypeSelector.getValue());
 
@@ -79,13 +79,15 @@ public class LevelEditor extends Application {
 
         fileChooser = new FileChooser();
         fileChooser.setTitle("Open Level File");
-        fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-        fileChooser.setInitialDirectory(new File(LevelData.LEVEL_PATH));
+            fileChooser.getExtensionFilters().addAll(
+                    new FileChooser.ExtensionFilter("JSON Files", "*.json")
+            );
+            fileChooser.setInitialDirectory(new File(LevelData.LEVEL_PATH));
+
 
         fileNameInput = new TextField();
         fileNameInput.setPromptText("Enter file name...");
-
+        
         Button saveButton = new Button("Save Level");
         saveButton.setOnAction(e -> saveLevel());
 
@@ -110,16 +112,17 @@ public class LevelEditor extends Application {
         primaryStage.show();
     }
 
+
     /**
      * Generates or destroys brick object in the clicked grid
      */
     private void handleMouseClick(MouseEvent e, GraphicsContext gc) {
         int x = (int) (e.getX() / TILE_WIDTH) * TILE_WIDTH;
         int y = (int) (e.getY() / TILE_HEIGHT) * TILE_HEIGHT;
-
+    
         boolean brickExists = false;
         Brick clickedBrick = null;
-
+    
         for (Brick brick : bricks) {
             if (brick.getX() == x && brick.getY() == y) {
                 brickExists = true;
@@ -127,7 +130,7 @@ public class LevelEditor extends Application {
                 break;
             }
         }
-
+    
         if (brickExists) {
             bricks.remove(clickedBrick);
         } else {
@@ -143,13 +146,14 @@ public class LevelEditor extends Application {
                     newBrick = new PowerUpBrick(x, y, TILE_WIDTH, TILE_HEIGHT);
                     break;
                 default:
-                    newBrick = new NormalBrick(x, y, TILE_WIDTH, TILE_WIDTH);
+                    newBrick = new NormalBrick(x, y, TILE_WIDTH, TILE_HEIGHT);
                     break;
             }
 
             bricks.add(newBrick);
         }
-
+    
+        
         drawGrid(gc);
         drawBricks(gc);
     }
@@ -179,23 +183,23 @@ public class LevelEditor extends Application {
             brick.draw(gc);
         }
     }
-
+    
     /**
      * 
      * imports a level
      */
     public void loadLevel(GraphicsContext gc, Stage primaryStage) {
-
+        
         File selectedFile = fileChooser.showOpenDialog(primaryStage);
-        if (selectedFile != null) {
-            String filePath = selectedFile.getAbsolutePath();
-            levelData.loadLevel(filePath);
-
-            drawGrid(gc);
-            drawBricks(gc);
-        } else {
-            System.out.println("No file selected.");
-        }
+            if (selectedFile != null) {
+                String filePath = selectedFile.getAbsolutePath();
+                levelData.loadLevel(filePath);  
+                
+                drawGrid(gc); 
+                drawBricks(gc);
+            } else {
+                System.out.println("No file selected.");
+            }
 
         System.out.println("Loading level");
     }
@@ -210,11 +214,11 @@ public class LevelEditor extends Application {
 
         System.out.println(fileName);
         if (!fileName.isEmpty()) {
-            levelData.saveLevel(fileName);
+            levelData.saveLevel(fileName); 
             System.out.println("Saved Level " + fileName);
         } else {
 
-            // TODO : change this log into a warning window or something
+            //TODO : change this log into a warning window or something
             System.out.println("Please enter a valid file name.");
         }
 
@@ -232,10 +236,10 @@ public class LevelEditor extends Application {
         drawBricks(gc);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args){
         File file = new File(LevelData.LEVEL_PATH);
         System.out.println("Levels stored in: " + file.getAbsolutePath());
         launch(args);
     }
-
+    
 }
