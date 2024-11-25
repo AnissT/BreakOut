@@ -14,6 +14,7 @@ import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.control.ToolBar;
 import javafx.scene.image.Image;
 import Sprite.Sprite;
 import CollisionHandler.SoundLauncher;
@@ -23,6 +24,8 @@ import Level.LevelData;
 public class Gamepanel extends SuperClassPanel {
 
   // Timeline pour gérer l'animation du jeu
+  private int WIDTH = 960;
+  private int HEIGHT = 500;
   private Timeline timeline;
 
   public Timeline getTimeline() {
@@ -35,14 +38,6 @@ public class Gamepanel extends SuperClassPanel {
 
   // Tableau de briques qui représente la grille de briques
   ArrayList<Brick> bricks = new ArrayList<>();
-
-  public Canvas getCanvas() {
-    return canvas;
-  }
-
-  public void setCanvas(Canvas canvas) {
-    this.canvas = canvas;
-  }
 
   // Contexte graphique du canvas
 
@@ -69,52 +64,39 @@ public class Gamepanel extends SuperClassPanel {
     this.level = level;
   }
 
-  private int score;
-
-  public int getScore() {
-    return score;
-  }
-
-  public void setScore(int score) {
-    this.score = score;
-  }
+  GamePanelToolBar toolBar;
 
   // Constructeur de la classe GamePanel
   public Gamepanel(int level) {
     // Appelle le constructeur de la superclasse avec une image de fond
     super(new Image(Gamepanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
-
+    this.level = level;
+    toolBar = new GamePanelToolBar();
+    getChildren().add(toolBar);
     // Définition des dimensions du canvas
-    this.canvas.setWidth(960);
-    this.canvas.setHeight(500);
-
+    this.canvas.setWidth(WIDTH);
+    this.canvas.setHeight(HEIGHT);
+    canvas.setLayoutX(0);
+    canvas.setLayoutY(toolBar.HEIGHT);
     // Initialisation de la raquette
     try {
-      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450, 450, 100, 20,
+      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
+          450 - toolBar.HEIGHT, 100, 20,
           this);
     } catch (Exception e) {
-      System.out.println("l'image du paddle n'a pas ete trouve");
+      e.printStackTrace();
     }
 
     // Initialisation de la balle
     try {
       ball = new Ball(450, 200, 20, 3, 5, this, new Image(Gamepanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
-      System.out.println("l'image de la balle n'a pas ete trouve");
-      // TODO: handle exception
+      e.printStackTrace();
     }
 
-    // Obtention du contexte graphique pour le dessin
-    this.gc = canvas.getGraphicsContext2D();
-
-    // Ajout du canvas à la vue
-    this.getChildren().add(canvas);
-
     // Remplissage de la grille de briques
-this.level=level;
+
     LevelData data = new LevelData(bricks);
-    System.out.println(
-        "levels/Level" + level + ".json");
     data.loadLevel("levels/Level" + level + ".json");
 
     // Mise à jour du panneau (démarre l'animation)
