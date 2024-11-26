@@ -6,17 +6,15 @@ import javafx.scene.image.Image;
  * @author Zhang Wenxiang
  */
 
-public class PowerUpBrick extends Brick{
+public class PowerUpBrick extends Brick {
 
-    private final String imagePath = "/Sprite/PowerUpBrick.png";
+    private final String imagePath = "/graphics/RedBrique.png";
 
     public int health = 1;
-
 
     public PowerUpBrick(double x, double y, double width, double height) {
         super(null, x, y, width, height);
         super.setImage(this.imagePath);
-        System.out.println("Image dimensions: width = " + this.image.getWidth() + ", height = " + this.image.getHeight());
 
     }
 
@@ -26,10 +24,10 @@ public class PowerUpBrick extends Brick{
     public PowerUpBrick(Image image, double x, double y, double width, double height) {
         super(image, x, y, width, height);
     }
-    
+
     @Override
-    public void destroy(){
+    public void destroy() {
         super.destroy();
-        //TODO : drop power ups when destroyed
+        // TODO : drop power ups when destroyed
     }
 }
