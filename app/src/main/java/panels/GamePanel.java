@@ -49,6 +49,10 @@ public class GamePanel extends SuperClassPanel {
   // Raquette du joueur
   private Paddle paddle;
 
+  public Paddle getPaddle() {
+    return paddle;
+  }
+
   // Balle du jeu
   private Ball ball;
 
