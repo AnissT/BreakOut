@@ -64,7 +64,7 @@ public class Paddle extends Sprite {
 
     private State state;
 
-    enum State {
+    public enum State {
         NORMAL, FAST, SLOW, INCREASE_WIDTH, DECREASE_WIDTH, THREE_BALL
     }
 
