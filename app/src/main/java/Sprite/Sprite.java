@@ -63,21 +63,6 @@ public abstract class Sprite {
      * @param y         The initial y position of the sprite.
      * @param gamepanel The game scene that this sprite is part of.
      */
-    public Sprite(Image image, double x, double y, GamePanel gamepanel) {
-        this.image = image;
-        this.x = x;
-        this.y = y;
-        this.gamepanel = gamepanel;
-    }
-
-    /**
-     * Constructor for the Sprite.
-     * 
-     * @param image     The image to be used for the sprite.
-     * @param x         The initial x position of the sprite.
-     * @param y         The initial y position of the sprite.
-     * @param gamepanel The game scene that this sprite is part of.
-     */
     public Sprite(Image image, double x, double y, double width, double height) {
         this.image = image;
         this.x = x;

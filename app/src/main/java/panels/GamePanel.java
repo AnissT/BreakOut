@@ -213,7 +213,7 @@ public class GamePanel extends SuperClassPanel {
     });
   }
 
-  public Brick[][] getGridbrick() {
-      return gridbrick;
+  public ArrayList<Brick> getbricks() {
+      return bricks;
   }
 }
