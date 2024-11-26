@@ -3,6 +3,8 @@ package panels;
 import javafx.util.Duration;
 import CollisionHandler.CollisionHandler;
 import Sprite.Ball;
+import Sprite.Bonus;
+import Sprite.Bonus.TYPE_BONUS;
 import Sprite.Brick;
 import Sprite.NormalBrick;
 import Sprite.Paddle;
@@ -14,8 +16,14 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import Sprite.Sprite;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 /* @author Rayane Bettouche */
 public class GamePanel extends SuperClassPanel {
+
+  Random random;
 
   // Timeline pour gérer l'animation du jeu
   private Timeline timeline;
@@ -28,6 +36,8 @@ public class GamePanel extends SuperClassPanel {
   public void setTimeline(Timeline timeline) {
     this.timeline = timeline;
   }
+
+  private List<Bonus> bonus;
 
   // Tableau de briques qui représente la grille de briques
   private Brick[][] gridbrick;
@@ -55,7 +65,13 @@ public class GamePanel extends SuperClassPanel {
   // Constructeur de la classe GamePanel
   public GamePanel() {
     // Appelle le constructeur de la superclasse avec une image de fond
+
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+
+    random = new Random();
+
+    // Initialisation du tableau contenant les bonus actifs
+    bonus = new ArrayList<>();
 
     // Définition des dimensions du canvas
     this.canvas.setWidth(960);
@@ -93,8 +109,10 @@ public class GamePanel extends SuperClassPanel {
     Brick[][] bricks = new Brick[5][12]; // Création d'une grille de briques
     for (int i = 0; i < bricks.length; i++) {
       for (int j = 0; j < bricks[i].length; j++) {
+        // Tirage de Bonus aléatoire pour chaque brick
+        TYPE_BONUS type = Bonus.typeOfTheBrick(random.nextInt(100));
         // Création d'une nouvelle brique normale à chaque position
-        NormalBrick normalBrick = new NormalBrick(80 * j, 30 * i, 30, 80);
+        NormalBrick normalBrick = new NormalBrick(80 * j, 30 * i, 30, 80, type);
         bricks[i][j] = normalBrick;
       }
     }
@@ -109,6 +127,19 @@ public class GamePanel extends SuperClassPanel {
   // Dessine la balle sur le canvas
   void drawBall() {
     ball.draw(gc);
+  }
+
+  // Dessine les bonus sur le canvas
+  void drawBonus() {
+    for (Bonus b: bonus){
+      b.draw(gc);
+    }
+  }
+
+  void moveBonus() {
+    for (Bonus b: bonus){
+      b.move();
+    }
   }
 
   // Dessine toutes les briques dans le tableau donné
@@ -157,6 +188,8 @@ public class GamePanel extends SuperClassPanel {
     drawSprite(paddle); // Dessine la raquette
     drawSprite(ball); // Dessine la balle
     ball.move(); // Déplace la balle
+    moveBonus();
+    drawBonus();
     // Gère les collisions
     CollisionHandler.HandleBallPaddleCollision(ball, paddle);
     CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
