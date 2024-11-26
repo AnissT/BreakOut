@@ -30,7 +30,7 @@ public class Bonus extends Sprite {
     private String pathPoints500;
 
     // Enum to define the various types of bonuses
-    enum TYPE_BONUS {
+    public enum TYPE_BONUS {
         FAST_PADDLE,       // Bonus to increase paddle speed
         SLOW_PADDLE,       // Bonus to decrease paddle speed
         INCREASE_WIDTH_PADDLE, // Bonus to increase paddle width
@@ -57,6 +57,36 @@ public class Bonus extends Sprite {
         this(null, x, y, width, height, type); // Delegate to the main constructor
         this.setImage();                       // Set the appropriate image based on the type
     }
+
+    public static TYPE_BONUS typeOfTheBrick(int score) {
+        if (score <= 5)
+            return TYPE_BONUS.FAST_PADDLE;
+        else if (score <= 10)
+            return TYPE_BONUS.SLOW_PADDLE;
+        else if (score <= 15)
+            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
+        else if (score <= 20)
+            return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
+        else if (score <= 25)
+            return TYPE_BONUS.THREE_BALL;
+        else if (score <= 30)
+            return TYPE_BONUS.FAST_BALL;
+        else if (score <= 35)
+            return TYPE_BONUS.SLOW_BALL;
+        else if (score <= 40)
+            return TYPE_BONUS.ONE_UP;
+        else if (score <= 45)
+            return TYPE_BONUS.FIRE_BALL;
+        else if (score <= 50)
+            return TYPE_BONUS.POINTS_50;
+        else if (score <= 55)
+            return TYPE_BONUS.POINTS_100;
+        else if (score <= 60)
+            return TYPE_BONUS.POINTS_500;
+        else 
+            return null;
+    }
+    
 
     // Method to set the image of the bonus based on its type
     public void setImage() {
