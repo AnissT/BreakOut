@@ -1,7 +1,6 @@
 package panels;
 
 import javafx.util.Duration;
-import CollisionHandler.CollisionHandler;
 import Sprite.Ball;
 import Sprite.Bonus;
 import Sprite.Bonus.TYPE_BONUS;
@@ -13,9 +12,12 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import Level.*;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import Sprite.Sprite;
+import Sprite.Paddle.State;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
@@ -41,6 +43,8 @@ public class GamePanel extends SuperClassPanel {
   }
 
   private List<Bonus> bonus;
+
+  private List<TYPE_BONUS> stockageBonus;
 
   // Tableau de briques qui représente la grille de briques
 
@@ -76,6 +80,9 @@ public class GamePanel extends SuperClassPanel {
     // Initialisation du tableau contenant les bonus actifs
     bonus = new ArrayList<>();
 
+    // Initialisation de la liste contenant les bonus stockés
+    stockageBonus = new LinkedList<>();
+
     // Définition des dimensions du canvas
     this.canvas.setWidth(WIDTH);
     this.canvas.setHeight(HEIGHT);
@@ -106,9 +113,10 @@ public class GamePanel extends SuperClassPanel {
     updatePane();
   }
 
-  public Paddle getPaddle(){
+  public Paddle getPaddle() {
     return paddle;
   }
+
   /**
    * Remplit la grille de briques avec des briques normales.
    * 
@@ -140,15 +148,78 @@ public class GamePanel extends SuperClassPanel {
 
   // Dessine les bonus sur le canvas
   void drawBonus() {
-    for (Bonus b: bonus){
+    for (Bonus b : bonus) {
       b.draw(gc);
     }
   }
 
   void moveBonus() {
-    for (Bonus b: bonus){
+    for (Bonus b : bonus) {
       b.move();
     }
+  }
+
+  public void activateBonus(TYPE_BONUS type) {
+    switch (type) {
+      case FAST_PADDLE:
+        paddle.increaseMaxVelocity();
+        break;
+      case SLOW_PADDLE:
+        paddle.decreaseMaxVelocity();
+        break;
+      case INCREASE_WIDTH_PADDLE:
+        paddle.increaseWidth();
+        break;
+      case DECREASE_WIDTH_PADDLE:
+        paddle.decreaseWidth();
+        break;
+      case THREE_BALL:
+        // waiting for implementation
+        break;
+      case FAST_BALL:
+        ball.setXVelocity(ball.getXVelocity() * 1.5);
+        ball.setYVelocity(ball.getYVelocity() * 1.5);
+        paddle.setState(State.FAST);
+        break;
+      case SLOW_BALL:
+        ball.setXVelocity(ball.getXVelocity() * 0.5);
+        ball.setYVelocity(ball.getYVelocity() * 0.5);
+        paddle.setState(State.SLOW);
+        break;
+      case ONE_UP:
+        // waiting for implementation
+        break;
+      case FIRE_BALL:
+        // waiting for implementation or not
+        break;
+      case POINTS_50:
+        // waiting for implementation or not
+        break;
+      case POINTS_100:
+        // waiting for implementation or not
+        break;
+      case POINTS_500:
+        // waiting for implementation or not
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  public void useStockageBonus(){
+    if (!stockageBonus.isEmpty()){
+      TYPE_BONUS type = stockageBonus.remove(0);
+      activateBonus(type);
+    }
+  }
+
+  public void use(){
+    this.setOnKeyPressed(event -> {
+      if (event.getCode() == KeyCode.SPACE) {
+        useStockageBonus();
+      }
+    });
   }
 
   // Dessine toutes les briques dans le tableau donné
@@ -196,6 +267,7 @@ public class GamePanel extends SuperClassPanel {
     ball.move(); // Déplace la balle
     moveBonus();
     drawBonus();
+    use();
     // Gère les collisions
     CollisionHandler.HandleBallPaddleCollision(ball, paddle);
     CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
