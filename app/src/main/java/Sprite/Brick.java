@@ -30,8 +30,8 @@ public class Brick extends Sprite {
         this.isBroken = isBroken;
     }
 
-    public Brick(Image image, double x, double y, double height, double width) {
-        super(image, x, y, height, width);
+    public Brick(Image image, double x, double y, double width, double height) {
+        super(image, x, y, width, height);
         this.isBroken = false;
     }
 

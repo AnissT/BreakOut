@@ -12,7 +12,18 @@ public class GameOver extends SuperClassPanel {
     // Constructeur de la classe GameOver
     public GameOver() {
         // Appelle le constructeur de la superclasse avec une image de fond
-        super(new Image("/graphics/GameOverImage.jpeg"), "GameOver");
+        super(null, "GameOver");
+
+        // Appelle le constructeur de la classe parente avec l'image de fond et
+        // l'identifiant
+        try {
+            Image background = new Image(WelcomePanel.class.getResourceAsStream("/graphics/GameOverImage.jpeg"));
+            setBackground(background);
+
+        } catch (Exception e) {
+            System.out.println("l'image du nackground ne peut etre charge");
+
+        }
 
         // Création d'un texte indiquant "Game Over"
         Text label = new Text("Game Over");
@@ -28,7 +39,7 @@ public class GameOver extends SuperClassPanel {
         btn.setId("Restart"); // Attribue un identifiant au bouton
         btn.setDefaultButton(true);
         btn.setOnAction(event -> {
-            this.getStackPane().changeWinnerOrLoserToWelcome();
+            this.getStackPanel().changeWinnerOrLoserToWelcome();
             ;
         });
         // Positionnement du texte et du bouton

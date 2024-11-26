@@ -22,7 +22,7 @@ public class WinnerPanel extends SuperClassPanel {
         btn.setId("NextLevel");
         this.getChildren().addAll(text, text1, btn);
         btn.setOnAction(event -> {
-            this.getStackPane().changeWinnerOrLoserToWelcome();
+            this.getStackPanel().changeWinnerOrLoserToWelcome();
         });
         btn.setLayoutX(350);
         btn.setLayoutY(300);
