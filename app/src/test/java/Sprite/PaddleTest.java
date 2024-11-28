@@ -42,7 +42,11 @@ public class PaddleTest {
 
     @Test
     public void moveTest() {
-        Platform.runLater(() -> {
+        //Tests if the paddle move
+        double old_x = paddle.x;
+        paddle.setRightDir(true); // set direction to move right
+        paddle.moveKeyboard(); // move the paddle to the right
+        assertEquals(old_x + paddle.getMaxVelocity(), paddle.x, delta);
 
             // Tests if the paddle move
             double old_x = paddle.x;
@@ -53,9 +57,11 @@ public class PaddleTest {
             paddle.moveMouse(120); // move the paddle with the mouse
             assertEquals(120, paddle.x, delta);
 
-            old_x = paddle.x;
-            paddle.moveKeyboard(); // don't move because the mouse is moving
-            assertEquals(old_x, paddle.x, delta);
+        paddle.mouseStopMoving();
+        paddle.setRightDir(false);
+        paddle.setLeftDir(true); // set direction to move left
+        paddle.moveKeyboard(); // move the paddle to the left
+        assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
 
             paddle.mouseStopMoving();
             paddle.setDirection(-1); // set direction to move left
@@ -95,5 +101,15 @@ public class PaddleTest {
             assertTrue(paddle.getWidth() < old_width);
         });
     }
+
+    @Test
+    public void InverseDirectionTest(){
+        double old_x = paddle.x;
+        paddle.setLeftDir(false); // set direction to move left
+        paddle.setInverseDirection(true);
+        paddle.moveKeyboard(); // move the paddle to the left but inversed so move to the right
+        assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
+    }
+
 
 }
