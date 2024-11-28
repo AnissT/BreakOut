@@ -117,25 +117,6 @@ public class GamePanel extends SuperClassPanel {
     return paddle;
   }
 
-  /**
-   * Remplit la grille de briques avec des briques normales.
-   * 
-   * @return un tableau de briques à mettre dans la grille
-   */
-  public Brick[][] fillGridBricks() {
-    Brick[][] bricks = new Brick[5][12]; // Création d'une grille de briques
-    for (int i = 0; i < bricks.length; i++) {
-      for (int j = 0; j < bricks[i].length; j++) {
-        // Tirage de Bonus aléatoire pour chaque brick
-        TYPE_BONUS type = Bonus.typeOfTheBrick(random.nextInt(100));
-        // Création d'une nouvelle brique normale à chaque position
-        NormalBrick normalBrick = new NormalBrick(80 * j, 30 * i, 30, 80, type);
-        bricks[i][j] = normalBrick;
-      }
-    }
-    return bricks;
-  }
-
   // Dessine un sprite donné sur le canvas
   public void drawSprite(Sprite sprite) {
     sprite.draw(gc);
