@@ -33,7 +33,7 @@ public class PaddleTest {
     public void moveTest() {
         //Tests if the paddle move
         double old_x = paddle.x;
-        paddle.setDirection(1); // set direction to move right
+        paddle.setRightDir(true); // set direction to move right
         paddle.moveKeyboard(); // move the paddle to the right
         assertEquals(old_x + paddle.getMaxVelocity(), paddle.x, delta);
 
@@ -45,7 +45,8 @@ public class PaddleTest {
         assertEquals(old_x, paddle.x, delta);
 
         paddle.mouseStopMoving();
-        paddle.setDirection(-1); // set direction to move left
+        paddle.setRightDir(false);
+        paddle.setLeftDir(true); // set direction to move left
         paddle.moveKeyboard(); // move the paddle to the left
         assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
 
@@ -80,7 +81,7 @@ public class PaddleTest {
     @Test
     public void InverseDirectionTest(){
         double old_x = paddle.x;
-        paddle.setDirection(-1); // set direction to move left
+        paddle.setLeftDir(false); // set direction to move left
         paddle.setInverseDirection(true);
         paddle.moveKeyboard(); // move the paddle to the left but inversed so move to the right
         assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
