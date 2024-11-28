@@ -124,19 +124,14 @@ public class CollisionHandler {
      */
     public static void HandleBallBrickCollision(Ball ball, Brick brick) {
         if (checkCollision(ball, brick)) {
+            SoundLauncher.play("bb-ball.wav");
             brick.setHealth(brick.getHealth() - 1);
             if (brick.getHealth() == 0) {
                 brick.destroy();
             }
             if (areRectanglesAdjacentVertical(ball, brick) && areRectanglesAdjacentHorizontal(ball, brick)) {
-                if (Math.abs(ball.getXVelocity()) < Math.abs(ball.getYVelocity())) {
-                    ball.setYVelocity(-ball.getYVelocity());
-                } else if (Math.abs(ball.getYVelocity()) < Math.abs(ball.getXVelocity())) {
-                    ball.setXVelocity(-ball.getXVelocity());
-                } else {
-                    ball.setXVelocity(-ball.getXVelocity());
-                    ball.setYVelocity(-ball.getYVelocity());
-                }
+                ball.setXVelocity(-ball.getXVelocity());
+                ball.setYVelocity(-ball.getYVelocity());
             } else if (areRectanglesAdjacentVertical(ball, brick)) {
                 ball.setXVelocity(-ball.getXVelocity());
 
@@ -158,6 +153,7 @@ public class CollisionHandler {
      */
     public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
+            SoundLauncher.play("bb-ball.wav");
             double relativeIntersectX = (ball.getX() + ball.getDiameter() / 2) - paddle.getX();
             double paddleCenter = paddle.getWidth() / 2;
             double normalizedRelativeIntersectionX = (relativeIntersectX - paddleCenter) / paddleCenter;
@@ -168,6 +164,7 @@ public class CollisionHandler {
 
     }
 
+
     /**
      * 
      * Handles the collision between the ball and the Game panel.
@@ -175,6 +172,7 @@ public class CollisionHandler {
      * @param ball      The ball object involved in the collision.
      * @param gamePanel The game panel.
      */
+
     public static void HandleSpriteGamepanelCollision(Ball ball, GamePanel gamepanel) {
         double centerX = ball.getBounds().getCenterX();
         double centerY = ball.getBounds().getCenterY();

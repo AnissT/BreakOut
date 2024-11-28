@@ -15,7 +15,6 @@ plugins {
 repositories {
     // Use Maven Central for resolving dependencies.
     mavenCentral()
-     jcenter() 
 }
 
 dependencies {
@@ -25,11 +24,12 @@ dependencies {
 
     // This dependency is used by the application.
     implementation libs.guava
+implementation 'com.google.code.gson:gson:2.8.6'
     
-implementation libs.gson
     implementation "org.openjfx:javafx-controls:21"
     implementation "org.openjfx:javafx-fxml:21"
     implementation "org.openjfx:javafx-swing:21"
+    implementation "org.openjfx:javafx-media:21"
 
 }
 
@@ -42,7 +42,7 @@ java {
 
 javafx {
     version = "21" 
-    modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.swing' ]
+    modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.swing', 'javafx.media' ]
 }
 
 tasks.named('test') {
@@ -54,16 +54,15 @@ tasks.named('test') {
 
 jar {
     from(sourceSets.main.resources.srcDirs) {
-        include '**/*.png', '**/*.css'
+        include '**/*.png', '**/*.css', '**/*.json'
     }
 }
 tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
-
 application {
     // Define the main class for the application.
     //mainClass = 'GameScene'
-    mainClass = 'GameScene'
+    mainClass = 'Main.GameScene'
 }

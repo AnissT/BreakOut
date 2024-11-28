@@ -71,12 +71,10 @@ public class Laser extends Sprite {
 
     // Method to find all bricks that the laser intersects with along its path
     private void findBricksInPath() {
-        Brick[][] bricks = gamepanel.getGridbrick(); // Get the grid of bricks from the game panel
-        for (int i = 0; i < bricks.length; i++) { // Loop through rows of bricks
-            for (int j = 0; j < bricks[i].length; j++) { // Loop through columns of bricks
-                if (isBrickInPath(bricks[i][j])) { // Check if the current brick intersects with the laser's path
-                    bricksInPath.add(bricks[i][j]); // Add the brick to the list of bricks in path
-                }
+        ArrayList<Brick> bricks = gamepanel.getbricks(); // Get the grid of bricks from the game panel
+        for (int i = 0; i < bricks.size(); i++) { // Loop through rows of bricks
+            if (isBrickInPath(bricks.get(i))) { // Check if the current brick intersects with the laser's path
+                bricksInPath.add(bricks.get(i)); // Add the brick to the list of bricks in path
             }
         }
     }

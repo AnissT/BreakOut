@@ -74,9 +74,8 @@ public class Paddle extends Sprite {
         THREE_BALL      // Bonus to spawn three balls
     }
 
-    
-    public Paddle(Image image, double x, double y, double width, double height, GamePanel gamepanel) {
-        super(image, x, y, width, height, gamepanel);
+    public Paddle(Image image, double x, double y, double width, double height, GamePanel gamePanel) {
+        super(image, x, y, width, height, gamePanel);
         this.state = State.NORMAL;
         this.maxVelocity = startMaxVelocity;
         this.velocity = 0;

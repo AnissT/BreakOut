@@ -7,7 +7,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import javafx.application.Platform;
-import panels.GamePanel;
+import panels.Gamepanel;
 
 public class BallTest {
 
@@ -17,7 +17,7 @@ public class BallTest {
     private int diameter = 30;
     private float xVelocity = 5.0f;
     private float yVelocity = -3.0f;
-    private GamePanel panel;
+    private Gamepanel panel;
 
     @BeforeClass
     public static void inittoolKit() {
