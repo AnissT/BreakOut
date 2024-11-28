@@ -186,7 +186,7 @@ public class CollisionHandler {
             ball.setYVelocity(-ball.getYVelocity());
         }
     }
-
+    /* 
     private static void HandleSpriteGamepanelCollision(Paddle paddle, GamePanel gamepanel) {
         if (paddle.getX() + paddle.getWidth() == gamepanel.getCanvas().getWidth() && paddle.getDirection() >= 0) {
             paddle.setDirection(0);
@@ -199,5 +199,5 @@ public class CollisionHandler {
             paddle.setDirection(1);
         }
     }
-
+    */
 }
