@@ -197,14 +197,18 @@ public class GamePanel extends SuperClassPanel {
   // Gère le mouvement de la raquette avec les événements clavier
   private void movePaddle(Paddle paddle) {
     this.setOnKeyPressed(event -> {
-      paddle.setDirection(Keypressed(event)); // Définit la direction de la raquette
+      int direction = Keypressed(event);
+      if (direction == 1)
+        paddle.setRightDir(true);
+      else if (direction == -1)
+        paddle.setLeftDir(true);
     });
     this.setOnKeyReleased(event -> {
-      if (this.Keyrealeased(event)) {
-        paddle.setDirection(0); // Arrête la raquette si la touche est relâchée
-      } else {
-        paddle.setDirection(paddle.getDirection()); // Maintient la direction actuelle
-      }
+      int direction = Keypressed(event);
+      if (direction == 1)
+        paddle.setRightDir(false);
+      else if (direction == -1)
+        paddle.setLeftDir(false);
     });
   }
 }
