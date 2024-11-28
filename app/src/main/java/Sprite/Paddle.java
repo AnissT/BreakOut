@@ -41,9 +41,8 @@ public class Paddle extends Sprite {
     // movement.
     private double velocity;
 
-    // denotes the direction in which the paddle is moving, 1 indicate moving to the
-    // right, -1 indicate moving to the left, and 0 mean no movement.
-    private int direction;
+    private boolean rightDir; // Denotes if the user is pressing the key to move right
+    private boolean leftDir; // Denotes if the user is pressing the key to move left
 
     // denotes if the paddle’s movement direction has been inverted
     private boolean inverseDirection;
@@ -81,7 +80,8 @@ public class Paddle extends Sprite {
         this.state = State.NORMAL;
         this.maxVelocity = startMaxVelocity;
         this.velocity = 0;
-        this.direction = 0;
+        this.rightDir = false;
+        this.leftDir = false;
         this.inverseDirection = false;
         this.mouseIsMoving = false;
     }
@@ -146,6 +146,11 @@ public class Paddle extends Sprite {
      * 0 mean no movement.
      */
     public int getDirection() {
+        int direction = 0;
+        if (rightDir && !leftDir)
+            direction = 1;
+        else if (!rightDir && leftDir)
+            direction = -1;
         return direction;
     }
 
@@ -219,16 +224,12 @@ public class Paddle extends Sprite {
         return this.maxVelocity;
     }
 
-    /*
-     * Sets the direction of the paddle's movement.
-     *
-     * @param dir The direction in which the paddle should move.
-     * Positive values indicate rightward movement,
-     * negative values indicate leftward movement.
-     * 0 mean no movement
-     */
-    public void setDirection(int dir) {
-        this.direction = dir;
+    public void setRightDir(boolean rightDir){
+        this.rightDir = rightDir;
+    }
+
+    public void setLeftDir(boolean leftDir){
+        this.leftDir = leftDir;
     }
 
     /*
@@ -245,6 +246,8 @@ public class Paddle extends Sprite {
      * Calculates the velocity of the paddle.
      */
     private void deplacement(){
+        int direction = getDirection();
+        
         if (inverseDirection)
             velocity = maxVelocity * -direction;
         else {
