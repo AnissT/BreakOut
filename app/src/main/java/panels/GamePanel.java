@@ -1,21 +1,19 @@
 package panels;
 
-import javafx.util.Duration;
+import java.util.ArrayList;
+
 import CollisionHandler.CollisionHandler;
+import CollisionHandler.SoundLauncher;
+import Level.LevelData;
 import Sprite.Ball;
 import Sprite.Brick;
-import Sprite.NormalBrick;
 import Sprite.Paddle;
+import Sprite.Sprite;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import Level.*;
 import javafx.scene.image.Image;
-import Sprite.Sprite;
-
-import java.util.ArrayList;
-
-import CollisionHandler.*;
+import javafx.util.Duration;
 
 /* @author Rayane Bettouche */
 public class GamePanel extends SuperClassPanel {
@@ -30,6 +28,8 @@ public class GamePanel extends SuperClassPanel {
     return timeline;
   }
 
+  private boolean islocked;
+
   public void setTimeline(Timeline timeline) {
     this.timeline = timeline;
   }
@@ -38,10 +38,9 @@ public class GamePanel extends SuperClassPanel {
 
   // Raquette du joueur
   private Paddle paddle;
-
   // Balle du jeu
   private Ball ball;
-  private int level = 1;
+  private int level;
 
   public int getLevel() {
     return level;
@@ -61,7 +60,6 @@ public class GamePanel extends SuperClassPanel {
     this.level = level;
     toolBar = new GamePanelToolBar();
     getChildren().add(toolBar);
-
     // Définition des dimensions du canvas
     this.canvas.setWidth(WIDTH);
     this.canvas.setHeight(HEIGHT);
@@ -78,35 +76,21 @@ public class GamePanel extends SuperClassPanel {
 
     // Initialisation de la balle
     try {
-      ball = new Ball(450, 200, 20, 3, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+      ball = new Ball(paddle.getX() + paddle.getWidth() / 2, paddle.getY() - 20, 20, 3, 5, this,
+          new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
       e.printStackTrace();
     }
 
     // Remplissage de la grille de briques
-
     LevelData data = new LevelData(bricks);
     data.loadLevel("levels/Level" + level + ".json");
 
     // Mise à jour du panneau (démarre l'animation)
-    updatePane();
-  }
 
-  /**
-   * Remplit la grille de briques avec des briques normales.
-   * 
-   * @return un tableau de briques à mettre dans la grille
-   */
-  public Brick[][] fillGridBricks() {
-    Brick[][] bricks = new Brick[5][12]; // Création d'une grille de briques
-    for (int i = 0; i < bricks.length; i++) {
-      for (int j = 0; j < bricks[i].length; j++) {
-        // Création d'une nouvelle brique normale à chaque position
-        NormalBrick normalBrick = new NormalBrick(80 * j, 30 * i, 30, 80);
-        bricks[i][j] = normalBrick;
-      }
-    }
-    return bricks;
+    updatePane();
+    handlekeyAndMouseINputs();
+
   }
 
   // Dessine un sprite donné sur le canvas
@@ -121,7 +105,6 @@ public class GamePanel extends SuperClassPanel {
 
   // Dessine toutes les briques dans le tableau donné
   public void fillBrick() {
-
     for (Brick brick : bricks) {
       brick.draw(gc);
     }
@@ -133,7 +116,8 @@ public class GamePanel extends SuperClassPanel {
     KeyFrame keyFrame = new KeyFrame(Duration.millis(20), e -> extracted());
     timeline.setCycleCount(Animation.INDEFINITE); // Animation indéfinie
     timeline.getKeyFrames().add(keyFrame);
-    timeline.play(); // Démarre l'animation
+    timeline.play();
+
   }
 
   // Vérifie si la balle est tombée en dehors de l'écran
@@ -157,7 +141,6 @@ public class GamePanel extends SuperClassPanel {
   private void extracted() {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
     fillBrick(); // Dessine les briques
-    movePaddle(paddle); // Déplace la raquette
     paddle.moveKeyboard(); // Gère les mouvements de la raquette
     drawSprite(paddle); // Dessine la raquette
     drawSprite(ball); // Dessine la balle
@@ -165,12 +148,6 @@ public class GamePanel extends SuperClassPanel {
     // Gère les collisions
     CollisionHandler.HandleBallPaddleCollision(ball, paddle);
     CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
-
-    for (Brick brick : bricks) {
-      if (!brick.isBroken())
-        CollisionHandler.HandleBallBrickCollision(ball, brick);
-    }
-
     for (Brick brick : bricks) {
       if (!brick.isBroken())
         CollisionHandler.HandleBallBrickCollision(ball, brick);
@@ -178,34 +155,58 @@ public class GamePanel extends SuperClassPanel {
 
     // Vérifie si le joueur a perdu
     if (verifyLosing()) {
-      getStackPanel().changeGameToLoser();// elle change le paneau actuel
-      // si le joueur a gagne alors le paneau actuel est redirigé vers le winner
-      // paneal
-      soundLauncher.play(GamePanel.class.getResourceAsStream("/audio/bb-gameover.wav").toString());
-    }
-    if (isWinner()) {
-      soundLauncher.play(getClass().getResourceAsStream("/audio/bb-newtlevel.wav").toString());
-      getStackPanel().changeGameTowinner();
-    }
-    // Vérifie si le joueur a perdu
-    if (verifyLosing())
       getStackPanel().changeGameToLoser();
-    if (isWinner())
+    } else if (isWinner()) {
       getStackPanel().changeGameTowinner();
+    }
 
   }
 
-  // Gère le mouvement de la raquette avec les événements clavier
-  private void movePaddle(Paddle paddle) {
-    this.setOnKeyPressed(event -> {
-      paddle.setDirection(Keypressed(event)); // Définit la direction de la raquette
-    });
-    this.setOnKeyReleased(event -> {
-      if (this.Keyrealeased(event)) {
-        paddle.setDirection(0); // Arrête la raquette si la touche est relâchée
-      } else {
-        paddle.setDirection(paddle.getDirection()); // Maintient la direction actuelle
+  private void handlekeyAndMouseINputs() {
+    System.out.println("je suis dans la methode handle");
+    this.canvas.setFocusTraversable(true);
+    canvas.requestFocus();
+    setOnKeyPressed(event -> {
+
+      switch (event.getCode()) {
+        case SPACE:
+          if (islocked) {
+            System.out.println("space clicked");
+            islocked = false;
+            timeline.play();
+          } else {
+            timeline.pause();
+            islocked = true;
+
+          }
+          break;
+        case RIGHT:
+          paddle.setDirection(1);
+          System.out.println(paddle.getDirection());
+          break;
+        case LEFT:
+          paddle.setDirection(-1);
+          System.out.println(paddle.getDirection());
+          break;
+        default:
+          paddle.setDirection(0);
+          break;
       }
     });
+    setOnKeyReleased(event -> {
+      switch (event.getCode()) {
+        case RIGHT:
+          paddle.setDirection(0);
+          break;
+        case LEFT:
+          paddle.setDirection(0);
+          break;
+        default:
+          break;
+      }
+
+    });
+    
   }
+
 }

@@ -8,7 +8,7 @@ import javafx.scene.image.Image;
 
 public class PowerUpBrick extends Brick {
 
-    private final String imagePath = "/graphics/RedBrique.png";
+    private final String imagePath = "/graphics/RedBriques.png";
 
     public int health = 1;
 

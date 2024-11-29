@@ -1,5 +1,6 @@
 package panels;
 
+import CollisionHandler.SoundLauncher;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
@@ -10,7 +11,7 @@ import javafx.scene.layout.HBox;
  */
 public class WelcomePanel extends SuperClassPanel {
     // Constructeur du panneau d'accueil
-    protected int seleceted_level;
+    private int seleceted_level;
 
     public int getSeleceted_level() {
         return seleceted_level;
@@ -28,8 +29,7 @@ public class WelcomePanel extends SuperClassPanel {
         // Appelle le constructeur de la classe parente avec l'image de fond et
         // l'identifiant
         try {
-            Image background = new Image(WelcomePanel.class.getResourceAsStream("/graphics/WelcomeImage.jpeg"));
-            setBackground(background);
+
             Icones icones = new Icones(100, 100, 100, 100, "/graphics/joueur_solo.png");
             Icones icones1 = new Icones(100, 100, 100, 100, "/graphics/joueur_duo.png");
             HBox hbox = new HBox(icones, icones1);
@@ -59,6 +59,7 @@ public class WelcomePanel extends SuperClassPanel {
         btn.setLayoutY(350); // Position Y du bouton
         btn.setDefaultButton(true); // Définit ce bouton comme le bouton par défaut
         this.getChildren().add(btn);
+
         // Action à réaliser lorsque le bouton est cliqué
         btn.setOnAction(event -> {
             System.out.println("boutton clique ");

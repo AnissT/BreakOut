@@ -46,7 +46,7 @@
 }
 
 /*code pour le style du buton restart*/
-#Restart {
+#Restart,#return {
     -fx-text-fill: white;
     -fx-font-family: Verdana;
     -fx-font-weight: bold;
