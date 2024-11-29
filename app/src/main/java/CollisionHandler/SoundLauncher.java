@@ -4,7 +4,7 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 public class SoundLauncher {
-    public void play(String FilePath) {
+    public static void play(String FilePath) {
         try {
             Media media = new Media(FilePath);
             MediaPlayer mediaPlayer = new MediaPlayer(media);

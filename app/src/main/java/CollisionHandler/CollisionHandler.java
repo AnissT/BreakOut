@@ -8,7 +8,6 @@ import Sprite.Paddle;
 import Sprite.Sprite;
 import javafx.geometry.Rectangle2D;
 import panels.GamePanel;
-import panels.GamePanel;
 
 public class CollisionHandler {
 
@@ -125,19 +124,14 @@ public class CollisionHandler {
      */
     public static void HandleBallBrickCollision(Ball ball, Brick brick) {
         if (checkCollision(ball, brick)) {
+            SoundLauncher.play("bb-ball.wav");
             brick.setHealth(brick.getHealth() - 1);
             if (brick.getHealth() == 0) {
                 brick.destroy();
             }
             if (areRectanglesAdjacentVertical(ball, brick) && areRectanglesAdjacentHorizontal(ball, brick)) {
-                if (Math.abs(ball.getXVelocity()) < Math.abs(ball.getYVelocity())) {
-                    ball.setYVelocity(-ball.getYVelocity());
-                } else if (Math.abs(ball.getYVelocity()) < Math.abs(ball.getXVelocity())) {
-                    ball.setXVelocity(-ball.getXVelocity());
-                } else {
-                    ball.setXVelocity(-ball.getXVelocity());
-                    ball.setYVelocity(-ball.getYVelocity());
-                }
+                ball.setXVelocity(-ball.getXVelocity());
+                ball.setYVelocity(-ball.getYVelocity());
             } else if (areRectanglesAdjacentVertical(ball, brick)) {
                 ball.setXVelocity(-ball.getXVelocity());
 
@@ -159,6 +153,7 @@ public class CollisionHandler {
      */
     public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
+            SoundLauncher.play("bb-ball.wav");
             double ballCenterX = ball.getX() + ball.getDiameter() / 2;
             double paddleX = paddle.getX();
             double paddleWidth = paddle.getWidth();
@@ -190,19 +185,6 @@ public class CollisionHandler {
             ball.setXVelocity(-ball.getXVelocity());
         } else if (centerY <= 0) {
             ball.setYVelocity(-ball.getYVelocity());
-        }
-    }
-
-    public static void HandleSpriteGamepanelCollision(Paddle paddle, GamePanel gamepanel) {
-        if (paddle.getX() + paddle.getWidth() == gamepanel.getCanvas().getWidth() && paddle.getDirection() >= 0) {
-            paddle.setDirection(0);
-        } else {
-            paddle.setDirection(-1);
-        }
-        if (paddle.getX() == 0 && paddle.getDirection() <= 0) {
-            paddle.setDirection(0);
-        } else {
-            paddle.setDirection(1);
         }
     }
 

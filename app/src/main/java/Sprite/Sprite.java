@@ -40,7 +40,7 @@ public abstract class Sprite {
         this.height = image.getHeight();
     }
 
-    /**
+        /**
      * Constructor for the Sprite.
      * 
      * @param image     The image to be used for the sprite.
