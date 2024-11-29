@@ -153,7 +153,7 @@ public class CollisionHandler {
      */
     public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
-            SoundLauncher.play("bb-ball.wav");
+
             double ballCenterX = ball.getX() + ball.getDiameter() / 2;
             double paddleX = paddle.getX();
             double paddleWidth = paddle.getWidth();

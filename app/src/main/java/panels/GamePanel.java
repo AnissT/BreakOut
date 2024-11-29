@@ -186,25 +186,29 @@ public class GamePanel extends SuperClassPanel {
           }
           break;
         case RIGHT:
-          paddle.setDirection(1);
+          paddle.setRightDir(true);
+          ;
           System.out.println(paddle.getDirection());
           break;
         case LEFT:
-          paddle.setDirection(-1);
+          paddle.setLeftDir(true);
+          ;
           System.out.println(paddle.getDirection());
           break;
         default:
-          paddle.setDirection(0);
+
           break;
       }
     });
     setOnKeyReleased(event -> {
       switch (event.getCode()) {
         case RIGHT:
-          paddle.setDirection(0);
+          paddle.setRightDir(false);
+          ;
           break;
         case LEFT:
-          paddle.setDirection(0);
+          paddle.setLeftDir(false);
+          ;
           break;
         default:
           break;
