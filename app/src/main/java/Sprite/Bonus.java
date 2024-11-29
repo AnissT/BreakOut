@@ -167,4 +167,8 @@ public class Bonus extends Sprite {
     public void destroy() {
         isDestroy = true; // Set the flag to true, indicating the bonus is destroyed
     }
+
+    public TYPE_BONUS getType(){
+        return type;
+    }
 }

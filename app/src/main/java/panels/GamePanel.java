@@ -1,27 +1,26 @@
 package panels;
 
-import javafx.util.Duration;
-import Sprite.Ball;
-import Sprite.Bonus;
-import Sprite.Bonus.TYPE_BONUS;
-import Sprite.Brick;
-import Sprite.NormalBrick;
-import Sprite.Paddle;
-import javafx.animation.Animation;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import Level.*;
-import javafx.scene.image.Image;
-import javafx.scene.input.KeyCode;
-import Sprite.Sprite;
-import Sprite.Paddle.State;
-
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
-import CollisionHandler.*;
+import CollisionHandler.CollisionHandler;
+import CollisionHandler.SoundLauncher;
+import Level.LevelData;
+import Sprite.Ball;
+import Sprite.Bonus;
+import Sprite.Bonus.TYPE_BONUS;
+import Sprite.Brick;
+import Sprite.Paddle;
+import Sprite.Paddle.State;
+import Sprite.Sprite;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
+import javafx.util.Duration;
 
 /* @author Rayane Bettouche */
 public class GamePanel extends SuperClassPanel {
@@ -42,7 +41,7 @@ public class GamePanel extends SuperClassPanel {
     this.timeline = timeline;
   }
 
-  private List<Bonus> bonus;
+  private List<Bonus> bonus = CollisionHandler.listbonus;
 
   private List<TYPE_BONUS> stockageBonus;
 
