@@ -42,12 +42,15 @@ public class GamePanelToolBar extends SuperClassPanel {
         text.setFont(new Font(20));
         Button quit = new Button("Quitter la partie");
         Button parameters = new Button("parametres");
+        quit.setOnAction(event -> {
+            System.out.println(getStackPanel());
+            getStackPanel().quit();
+        });
         HBox hbox = new HBox();
         hbox.getChildren().addAll(text, quit, parameters);
         hbox.setSpacing(30);
         hbox.setPrefHeight(HEIGHT);
         getChildren().add(hbox);
     }
-    
 
 }

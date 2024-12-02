@@ -35,10 +35,14 @@ public class GameOver extends SuperClassPanel {
         hbox.setSpacing(100);
         btn.setId("Restart"); // Attribue un identifiant au bouton
         returntowelcomButton.setOnAction(event -> {
+            hbox.requestFocus();
+            System.out.println("je suis dans le boutton btn");
+            System.out.println(this.getStackPanel());
             this.getStackPanel().changeWinnerOrLoserToWelcome();
 
         });
         btn.setOnAction(event -> {
+            System.out.println(this.getStackPanel());
             getStackPanel().restart();
         });
 

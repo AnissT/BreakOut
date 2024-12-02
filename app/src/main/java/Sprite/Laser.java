@@ -46,7 +46,8 @@ public class Laser extends Sprite {
                                                          // based on the brick positions
         }
 
-        PauseTransition pause = new PauseTransition(Duration.seconds(timeLife)); // Transition to destroy the laser after timeLife seconds
+        PauseTransition pause = new PauseTransition(Duration.seconds(timeLife)); // Transition to destroy the laser
+                                                                                 // after timeLife seconds
         pause.setOnFinished(event -> {
             this.destroy();
         });
@@ -66,12 +67,12 @@ public class Laser extends Sprite {
         double xBrick = brick.getX();
         double width = brick.getWidth();
         return x > xBrick && x < xBrick + width && !brick.isBroken(); // Returns true if the brick intersects the
-                                                                        // laser's path and is not broken
+                                                                      // laser's path and is not broken
     }
 
     // Method to find all bricks that the laser intersects with along its path
     private void findBricksInPath() {
-        ArrayList<Brick> bricks = gamepanel.getbricks(); // Get the grid of bricks from the game panel
+        ArrayList<Brick> bricks = gamepanel.getBricks(); // Get the grid of bricks from the game panel
         for (int i = 0; i < bricks.size(); i++) { // Loop through rows of bricks
             if (isBrickInPath(bricks.get(i))) { // Check if the current brick intersects with the laser's path
                 bricksInPath.add(bricks.get(i)); // Add the brick to the list of bricks in path
@@ -108,7 +109,7 @@ public class Laser extends Sprite {
         return bricksInPath;
     }
 
-    public boolean isDestroy(){
+    public boolean isDestroy() {
         return isDestroy;
     }
 

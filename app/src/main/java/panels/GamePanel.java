@@ -56,7 +56,19 @@ public class GamePanel extends SuperClassPanel {
   }
 
   GamePanelToolBar toolBar;
+  public GamePanelToolBar getToolBar() {
+    return toolBar;
+  }
+
+  public void setToolBar(GamePanelToolBar toolBar) {
+    this.toolBar = toolBar;
+  }
+
   ArrayList<Brick> bricks = new ArrayList<>();
+
+  public ArrayList<Brick> getBricks() {
+    return bricks;
+  }
 
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
@@ -163,6 +175,7 @@ public class GamePanel extends SuperClassPanel {
       getStackPanel().changeGameToLoser();
     } else if (isWinner()) {
       getStackPanel().changeGameTowinner();
+      System.out.println(getStackPanel().getChildren());
     }
 
   }
