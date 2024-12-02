@@ -44,7 +44,7 @@ public class GamePanel extends SuperClassPanel {
 
   private List<Bonus> bonus;
 
-  private List<TYPE_BONUS> stockageBonus;
+  private List<TYPE_BONUS> stockageBonus;  // A RETIRER
 
   // Tableau de briques qui représente la grille de briques
 
