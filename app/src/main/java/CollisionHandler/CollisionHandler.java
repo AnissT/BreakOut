@@ -1,8 +1,10 @@
 package CollisionHandler;
 
 import java.awt.geom.Ellipse2D;
+import java.util.List;
 
 import Sprite.Ball;
+import Sprite.Bonus;
 import Sprite.Brick;
 import Sprite.Paddle;
 import Sprite.Sprite;
@@ -10,6 +12,8 @@ import javafx.geometry.Rectangle2D;
 import panels.GamePanel;
 
 public class CollisionHandler {
+
+    public static List<Bonus> listbonus;
 
     private static boolean intersects(Sprite sprite1, Sprite sprite2) {
         return sprite1.getBoundary().intersects(sprite2.getBoundary());
@@ -138,7 +142,9 @@ public class CollisionHandler {
             } else {
                 ball.setYVelocity(-ball.getYVelocity());
             }
-            brick.setBroken(true);
+            if(brick.isBroken() && brick.hasBonus()){
+                listbonus.add(new Bonus(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight(), brick.getTypeBonus()));
+            }
         }
     }
 
@@ -184,18 +190,12 @@ public class CollisionHandler {
             ball.setYVelocity(-ball.getYVelocity());
         }
     }
-    /* 
-    private static void HandleSpriteGamepanelCollision(Paddle paddle, GamePanel gamepanel) {
-        if (paddle.getX() + paddle.getWidth() == gamepanel.getCanvas().getWidth() && paddle.getDirection() >= 0) {
-            paddle.setDirection(0);
-        } else {
-            paddle.setDirection(-1);
-        }
-        if (paddle.getX() == 0 && paddle.getDirection() <= 0) {
-            paddle.setDirection(0);
-        } else {
-            paddle.setDirection(1);
+
+     
+    private static void HandleBonuPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
+        if(checkCollision(bonus, paddle) && !bonus.isDestroy()){
+            bonus.destroy();
+            gamepanel.activateBonus(bonus.getType());
         }
     }
-    */
 }
