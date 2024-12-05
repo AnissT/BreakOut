@@ -227,10 +227,16 @@ public class GamePanel extends SuperClassPanel {
     timeline.play(); // Démarre l'animation
   }
 
-  // Vérifie si la balle est tombée en dehors de l'écran
+  // Vérifie si la ou les  balle(s) sont tombée(s) en dehors de l'écran
   private boolean verifyLosing() {
-    return ball.getY() >= getWidth();
-  }
+    for (Ball ball : balls) {
+        if (ball.getY() < getHeight()) {  // Si une balle est encore sur l'écran
+            return false;  // La partie continue, car il reste des balles
+        }
+    }
+    return true;  // Toutes les balles sont sorties, la partie est perdue
+}
+
 
   /**
    * @return un boolean qui indiqu si le joueur a gagne ou pas
@@ -242,15 +248,6 @@ public class GamePanel extends SuperClassPanel {
     }
     return true;
   }
-
-  private void update() {
-    for (Ball ball : balls) {
-        ball.move();  // Déplace chaque balle
-        CollisionHandler.HandleBallPaddleCollision(ball, paddle);
-        CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
-    }
-}
-
 
   // Méthode exécutée à chaque a chaque keyFrame du Timeline pour mettre à jour le
   // jeu
