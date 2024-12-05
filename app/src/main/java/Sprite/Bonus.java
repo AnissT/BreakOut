@@ -16,14 +16,14 @@ public class Bonus extends Sprite {
     private TYPE_BONUS type;
 
     // Paths to the images for each type of bonus
-    private String pathFastPaddle;
-    private String pathSlowPaddle;
-    private String pathIncreaseWidthPaddle;
-    private String pathDecreaseWidthPaddle;
-    private String pathThreeBall;
-    private String pathFastBall;
-    private String pathSlowBall;
-    private String pathOneUp;
+    private String pathFastPaddle = "/graphics/Fast.png";
+    private String pathSlowPaddle = "/graphics/Slow.png";
+    private String pathIncreaseWidthPaddle = "/graphics/Widthi.png";
+    private String pathDecreaseWidthPaddle = "/graphics/WidthD.png";
+    private String pathThreeBall = "/graphics/MultiBall.png";
+    private String pathFastBall = "/graphics/FastBall.png";
+    private String pathSlowBall = "/graphics/SlowBall.png";
+    private String pathOneUp = "/graphics/oneUP.png";
     private String pathFireBall;
     private String pathPoints50;
     private String pathPoints100;
