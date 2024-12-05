@@ -54,8 +54,12 @@ public class GamePanel extends SuperClassPanel {
     return paddle;
   }
 
-  // Balle du jeu
+  // Balle du jeu créé pour initialiser la liste de balles pour le bonus
   private Ball ball;
+
+  // Liste de balles pour le Bonus Multi-Ball
+  private List<Ball> balls; 
+
   private int level = 1;
 
   public int getLevel() {
@@ -106,6 +110,8 @@ public class GamePanel extends SuperClassPanel {
     } catch (Exception e) {
       e.printStackTrace();
     }
+    balls = new ArrayList<>();
+    balls.add(ball);
 
     // Remplissage de la grille de briques
 
@@ -123,7 +129,9 @@ public class GamePanel extends SuperClassPanel {
 
   // Dessine la balle sur le canvas
   void drawBall() {
-    ball.draw(gc);
+    for( Ball ball : balls){
+      ball.draw(gc);
+    }
   }
 
   // Dessine les bonus sur le canvas
@@ -154,7 +162,7 @@ public class GamePanel extends SuperClassPanel {
         paddle.decreaseWidth();
         break;
       case THREE_BALL:
-        // waiting for implementation
+        ThreeB(); // Ajoute deux nouvelles balles a la liste de balles 
         break;
       case FAST_BALL:
         ball.setXVelocity(ball.getXVelocity() * 1.5);
@@ -235,6 +243,15 @@ public class GamePanel extends SuperClassPanel {
     return true;
   }
 
+  private void update() {
+    for (Ball ball : balls) {
+        ball.move();  // Déplace chaque balle
+        CollisionHandler.HandleBallPaddleCollision(ball, paddle);
+        CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
+    }
+}
+
+
   // Méthode exécutée à chaque a chaque keyFrame du Timeline pour mettre à jour le
   // jeu
   private void extracted() {
@@ -243,23 +260,26 @@ public class GamePanel extends SuperClassPanel {
     movePaddle(paddle); // Déplace la raquette
     paddle.moveKeyboard(); // Gère les mouvements de la raquette
     drawSprite(paddle); // Dessine la raquette
-    drawSprite(ball); // Dessine la balle
-    ball.move(); // Déplace la balle
+    for (Ball ball : balls) {
+      drawSprite(ball);
+    }
+    for (Ball ball : balls) {
+      ball.move() ;
+    }
     moveBonus();
     drawBonus();
     use();
     // Gère les collisions
+    for (Ball ball : balls) {
     CollisionHandler.HandleBallPaddleCollision(ball, paddle);
     CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
-
-    for (Brick brick : bricks) {
-      if (!brick.isBroken())
-        CollisionHandler.HandleBallBrickCollision(ball, brick);
     }
-
-    for (Brick brick : bricks) {
-      if (!brick.isBroken())
-        CollisionHandler.HandleBallBrickCollision(ball, brick);
+    for (Ball ball : balls) {
+      for (Brick brick : bricks) {
+        if (!brick.isBroken()){
+          CollisionHandler.HandleBallBrickCollision(ball, brick);
+        }
+      }
     }
 
     // Vérifie si le joueur a perdu
@@ -302,4 +322,23 @@ public class GamePanel extends SuperClassPanel {
   public ArrayList<Brick> getbricks() {
       return bricks;
   }
+
+  public void ThreeB() {
+    if (balls.size() > 0) {
+        double x = ball.getX();
+        double y = ball.getY();
+        double diameter = ball.getDiameter();
+
+        // Créer deux nouvelles balles avec des vitesses différentes
+        Ball ball1 = new Ball(x, y, diameter, ball.getXVelocity() + 2, ball.getYVelocity() - 2, this, ball.getImage());
+        Ball ball2 = new Ball(x, y, diameter, ball.getXVelocity() - 2, ball.getYVelocity() + 2, this, ball.getImage());
+
+        // Ajouter les nouvelles balles à la liste
+        balls.add(ball1);
+        balls.add(ball2);
+    }
+}
+
+
+
 }
