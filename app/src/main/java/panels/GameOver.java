@@ -23,7 +23,7 @@ public class GameOver extends SuperClassPanel {
         label.setId("GameOver"); // Attribue un identifiant au texte
 
         // Création d'une animation de rotation pour le texte
-        RotateTransition rotate = new RotateTransition(Duration.seconds(100), label);
+        RotateTransition rotate = new RotateTransition(Duration.seconds(3), label);
         rotate.setByAngle(360); // Effectue une rotation de 360 degrés
         rotate.play(); // Démarre l'animation
 
@@ -36,7 +36,6 @@ public class GameOver extends SuperClassPanel {
         btn.setId("Restart"); // Attribue un identifiant au bouton
         returntowelcomButton.setOnAction(event -> {
             returntowelcomButton.requestFocus();
-            System.out.println("je suis dans la transition de over a  acceuil");
             this.getStackPanel().changeWinnerOrLoserToWelcome();
 
         });
