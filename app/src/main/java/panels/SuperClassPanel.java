@@ -15,7 +15,6 @@ import javafx.scene.layout.Pane;
  */
 public class SuperClassPanel extends Pane {
 
-    protected Image background; // Image de fond du panneau
     protected StackPanel stackPane; // Référence au StackPane associé
     protected Canvas canvas;
     public GraphicsContext gc;
@@ -52,27 +51,11 @@ public class SuperClassPanel extends Pane {
         } catch (NullPointerException e) {
             e.printStackTrace();
         }
-        this.background = image; // Définit l'image de fond
         this.canvas = new Canvas();
         gc = canvas.getGraphicsContext2D();
         getChildren().add(canvas);
         this.setId(id); // Définit l'identifiant du panneau
-        this.setFocused(true); // Donne le focus à ce panneau pour capter les événements clavier
-    }
 
-    /**
-     * Gère les événements de pression de touche.
-     * 
-     * @param event L'événement clavier déclenché lors de la pression d'une touche.
-     * @return 1 si la touche droite est pressée, -1 si la touche gauche est
-     *         pressée, 0 sinon.
-     */
-    public int Keypressed(KeyEvent event) {
-        if (event.getCode() == KeyCode.RIGHT)
-            return 1; // Touche droite pressée
-        else if (event.getCode() == KeyCode.LEFT)
-            return -1; // Touche gauche pressée
-        return 0; // Aucune touche d'intérêt pressée
     }
 
     /**
@@ -85,16 +68,4 @@ public class SuperClassPanel extends Pane {
         return event.getCode() == KeyCode.RIGHT || event.getCode() == KeyCode.LEFT;
     }
 
-    /**
-     * Setter pour changer l'image de fond du panneau.
-     * 
-     * @param background L'image de fond à définir.
-     */
-    public void setBackground(Image background) {
-        this.background = background; // Met à jour l'image de fond
-    }
-
-    public Image getBackgroundImage() {
-        return background;
-    }
 }

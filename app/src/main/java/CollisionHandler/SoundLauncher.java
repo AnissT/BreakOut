@@ -8,10 +8,11 @@ public class SoundLauncher {
         try {
             Media media = new Media(FilePath);
             MediaPlayer mediaPlayer = new MediaPlayer(media);
-            mediaPlayer.play();
             System.err.println("loading sound from sound file ");
+            mediaPlayer.play();
+
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("les fichiers audios ne sont pas resolu");
         }
     }
 }
