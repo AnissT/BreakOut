@@ -114,7 +114,7 @@ public class GamePanel extends SuperClassPanel {
 
     // Initialisation de la balle
     try {
-      ball = new Ball(450, 200, 20, 3, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+      ball = new Ball(450, 200, 20, 0,5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -271,12 +271,12 @@ public class GamePanel extends SuperClassPanel {
     for (Ball ball : balls) {
       ball.move() ;
     }
-    for (Bonus b: bonus){
-      CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
-    }
+    if(bonus.size() != 0){
     moveBonus();
     drawBonus();
-    use();
+    }
+    //use();
+    
     // Gère les collisions
     for (Ball ball : balls) {
     CollisionHandler.HandleBallPaddleCollision(ball, paddle);
@@ -288,6 +288,9 @@ public class GamePanel extends SuperClassPanel {
           CollisionHandler.HandleBallBrickCollision(ball, brick, this);
         }
       }
+    }
+    for (Bonus b : bonus) {
+        CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
     }
 
     // Vérifie si le joueur a perdu

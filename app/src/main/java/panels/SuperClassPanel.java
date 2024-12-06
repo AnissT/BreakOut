@@ -18,7 +18,7 @@ public class SuperClassPanel extends Pane {
     protected Image background; // Image de fond du panneau
     protected StackPanel stackPane; // Référence au StackPane associé
     protected Canvas canvas;
-    protected GraphicsContext gc;
+    public GraphicsContext gc;
 
     public Canvas getCanvas() {
         return canvas;
