@@ -17,7 +17,7 @@ public class SuperClassPanel extends Pane {
 
     protected StackPanel stackPane; // Référence au StackPane associé
     protected Canvas canvas;
-    protected GraphicsContext gc;
+    public GraphicsContext gc;
 
     public Canvas getCanvas() {
         return canvas;

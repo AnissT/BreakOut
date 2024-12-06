@@ -11,6 +11,7 @@ import org.mockito.junit.MockitoJUnitRunner;
 
 import panels.GamePanel;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RunWith(MockitoJUnitRunner.class) // Utilisation de MockitoJUnitRunner pour l'initialisation des mocks
@@ -26,7 +27,7 @@ public class LaserTest {
     @Mock
     private Brick brick2;
 
-    Brick[][] grid;
+    ArrayList<Brick> grid;
 
 
     @Before
@@ -34,7 +35,7 @@ public class LaserTest {
         // Mock du comportement du game panel
         when(gamePanelMock.getHeight()).thenReturn(600.0); // Mock de la hauteur du game panel
         // Préparation des données simulées pour les briques
-        grid = new Brick[10][10];
+        grid = new ArrayList<>();
 
         when(brick0.getY()).thenReturn(300.0);
         when(brick0.getX()).thenReturn(100.0);  // Simuler getX() pour brick1
@@ -53,15 +54,13 @@ public class LaserTest {
         when(brick2.isBroken()).thenReturn(false);
 
         // Setup de la grille avec des briques
-        for (int i = 0; i < 10; i++){
-            for (int j = 0; j < 10; j++){
-                grid[i][j] = brick0;
-            }
+        for (int i = 0; i < 20; i++){
+            grid.add(brick0);
         }
-        grid[0][0] = brick1;
-        grid[1][1] = brick2;
+        grid.add(brick1);
+        grid.add(brick2);
 
-        when(gamePanelMock.getGridbrick()).thenReturn(grid);
+        when(gamePanelMock.getbricks()).thenReturn(grid);
     }
 
     @Test

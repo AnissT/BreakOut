@@ -1,8 +1,11 @@
 package CollisionHandler;
 
 import java.awt.geom.Ellipse2D;
+import java.util.ArrayList;
+import java.util.List;
 
 import Sprite.Ball;
+import Sprite.Bonus;
 import Sprite.Brick;
 import Sprite.Paddle;
 import Sprite.Sprite;
@@ -122,7 +125,7 @@ public class CollisionHandler {
      * @param ball  any ball that you want.
      * @param brick any brick that you want.
      */
-    public static void HandleBallBrickCollision(Ball ball, Brick brick) {
+    public static void HandleBallBrickCollision(Ball ball, Brick brick, GamePanel gamePanel) {
         if (checkCollision(ball, brick)) {
             brick.setHealth(brick.getHealth() - 1);
             if (brick.getHealth() == 0) {
@@ -137,7 +140,12 @@ public class CollisionHandler {
             } else {
                 ball.setYVelocity(-ball.getYVelocity());
             }
-            brick.setBroken(true);
+            if (brick.isBroken() && brick.hasBonus()) {
+                Bonus b = new Bonus(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight(),
+                        brick.getTypeBonus());
+                gamePanel.addBonus(b);
+            }
+
         }
     }
 
@@ -164,6 +172,7 @@ public class CollisionHandler {
             ball.setXVelocity(newVelocityX);
             ball.setYVelocity(
                     -Math.sqrt(maxVelocityChange * maxVelocityChange - ball.getXVelocity() * ball.getXVelocity()));
+
         }
     }
 
@@ -187,4 +196,11 @@ public class CollisionHandler {
         }
     }
 
+    public static void HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
+        if (checkCollision(bonus, paddle) && !bonus.isDestroy()) {
+            bonus.destroy();
+            gamepanel.activateBonus(bonus.getType());
+            gamepanel.removeBonus(bonus);
+        }
+    }
 }
