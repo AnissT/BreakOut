@@ -267,7 +267,7 @@ public class GamePanel extends SuperClassPanel {
     moveBonus();
     drawBonus();
     }
-    use();
+    //use();
     
     // Gère les collisions
     for (Ball ball : balls) {

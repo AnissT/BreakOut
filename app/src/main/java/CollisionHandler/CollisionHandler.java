@@ -162,12 +162,16 @@ public class CollisionHandler {
     public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
             SoundLauncher.play("bb-ball.wav");
-            double relativeIntersectX = (ball.getX() + ball.getDiameter() / 2) - paddle.getX();
-            double paddleCenter = paddle.getWidth() / 2;
-            double normalizedRelativeIntersectionX = (relativeIntersectX - paddleCenter) / paddleCenter;
+            double ballCenterX = ball.getX() + ball.getDiameter() / 2;
+            double paddleX = paddle.getX();
+            double paddleWidth = paddle.getWidth();
+            double impactPosition = 1.5 * (ballCenterX - paddleX) / paddleWidth;
+            double maxVelocityChange = Math.sqrt(ball.getYVelocity() * ball.getYVelocity() + ball.getXVelocity() * ball.getXVelocity());
+            double newVelocityX = (impactPosition - 0.75) * maxVelocityChange;
 
-            ball.setXVelocity((float) normalizedRelativeIntersectionX * Math.abs(ball.getXVelocity()));
-            ball.setYVelocity(-ball.getYVelocity());
+            ball.setXVelocity(newVelocityX);
+            ball.setYVelocity(-Math.sqrt(maxVelocityChange * maxVelocityChange - ball.getXVelocity() * ball.getXVelocity()));
+
         }
 
     }
