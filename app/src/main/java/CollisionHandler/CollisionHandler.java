@@ -124,7 +124,6 @@ public class CollisionHandler {
      */
     public static void HandleBallBrickCollision(Ball ball, Brick brick) {
         if (checkCollision(ball, brick)) {
-            SoundLauncher.play("bb-ball.wav");
             brick.setHealth(brick.getHealth() - 1);
             if (brick.getHealth() == 0) {
                 brick.destroy();

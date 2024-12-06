@@ -21,14 +21,17 @@ public class WinnerPanel extends SuperClassPanel {
         Button btn = new Button("Next level");
         btn.setId("NextLevel");
         Button returnTowelcome = new Button("Retour a l'accueil");
+        returnTowelcome.setId("Retour");
         HBox hbox = new HBox(returnTowelcome, btn);
         hbox.setSpacing(100);
 
         this.getChildren().addAll(text, text1, hbox);
         btn.setOnAction(event -> {
+            btn.requestFocus();
             this.getStackPanel().changeWinnerOrLoserToWelcome();
         });
         returnTowelcome.setOnAction(event -> {
+            returnTowelcome.requestFocus();
             getStackPanel().changeWinnerOrLoserToWelcome();
         });
         hbox.setLayoutX(200);

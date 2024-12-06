@@ -20,8 +20,6 @@ public class StrongBrick extends Brick {
     public StrongBrick(double x, double y, double width, double height) {
         super(null, x, y, width, height);
         super.setImage(this.imagePath);
-        System.out
-                .println("Image dimensions: width = " + this.image.getWidth() + ", height = " + this.image.getHeight());
 
     }
 

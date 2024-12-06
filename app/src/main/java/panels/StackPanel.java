@@ -6,49 +6,17 @@ import javafx.animation.PauseTransition;
 // Classe représentant un panneau de type StackPane qui gère les différents états du jeu
 public class StackPanel extends javafx.scene.layout.StackPane {
     // Panneau de fin de jeu
-    private GameOver gameOver;
-    private int actualLevel;
-
-    public GameOver getGameOver() {
-        return gameOver;
-    }
-
-    public void setGameOver(GameOver gameOver) {
-        this.gameOver = gameOver;
-    }
+    protected GameOver gameOver;
+    protected int actualLevel;
 
     // Panneau de jeu
-    private GamePanel gamePanel;
-
-    public GamePanel getGamePanel() {
-        return gamePanel;
-    }
-
-    public void setGamePanel(GamePanel gamePanel) {
-        this.gamePanel = gamePanel;
-    }
+    protected GamePanel gamePanel;
 
     // Panneau d'accueil
-    private WelcomePanel welcomePanel;
-
-    public WelcomePanel getWelcomePanel() {
-        return welcomePanel;
-    }
-
-    public void setWelcomePanel(WelcomePanel welcomePanel) {
-        this.welcomePanel = welcomePanel;
-    }
+    protected WelcomePanel welcomePanel;
 
     // Panneau de victoire
-    private WinnerPanel winnerPanel;
-
-    public WinnerPanel getWinnerPanel() {
-        return winnerPanel;
-    }
-
-    public void setWinnerPanel(WinnerPanel winnerPanel) {
-        this.winnerPanel = winnerPanel;
-    }
+    protected WinnerPanel winnerPanel;
 
     // Constructeur qui initialise les panneaux et configure leur visibilité
     public StackPanel(WelcomePanel welcomePanel) {
@@ -65,52 +33,51 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     public void changeWelcomeTogame() {
         actualLevel = welcomePanel.getSeleceted_level();
         if (actualLevel > 0 && actualLevel < 10) {
+            System.out.println("Iam in changewelcometo game");
             System.out.println(actualLevel);
+            welcomePanel.setVisible(false);
             gamePanel = new GamePanel(actualLevel);
-            getChildren().clear();
-            getChildren().add(gamePanel);
             gamePanel.setStackPanel(this);
             gamePanel.getToolBar().setStackPanel(this);
             gamePanel.setVisible(true); // Affiche le panneau de jeu
+            getChildren().add(gamePanel);
 
         }
     }
 
     // Change l'affichage du GamePanel vers le WinnerPanel
     public void changeGameTowinner() {
-        // Crée une transition de pause de 1 seconde avant de montrer le panneau de
-        // victoire
-        WinnerPanel winnerPanel = new WinnerPanel();
-        winnerPanel.setStackPanel(this);
-        getChildren().clear();
-        getChildren().add(winnerPanel);
+        if (winnerPanel == null) {
+            winnerPanel = new WinnerPanel();
+            winnerPanel.setStackPanel(this);
+            getChildren().add(winnerPanel);
+        }
+        gamePanel = null;
         winnerPanel.setVisible(true); // Affiche le panneau de victoire
+
     }
 
     // Change l'affichage du GamePanel vers le GameOver
     public void changeGameToLoser() {
-        gameOver = new GameOver();
+        if (gameOver == null) {
+            gameOver = new GameOver();
+            getChildren().add(gameOver);
+        }
         gameOver.setStackPanel(this);
-        getChildren().clear();
-        getChildren().add(gameOver);
+        gamePanel = null;
         gameOver.setVisible(true); // Affiche le panneau de fin de jeu
     }
 
     public void changeWinnerOrLoserToWelcome() {
-        this.getChildren().clear();
-        welcomePanel = new WelcomePanel();
+        gameOver.setVisible(false);
+        winnerPanel.setVisible(false);
         welcomePanel.setVisible(true);
-        getChildren().add(welcomePanel);
 
     }
 
     public void quit() {
         actualLevel = 0;
-        getChildren().clear();
-        welcomePanel = new WelcomePanel();
-
-        welcomePanel.setStackPanel(this);
-
+        gamePanel = null;
         welcomePanel.setVisible(true);
         getChildren().add(welcomePanel);
 
@@ -121,13 +88,11 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         gamePanel.setStackPanel(this);
         gamePanel.getToolBar().setStackPanel(this);
         gamePanel.setVisible(true);
-        getChildren().add(gamePanel);
 
     }
 
     public void restart() {
         gamePanel = new GamePanel(actualLevel);
-        getChildren().clear();
         gamePanel.setVisible(true);
         gamePanel.setStackPanel(this);
         gamePanel.getToolBar().setStackPanel(this);

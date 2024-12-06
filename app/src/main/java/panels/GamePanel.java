@@ -3,7 +3,6 @@ package panels;
 import java.util.ArrayList;
 
 import CollisionHandler.CollisionHandler;
-import CollisionHandler.SoundLauncher;
 import Level.LevelData;
 import Sprite.Ball;
 import Sprite.Brick;
@@ -21,54 +20,15 @@ public class GamePanel extends SuperClassPanel {
   // Timeline pour gérer l'animation du jeu
   private int WIDTH = 960;
   private int HEIGHT = 500;
-  private Timeline timeline;
-  private SoundLauncher soundLauncher;
-
-  public Timeline getTimeline() {
-    return timeline;
-  }
-
+  protected Timeline timeline;
   private boolean islocked;
-
-  public void setTimeline(Timeline timeline) {
-    this.timeline = timeline;
-  }
-
-  // Tableau de briques qui représente la grille de briques
-
   // Raquette du joueur
   private Paddle paddle;
-
-  public Paddle getPaddle() {
-    return paddle;
-  }
-
   // Balle du jeu
   private Ball ball;
   private int level;
-
-  public int getLevel() {
-    return level;
-  }
-
-  public void setLevel(int level) {
-    this.level = level;
-  }
-
+  protected ArrayList<Brick> bricks = new ArrayList<>();
   GamePanelToolBar toolBar;
-  public GamePanelToolBar getToolBar() {
-    return toolBar;
-  }
-
-  public void setToolBar(GamePanelToolBar toolBar) {
-    this.toolBar = toolBar;
-  }
-
-  ArrayList<Brick> bricks = new ArrayList<>();
-
-  public ArrayList<Brick> getBricks() {
-    return bricks;
-  }
 
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
@@ -158,9 +118,9 @@ public class GamePanel extends SuperClassPanel {
   private void extracted() {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
     fillBrick(); // Dessine les briques
-    paddle.moveKeyboard(); // Gère les mouvements de la raquette
     drawSprite(paddle); // Dessine la raquette
     drawSprite(ball); // Dessine la balle
+    paddle.moveKeyboard(); // Gère les mouvements de la raquette
     ball.move(); // Déplace la balle
     // Gère les collisions
     CollisionHandler.HandleBallPaddleCollision(ball, paddle);
@@ -169,13 +129,11 @@ public class GamePanel extends SuperClassPanel {
       if (!brick.isBroken())
         CollisionHandler.HandleBallBrickCollision(ball, brick);
     }
-
     // Vérifie si le joueur a perdu
     if (verifyLosing()) {
       getStackPanel().changeGameToLoser();
     } else if (isWinner()) {
       getStackPanel().changeGameTowinner();
-      System.out.println(getStackPanel().getChildren());
     }
 
   }
@@ -200,16 +158,11 @@ public class GamePanel extends SuperClassPanel {
           break;
         case RIGHT:
           paddle.setRightDir(true);
-          ;
-          System.out.println(paddle.getDirection());
           break;
         case LEFT:
           paddle.setLeftDir(true);
-          ;
-          System.out.println(paddle.getDirection());
           break;
         default:
-
           break;
       }
     });
@@ -229,6 +182,38 @@ public class GamePanel extends SuperClassPanel {
 
     });
 
+  }
+
+  public Timeline getTimeline() {
+    return timeline;
+  }
+
+  public void setTimeline(Timeline timeline) {
+    this.timeline = timeline;
+  }
+
+  public Paddle getPaddle() {
+    return paddle;
+  }
+
+  public int getLevel() {
+    return level;
+  }
+
+  public void setLevel(int level) {
+    this.level = level;
+  }
+
+  public GamePanelToolBar getToolBar() {
+    return toolBar;
+  }
+
+  public void setToolBar(GamePanelToolBar toolBar) {
+    this.toolBar = toolBar;
+  }
+
+  public ArrayList<Brick> getBricks() {
+    return bricks;
   }
 
 }

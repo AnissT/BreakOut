@@ -58,30 +58,21 @@ public class WelcomePanel extends SuperClassPanel {
         HBox hBox = new HBox(100, btn, myownlevel);
         btn.setId("Start_the_game"); // Identifiant CSS pour le bouton
         myownlevel.setId("myownlevel");
-        hBox.setLayoutX(100); // Position X du bouton
+        hBox.setLayoutX(200); // Position X du bouton
         hBox.setLayoutY(350); // Position Y du bouton
         this.getChildren().add(hBox);
 
         // Action à réaliser lorsque le bouton est cliqué
         btn.setOnAction(event -> {
+            btn.requestFocus();
             System.out.println("boutton clique ");
             this.getStackPanel().changeWelcomeTogame(); // Change le panneau d'accueil pour le panneau de jeu
 
         });
         myownlevel.setOnAction(event -> {
+            btn.requestFocus();
             System.out.println("le boutton de level est clique");
-            this.generateLevel();
         });
     }
 
-    private void generateLevel() {
-        String LEVEL_FILE_PATH = "app/build/libs/app.jar";
-        String MAIN_CLASS = "Level.LevelEditor";
-        ProcessBuilder processBuilder = new ProcessBuilder("java", "-cp", LEVEL_FILE_PATH, MAIN_CLASS);
-        try {
-            Process process = processBuilder.start();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 }

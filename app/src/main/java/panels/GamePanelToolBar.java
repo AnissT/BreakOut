@@ -43,6 +43,7 @@ public class GamePanelToolBar extends SuperClassPanel {
         Button quit = new Button("Quitter la partie");
         Button parameters = new Button("parametres");
         quit.setOnAction(event -> {
+            requestFocus();
             System.out.println(getStackPanel());
             getStackPanel().quit();
         });
