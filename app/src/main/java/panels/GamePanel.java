@@ -41,7 +41,7 @@ public class GamePanel extends SuperClassPanel {
     this.timeline = timeline;
   }
 
-  private List<Bonus> bonus = CollisionHandler.listbonus;
+  private List<Bonus> bonus;
 
   private List<TYPE_BONUS> stockageBonus;  // A RETIRER
 
@@ -85,7 +85,7 @@ public class GamePanel extends SuperClassPanel {
     random = new Random();
 
     // Initialisation du tableau contenant les bonus actifs
-    bonus = new ArrayList<>();
+    bonus = CollisionHandler.listbonus;
 
     // Initialisation de la liste contenant les bonus stockés
     stockageBonus = new LinkedList<>();
@@ -106,7 +106,7 @@ public class GamePanel extends SuperClassPanel {
 
     // Initialisation de la balle
     try {
-      ball = new Ball(450, 200, 20, 3, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+      ball = new Ball(450, 200, 20, 0,5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -263,9 +263,12 @@ public class GamePanel extends SuperClassPanel {
     for (Ball ball : balls) {
       ball.move() ;
     }
+    if(bonus.size() != 0){
     moveBonus();
     drawBonus();
+    }
     use();
+    
     // Gère les collisions
     for (Ball ball : balls) {
     CollisionHandler.HandleBallPaddleCollision(ball, paddle);
@@ -277,6 +280,9 @@ public class GamePanel extends SuperClassPanel {
           CollisionHandler.HandleBallBrickCollision(ball, brick);
         }
       }
+    }
+    for (Bonus bonus : bonus) {
+        CollisionHandler.HandleBonuPaddleCollision(bonus, paddle, this);
     }
 
     // Vérifie si le joueur a perdu

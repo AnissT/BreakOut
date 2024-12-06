@@ -1,9 +1,6 @@
 package Sprite;
 
-import org.checkerframework.checker.units.qual.s;
-
 import Sprite.Bonus.TYPE_BONUS;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
 /**
@@ -39,6 +36,17 @@ public class NormalBrick extends Brick {
      */
     public NormalBrick(Image image, double x, double y, double width, double height, TYPE_BONUS typeBonus) {
         super(image, x, y, width, height, typeBonus);
+    }
+
+
+    @Override
+    public int getHealth() {
+        return this.health;
+    }
+    
+    @Override
+    public void setHealth(int health) {
+        this.health = health;
     }
 
 }

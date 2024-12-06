@@ -10,7 +10,7 @@ public class Bonus extends Sprite {
     private boolean isDestroy;
 
     // Vertical velocity for the bonus movement
-    private double yVelocity = 10;
+    private double yVelocity = 5;
 
     // The type of bonus, defined by the TYPE_BONUS enum
     private TYPE_BONUS type;
@@ -146,7 +146,7 @@ public class Bonus extends Sprite {
 
     // Method to move the bonus vertically (falling effect)
     public void move() {
-        y -= yVelocity; // Decrease the y-coordinate by the velocity
+        y += yVelocity; // Decrease the y-coordinate by the velocity
     }
 
     // Method to check if the bonus has been destroyed

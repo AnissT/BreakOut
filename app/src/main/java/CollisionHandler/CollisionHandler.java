@@ -1,6 +1,7 @@
 package CollisionHandler;
 
 import java.awt.geom.Ellipse2D;
+import java.util.ArrayList;
 import java.util.List;
 
 import Sprite.Ball;
@@ -13,7 +14,7 @@ import panels.GamePanel;
 
 public class CollisionHandler {
 
-    public static List<Bonus> listbonus;
+    public static List<Bonus> listbonus = new ArrayList<>();
 
     private static boolean intersects(Sprite sprite1, Sprite sprite2) {
         return sprite1.getBoundary().intersects(sprite2.getBoundary());
@@ -145,6 +146,7 @@ public class CollisionHandler {
             if(brick.isBroken() && brick.hasBonus()){
                 listbonus.add(new Bonus(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight(), brick.getTypeBonus()));
             }
+            
         }
     }
 
@@ -192,7 +194,7 @@ public class CollisionHandler {
     }
 
      
-    private static void HandleBonuPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
+    public static void HandleBonuPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
         if(checkCollision(bonus, paddle) && !bonus.isDestroy()){
             bonus.destroy();
             gamepanel.activateBonus(bonus.getType());
