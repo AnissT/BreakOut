@@ -1,11 +1,11 @@
+package Sprite;
+
 import static org.junit.Assert.assertEquals;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.mockito.Mock;
 
 import Sprite.Bonus.TYPE_BONUS;
-import panels.GamePanel;
 
 public class BonusTest {
     Bonus bonus;

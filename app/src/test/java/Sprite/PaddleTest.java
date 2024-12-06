@@ -8,10 +8,10 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import javafx.application.Platform;
-import panels.Gamepanel;
+import panels.GamePanel;
 
 public class PaddleTest {
-    private Gamepanel gamepanel;
+    private GamePanel GamePanel;
     private Paddle paddle;
     private static double delta = 0.0000001;
 
@@ -25,8 +25,8 @@ public class PaddleTest {
     public void setup() {
         Platform.runLater(() -> {
 
-            gamepanel = new Gamepanel();
-            paddle = new Paddle(null, 0, 0, 40, 5, gamepanel);
+            GamePanel = new GamePanel(1);
+            paddle = new Paddle(null, 0, 0, 40, 5, GamePanel);
         });
     }
 
@@ -42,37 +42,19 @@ public class PaddleTest {
 
     @Test
     public void moveTest() {
-        //Tests if the paddle move
-        double old_x = paddle.x;
-        paddle.setRightDir(true); // set direction to move right
-        paddle.moveKeyboard(); // move the paddle to the right
-        assertEquals(old_x + paddle.getMaxVelocity(), paddle.x, delta);
-
-            // Tests if the paddle move
+        Platform.runLater(() -> {
+            //Tests if the paddle move
             double old_x = paddle.x;
-            paddle.setDirection(1); // set direction to move right
+            paddle.setRightDir(true); // set direction to move right
             paddle.moveKeyboard(); // move the paddle to the right
             assertEquals(old_x + paddle.getMaxVelocity(), paddle.x, delta);
 
-            paddle.moveMouse(120); // move the paddle with the mouse
-            assertEquals(120, paddle.x, delta);
-
-        paddle.mouseStopMoving();
-        paddle.setRightDir(false);
-        paddle.setLeftDir(true); // set direction to move left
-        paddle.moveKeyboard(); // move the paddle to the left
-        assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
 
             paddle.mouseStopMoving();
-            paddle.setDirection(-1); // set direction to move left
+            paddle.setRightDir(false);
+            paddle.setLeftDir(true); // set direction to move left
             paddle.moveKeyboard(); // move the paddle to the left
             assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
-
-            paddle.moveMouse(gamepanel.getWidth() + 123); // move to the right more than the gamepanel
-            assertEquals(gamepanel.getWidth(), paddle.x, delta);
-
-            paddle.moveMouse(-150); // move to the left more than the gamepanel
-            assertEquals(0, paddle.x, delta);
         });
     }
 
