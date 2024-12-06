@@ -127,7 +127,6 @@ public class CollisionHandler {
      */
     public static void HandleBallBrickCollision(Ball ball, Brick brick, GamePanel gamePanel) {
         if (checkCollision(ball, brick)) {
-            SoundLauncher.play("bb-ball.wav");
             brick.setHealth(brick.getHealth() - 1);
             if (brick.getHealth() == 0) {
                 brick.destroy();
@@ -141,11 +140,12 @@ public class CollisionHandler {
             } else {
                 ball.setYVelocity(-ball.getYVelocity());
             }
-            if(brick.isBroken() && brick.hasBonus()){
-                Bonus b = new Bonus(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight(), brick.getTypeBonus());
+            if (brick.isBroken() && brick.hasBonus()) {
+                Bonus b = new Bonus(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight(),
+                        brick.getTypeBonus());
                 gamePanel.addBonus(b);
             }
-            
+
         }
     }
 
@@ -160,21 +160,21 @@ public class CollisionHandler {
      */
     public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
-            SoundLauncher.play("bb-ball.wav");
+
             double ballCenterX = ball.getX() + ball.getDiameter() / 2;
             double paddleX = paddle.getX();
             double paddleWidth = paddle.getWidth();
             double impactPosition = 1.5 * (ballCenterX - paddleX) / paddleWidth;
-            double maxVelocityChange = Math.sqrt(ball.getYVelocity() * ball.getYVelocity() + ball.getXVelocity() * ball.getXVelocity());
+            double maxVelocityChange = Math
+                    .sqrt(ball.getYVelocity() * ball.getYVelocity() + ball.getXVelocity() * ball.getXVelocity());
             double newVelocityX = (impactPosition - 0.75) * maxVelocityChange;
 
             ball.setXVelocity(newVelocityX);
-            ball.setYVelocity(-Math.sqrt(maxVelocityChange * maxVelocityChange - ball.getXVelocity() * ball.getXVelocity()));
+            ball.setYVelocity(
+                    -Math.sqrt(maxVelocityChange * maxVelocityChange - ball.getXVelocity() * ball.getXVelocity()));
 
         }
-
     }
-
 
     /**
      * 
@@ -196,9 +196,8 @@ public class CollisionHandler {
         }
     }
 
-     
     public static void HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
-        if(checkCollision(bonus, paddle) && !bonus.isDestroy()){
+        if (checkCollision(bonus, paddle) && !bonus.isDestroy()) {
             bonus.destroy();
             gamepanel.activateBonus(bonus.getType());
             gamepanel.removeBonus(bonus);

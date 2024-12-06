@@ -1,8 +1,6 @@
 package panels;
 
 import javafx.scene.control.Button;
-import javafx.scene.control.ToolBar;
-import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -44,12 +42,20 @@ public class GamePanelToolBar extends SuperClassPanel {
         text.setFont(new Font(20));
         Button quit = new Button("Quitter la partie");
         Button parameters = new Button("parametres");
+        quit.setOnAction(event -> {
+            quit.requestFocus();
+            System.out.println(getStackPanel());
+            getStackPanel().quit();
+        });
+        parameters.setOnAction(e -> {
+            parameters.requestFocus();
+            System.out.println("je suis dans la methode parametre");
+        });
         HBox hbox = new HBox();
         hbox.getChildren().addAll(text, quit, parameters);
         hbox.setSpacing(30);
         hbox.setPrefHeight(HEIGHT);
         getChildren().add(hbox);
     }
-    
 
 }
