@@ -6,23 +6,58 @@ import javafx.animation.PauseTransition;
 // Classe représentant un panneau de type StackPane qui gère les différents états du jeu
 public class StackPanel extends javafx.scene.layout.StackPane {
     // Panneau de fin de jeu
-    protected GameOver gameOver;
-    protected int actualLevel;
+    private GameOver gameOver;
+
+    public GameOver getGameOver() {
+        return gameOver;
+    }
+
+    public void setGameOver(GameOver gameOver) {
+        this.gameOver = gameOver;
+    }
 
     // Panneau de jeu
-    protected GamePanel gamePanel;
+    private GamePanel gamePanel;
+
+    public GamePanel getGamePanel() {
+        return gamePanel;
+    }
+
+    public void setGamePanel(GamePanel gamePanel) {
+        this.gamePanel = gamePanel;
+    }
 
     // Panneau d'accueil
-    protected WelcomePanel welcomePanel;
+    private WelcomePanel welcomePanel;
+
+    public WelcomePanel getWelcomePanel() {
+        return welcomePanel;
+    }
+
+    public void setWelcomePanel(WelcomePanel welcomePanel) {
+        this.welcomePanel = welcomePanel;
+    }
 
     // Panneau de victoire
-    protected WinnerPanel winnerPanel;
+    private WinnerPanel winnerPanel;
+
+    public WinnerPanel getWinnerPanel() {
+        return winnerPanel;
+    }
+
+    public void setWinnerPanel(WinnerPanel winnerPanel) {
+        this.winnerPanel = winnerPanel;
+    }
 
     // Constructeur qui initialise les panneaux et configure leur visibilité
     public StackPanel(WelcomePanel welcomePanel) {
+
         this.welcomePanel = welcomePanel;
+
         // Lien des panneaux avec le StackPane
+
         welcomePanel.setStackPanel(this);
+
         // Initialisation des états de visibilité
         welcomePanel.setVisible(true); // Affiche le panneau d'accueil au départ
         // Ajoute tous les panneaux au StackPane
@@ -31,71 +66,46 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
     // Change l'affichage du WelcomePanel vers le GamePanel
     public void changeWelcomeTogame() {
-        actualLevel = welcomePanel.getSeleceted_level();
-        if (actualLevel > 0 && actualLevel < 10) {
-            System.out.println("Iam in changewelcometo game");
-            System.out.println(actualLevel);
-            welcomePanel.setVisible(false);
-            gamePanel = new GamePanel(actualLevel);
-            gamePanel.setStackPanel(this);
-            gamePanel.getToolBar().setStackPanel(this);
-            gamePanel.setVisible(true); // Affiche le panneau de jeu
+        if (welcomePanel.getSeleceted_level() > 0 && welcomePanel.getSeleceted_level() < 10) {
+            gamePanel = new GamePanel(welcomePanel.seleceted_level);
             getChildren().add(gamePanel);
-
+            gamePanel.setStackPanel(this);
+            welcomePanel.setVisible(false); // Cache le panneau d'accueil
+            gamePanel.setVisible(true); // Affiche le panneau de jeu
+            gamePanel.getTimeline().play(); // Démarre la timeline du jeu
+            gamePanel.requestFocus(); // Demande le focus pour le panneau de jeu
         }
     }
 
     // Change l'affichage du GamePanel vers le WinnerPanel
     public void changeGameTowinner() {
-        if (winnerPanel == null) {
-            winnerPanel = new WinnerPanel();
-            winnerPanel.setStackPanel(this);
-            getChildren().add(winnerPanel);
-        }
-        gamePanel = null;
-        winnerPanel.setVisible(true); // Affiche le panneau de victoire
+        // Crée une transition de pause de 1 seconde avant de montrer le panneau de
+        // victoire
 
+        WinnerPanel winnerPanel = new WinnerPanel();
+        winnerPanel.setStackPanel(this);
+        getChildren().add(winnerPanel);
+
+        PauseTransition pauseTransition = new PauseTransition(Duration.millis(1000));
+        pauseTransition.play(); // Démarre la pause
+        gamePanel.setVisible(false);
+        winnerPanel.setVisible(true); // Affiche le panneau de victoire
+        winnerPanel.requestFocus(); // Demande le focus pour le panneau de victoire
     }
 
     // Change l'affichage du GamePanel vers le GameOver
     public void changeGameToLoser() {
-        if (gameOver == null) {
-            gameOver = new GameOver();
-            getChildren().add(gameOver);
-        }
+
+        gameOver = new GameOver();
         gameOver.setStackPanel(this);
-        gamePanel = null;
+        getChildren().add(gameOver);
+
+        gamePanel.setVisible(false); // Cache le panneau de jeu
         gameOver.setVisible(true); // Affiche le panneau de fin de jeu
+        gameOver.requestFocus(); // Demande le focus pour le panneau de fin de jeu
     }
 
     public void changeWinnerOrLoserToWelcome() {
-        gameOver.setVisible(false);
-        winnerPanel.setVisible(false);
-        welcomePanel.setVisible(true);
-
-    }
-
-    public void quit() {
-        actualLevel = 0;
-        gamePanel = null;
-        welcomePanel.setVisible(true);
-        getChildren().add(welcomePanel);
-
-    }
-
-    public void nextLevel() {
-        gamePanel = new GamePanel(actualLevel + 1);
-        gamePanel.setStackPanel(this);
-        gamePanel.getToolBar().setStackPanel(this);
-        gamePanel.setVisible(true);
-
-    }
-
-    public void restart() {
-        gamePanel = new GamePanel(actualLevel);
-        gamePanel.setVisible(true);
-        gamePanel.setStackPanel(this);
-        gamePanel.getToolBar().setStackPanel(this);
-        getChildren().add(gamePanel);
+        this.getScene().setRoot(new StackPanel(new WelcomePanel()));
     }
 }
