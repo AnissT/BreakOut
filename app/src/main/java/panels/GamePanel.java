@@ -41,7 +41,15 @@ public class GamePanel extends SuperClassPanel {
     this.timeline = timeline;
   }
 
-  private List<Bonus> bonus = CollisionHandler.listbonus;
+  private List<Bonus> bonus;
+
+  public void addBonus(Bonus b){
+    bonus.add(b);
+  }
+
+  public void removeBonus(Bonus b){
+    bonus.remove(b);
+  }
 
   private List<TYPE_BONUS> stockageBonus;  // A RETIRER
 
@@ -263,6 +271,9 @@ public class GamePanel extends SuperClassPanel {
     for (Ball ball : balls) {
       ball.move() ;
     }
+    for (Bonus b: bonus){
+      CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
+    }
     moveBonus();
     drawBonus();
     use();
@@ -274,7 +285,7 @@ public class GamePanel extends SuperClassPanel {
     for (Ball ball : balls) {
       for (Brick brick : bricks) {
         if (!brick.isBroken()){
-          CollisionHandler.HandleBallBrickCollision(ball, brick);
+          CollisionHandler.HandleBallBrickCollision(ball, brick, this);
         }
       }
     }

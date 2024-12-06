@@ -13,7 +13,7 @@ import panels.GamePanel;
 
 public class CollisionHandler {
 
-    public static List<Bonus> listbonus;
+    public List<Bonus> listbonus;
 
     private static boolean intersects(Sprite sprite1, Sprite sprite2) {
         return sprite1.getBoundary().intersects(sprite2.getBoundary());
@@ -126,7 +126,7 @@ public class CollisionHandler {
      * @param ball  any ball that you want.
      * @param brick any brick that you want.
      */
-    public static void HandleBallBrickCollision(Ball ball, Brick brick) {
+    public static void HandleBallBrickCollision(Ball ball, Brick brick, GamePanel gamePanel) {
         if (checkCollision(ball, brick)) {
             SoundLauncher.play("bb-ball.wav");
             brick.setHealth(brick.getHealth() - 1);
@@ -143,7 +143,8 @@ public class CollisionHandler {
                 ball.setYVelocity(-ball.getYVelocity());
             }
             if(brick.isBroken() && brick.hasBonus()){
-                listbonus.add(new Bonus(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight(), brick.getTypeBonus()));
+                Bonus b = new Bonus(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight(), brick.getTypeBonus());
+                gamePanel.addBonus(b);
             }
         }
     }
@@ -192,10 +193,11 @@ public class CollisionHandler {
     }
 
      
-    private static void HandleBonuPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
+    public static void HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
         if(checkCollision(bonus, paddle) && !bonus.isDestroy()){
             bonus.destroy();
             gamepanel.activateBonus(bonus.getType());
+            gamepanel.removeBonus(bonus);
         }
     }
 }
