@@ -65,7 +65,7 @@ public class Paddle extends Sprite {
     private State state;
 
     // denotes an enumeration of possible states
-    enum State {
+    public enum State {
         NORMAL,         // Default state with no effect
         FAST,           // Bonus to speed up
         SLOW,           // Bonus to slow down

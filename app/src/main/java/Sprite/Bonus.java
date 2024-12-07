@@ -10,27 +10,27 @@ public class Bonus extends Sprite {
     private boolean isDestroy;
 
     // Vertical velocity for the bonus movement
-    private double yVelocity = 10;
+    private double yVelocity = 5;
 
     // The type of bonus, defined by the TYPE_BONUS enum
     private TYPE_BONUS type;
 
     // Paths to the images for each type of bonus
-    private String pathFastPaddle;
-    private String pathSlowPaddle;
-    private String pathIncreaseWidthPaddle;
-    private String pathDecreaseWidthPaddle;
-    private String pathThreeBall;
-    private String pathFastBall;
-    private String pathSlowBall;
-    private String pathOneUp;
+    private String pathFastPaddle = "/graphics/Fast.png";
+    private String pathSlowPaddle = "/graphics/Slow.png";
+    private String pathIncreaseWidthPaddle = "/graphics/Widthi.png";
+    private String pathDecreaseWidthPaddle = "/graphics/WidthD.png";
+    private String pathThreeBall = "/graphics/MultiBall.png";
+    private String pathFastBall = "/graphics/FastBall.png";
+    private String pathSlowBall = "/graphics/SlowBall.png";
+    private String pathOneUp = "/graphics/oneUP.png";
     private String pathFireBall;
     private String pathPoints50;
     private String pathPoints100;
     private String pathPoints500;
 
     // Enum to define the various types of bonuses
-    enum TYPE_BONUS {
+    public enum TYPE_BONUS {
         FAST_PADDLE,       // Bonus to increase paddle speed
         SLOW_PADDLE,       // Bonus to decrease paddle speed
         INCREASE_WIDTH_PADDLE, // Bonus to increase paddle width
@@ -57,6 +57,36 @@ public class Bonus extends Sprite {
         this(null, x, y, width, height, type); // Delegate to the main constructor
         this.setImage();                       // Set the appropriate image based on the type
     }
+
+    public static TYPE_BONUS typeOfTheBrick(int score) {
+        if (score <= 5)
+            return TYPE_BONUS.FAST_PADDLE;
+        else if (score <= 10)
+            return TYPE_BONUS.SLOW_PADDLE;
+        else if (score <= 15)
+            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
+        else if (score <= 20)
+            return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
+        else if (score <= 25)
+            return TYPE_BONUS.THREE_BALL;
+        else if (score <= 30)
+            return TYPE_BONUS.FAST_BALL;
+        else if (score <= 35)
+            return TYPE_BONUS.SLOW_BALL;
+        else if (score <= 40)
+            return TYPE_BONUS.ONE_UP;
+        else if (score <= 45)
+            return TYPE_BONUS.FIRE_BALL;
+        else if (score <= 50)
+            return TYPE_BONUS.POINTS_50;
+        else if (score <= 55)
+            return TYPE_BONUS.POINTS_100;
+        else if (score <= 60)
+            return TYPE_BONUS.POINTS_500;
+        else 
+            return null;
+    }
+    
 
     // Method to set the image of the bonus based on its type
     public void setImage() {
@@ -116,7 +146,7 @@ public class Bonus extends Sprite {
 
     // Method to move the bonus vertically (falling effect)
     public void move() {
-        y -= yVelocity; // Decrease the y-coordinate by the velocity
+        y += yVelocity; // Decrease the y-coordinate by the velocity
     }
 
     // Method to check if the bonus has been destroyed
@@ -136,5 +166,9 @@ public class Bonus extends Sprite {
     @Override
     public void destroy() {
         isDestroy = true; // Set the flag to true, indicating the bonus is destroyed
+    }
+
+    public TYPE_BONUS getType(){
+        return type;
     }
 }

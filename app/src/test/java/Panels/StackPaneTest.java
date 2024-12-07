@@ -14,7 +14,7 @@ public class StackPaneTest {
 
     private StackPanel stackPane;
     private GameOver gameOver;
-    private Gamepanel gamePanel;
+    private GamePanel gamePanel;
     private WelcomePanel welcomePanel;
     private WinnerPanel winnerPanel;
 
