@@ -1,6 +1,7 @@
 package panels;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -312,52 +313,43 @@ public class GamePanel extends SuperClassPanel {
         }
       }
     }
-    for (Bonus b : bonus) {
-      CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
-      for (Brick brick : bricks) {
-        if (!brick.isBroken())
-          CollisionHandler.HandleBallBrickCollision(ball, brick, this);
-      }
-      // Vérifie si le joueur a perdu
-      System.out.println(verifyLosing());
-      if (verifyLosing()) {
-        System.out.println("j ai perdu le jeu ");
-        getStackPanel().changeGameToLoser();
-      } else if (isWinner()) {
-        System.out.println("j ai gagne la partie");
-        getStackPanel().changeGameTowinner();
+    Iterator<Bonus> it = bonus.iterator();
+    while (it.hasNext()) {
+      Bonus b = it.next();
+      boolean rm = CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
+      if (rm) {
+        it.remove();
       }
 
     }
+
+    // Vérifie si le joueur a perdu
+    if (verifyLosing()) {
+      getStackPanel().changeGameToLoser();// elle change le paneau actuel
+      // si le joueur a gagne alors le paneau actuel est redirigé vers le winner
+      // paneal
+      soundLauncher.play(GamePanel.class.getResourceAsStream("/audio/bb-gameover.wav").toString());
+    }
+    if (isWinner()) {
+      soundLauncher.play(getClass().getResourceAsStream("/audio/bb-newtlevel.wav").toString());
+      getStackPanel().changeGameTowinner();
+    }
+    // Vérifie si le joueur a perdu
+    if (verifyLosing())
+      getStackPanel().changeGameToLoser();
+    if (isWinner())
+      getStackPanel().changeGameTowinner();
+
   }
 
-  private void handlekeyAndMouseINputs() {
-    System.out.println("je suis dans la methode handle");
-    this.canvas.setFocusTraversable(true);
-    canvas.requestFocus();
-    setOnKeyPressed(event -> {
-
-      switch (event.getCode()) {
-        case SPACE:
-          if (islocked) {
-            System.out.println("space clicked");
-            islocked = false;
-            timeline.play();
-          } else {
-            timeline.pause();
-            islocked = true;
-
-          }
-          break;
-        case RIGHT:
-          paddle.setRightDir(true);
-          break;
-        case LEFT:
-          paddle.setLeftDir(true);
-          break;
-        default:
-          break;
-      }
+  // Gère le mouvement de la raquette avec les événements clavier
+  private void movePaddle(Paddle paddle) {
+    this.setOnKeyPressed(event -> {
+      int direction = Keypressed(event);
+      if (direction == 1)
+        paddle.setRightDir(true);
+      else if (direction == -1)
+        paddle.setLeftDir(true);
     });
     this.setOnKeyReleased(event -> {
       int direction = Keypressed(event);
