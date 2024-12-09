@@ -5,10 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
-import java.util.ArrayList;
-
 import CollisionHandler.CollisionHandler;
-import Level.LevelData;
 import CollisionHandler.SoundLauncher;
 import Level.LevelData;
 import Sprite.Ball;
@@ -18,13 +15,11 @@ import Sprite.Brick;
 import Sprite.Paddle;
 import Sprite.Paddle.State;
 import Sprite.Sprite;
-import Sprite.Sprite;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.util.Duration;
 import javafx.util.Duration;
 
 /* @author Rayane Bettouche */
@@ -37,6 +32,15 @@ public class GamePanel extends SuperClassPanel {
   private int HEIGHT = 500;
   private Timeline timeline;
   private SoundLauncher soundLauncher;
+  boolean islocked = false;
+
+  public Timeline getTimeline() {
+    return timeline;
+  }
+
+  public void setTimeline(Timeline timeline) {
+    this.timeline = timeline;
+  }
 
   private List<Bonus> bonus;
 
@@ -52,10 +56,12 @@ public class GamePanel extends SuperClassPanel {
 
   // Tableau de briques qui représente la grille de briques
 
-  private boolean islocked;
   // Raquette du joueur
   private Paddle paddle;
-  // Balle du jeu
+
+  public Paddle getPaddle() {
+    return paddle;
+  }
 
   // Balle du jeu créé pour initialiser la liste de balles pour le bonus
   private Ball ball;
@@ -65,8 +71,21 @@ public class GamePanel extends SuperClassPanel {
 
   private int level = 1;
 
-  protected ArrayList<Brick> bricks = new ArrayList<>();
-  GamePanelToolBar toolBar;
+  public int getLevel() {
+    return level;
+  }
+
+  public void setLevel(int level) {
+    this.level = level;
+  }
+
+  private GamePanelToolBar toolBar;
+
+  public GamePanelToolBar getToolBar() {
+    return toolBar;
+  }
+
+  ArrayList<Brick> bricks = new ArrayList<>();
 
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
@@ -101,8 +120,6 @@ public class GamePanel extends SuperClassPanel {
 
     // Initialisation de la balle
     try {
-      ball = new Ball(paddle.getX() + paddle.getWidth() / 2, paddle.getY() - 20, 20, 3, 5, this,
-          new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
       ball = new Ball(450, 200, 20, 0, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
       e.printStackTrace();
@@ -111,14 +128,12 @@ public class GamePanel extends SuperClassPanel {
     balls.add(ball);
 
     // Remplissage de la grille de briques
+
     LevelData data = new LevelData(bricks);
     data.loadLevel("levels/Level" + level + ".json");
 
     // Mise à jour du panneau (démarre l'animation)
-
     updatePane();
-    handlekeyAndMouseINputs();
-
   }
 
   // Dessine un sprite donné sur le canvas
@@ -211,6 +226,7 @@ public class GamePanel extends SuperClassPanel {
 
   // Dessine toutes les briques dans le tableau donné
   public void fillBrick() {
+
     for (Brick brick : bricks) {
       brick.draw(gc);
     }
@@ -222,8 +238,7 @@ public class GamePanel extends SuperClassPanel {
     KeyFrame keyFrame = new KeyFrame(Duration.millis(20), e -> extracted());
     timeline.setCycleCount(Animation.INDEFINITE); // Animation indéfinie
     timeline.getKeyFrames().add(keyFrame);
-    timeline.play();
-
+    timeline.play(); // Démarre l'animation
   }
 
   // Vérifie si la ou les balle(s) sont tombée(s) en dehors de l'écran
@@ -247,11 +262,30 @@ public class GamePanel extends SuperClassPanel {
     return true;
   }
 
+  private void movePaddle(Paddle paddle) {
+    this.setOnKeyPressed(event -> {
+      int direction = Keypressed(event);
+      if (direction == 1)
+        paddle.setRightDir(true);
+      else if (direction == -1)
+        paddle.setLeftDir(true);
+    });
+    this.setOnKeyReleased(event -> {
+      int direction = Keypressed(event);
+      if (direction == 1)
+        paddle.setRightDir(false);
+      else if (direction == -1)
+        paddle.setLeftDir(false);
+    });
+  }
+
   // Méthode exécutée à chaque a chaque keyFrame du Timeline pour mettre à jour le
   // jeu
   private void extracted() {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
     fillBrick(); // Dessine les briques
+    movePaddle(paddle); // Déplace la raquette
+    paddle.moveKeyboard(); // Gère les mouvements de la raquette
     drawSprite(paddle); // Dessine la raquette
     paddle.moveKeyboard(); // Gère les mouvements de la raquette
     for (Ball ball : balls) {
@@ -270,6 +304,8 @@ public class GamePanel extends SuperClassPanel {
     for (Ball ball : balls) {
       CollisionHandler.HandleBallPaddleCollision(ball, paddle);
       CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
+    }
+    for (Ball ball : balls) {
       for (Brick brick : bricks) {
         if (!brick.isBroken()) {
           CollisionHandler.HandleBallBrickCollision(ball, brick, this);
@@ -323,53 +359,16 @@ public class GamePanel extends SuperClassPanel {
           break;
       }
     });
-    setOnKeyReleased(event -> {
-      switch (event.getCode()) {
-        case RIGHT:
-          paddle.setRightDir(false);
-          ;
-          break;
-        case LEFT:
-          paddle.setLeftDir(false);
-          ;
-          break;
-        default:
-          break;
-      }
-
+    this.setOnKeyReleased(event -> {
+      int direction = Keypressed(event);
+      if (direction == 1)
+        paddle.setRightDir(false);
+      else if (direction == -1)
+        paddle.setLeftDir(false);
     });
-
   }
 
-  public Timeline getTimeline() {
-    return timeline;
-  }
-
-  public void setTimeline(Timeline timeline) {
-    this.timeline = timeline;
-  }
-
-  public Paddle getPaddle() {
-    return paddle;
-  }
-
-  public int getLevel() {
-    return level;
-  }
-
-  public void setLevel(int level) {
-    this.level = level;
-  }
-
-  public GamePanelToolBar getToolBar() {
-    return toolBar;
-  }
-
-  public void setToolBar(GamePanelToolBar toolBar) {
-    this.toolBar = toolBar;
-  }
-
-  public ArrayList<Brick> getBricks() {
+  public ArrayList<Brick> getbricks() {
     return bricks;
   }
 

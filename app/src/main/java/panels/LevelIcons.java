@@ -1,6 +1,9 @@
 package panels;
 
+import java.util.List;
 
+import Level.LevelData;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 public class LevelIcons extends Icones {

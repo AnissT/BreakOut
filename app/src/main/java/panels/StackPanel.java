@@ -64,7 +64,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
     public void quit() {
         welcomePanel = new WelcomePanel();
-       
+
         transitionPanel(gamePanel, welcomePanel);
 
     }
@@ -82,7 +82,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     public void restart() {
 
         gamePanel = new GamePanel(actualLevel);
-       
+
         transitionPanel(gameOver, gamePanel);
     }
 
