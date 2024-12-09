@@ -1,6 +1,7 @@
 package panels;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -289,8 +290,14 @@ public class GamePanel extends SuperClassPanel {
         }
       }
     }
-    for (Bonus b : bonus) {
-        CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
+    Iterator<Bonus> it = bonus.iterator();
+    while (it.hasNext()){
+      Bonus b = it.next();
+      boolean rm = CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
+      if (rm){
+        it.remove();
+      }
+
     }
 
     // Vérifie si le joueur a perdu
