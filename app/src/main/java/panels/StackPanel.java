@@ -2,6 +2,7 @@ package panels;
 
 import javafx.util.Duration;
 import javafx.animation.PauseTransition;
+import javafx.scene.layout.Pane;
 
 // Classe représentant un panneau de type StackPane qui gère les différents états du jeu
 public class StackPanel extends javafx.scene.layout.StackPane {
@@ -33,69 +34,75 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     public void changeWelcomeTogame() {
         actualLevel = welcomePanel.getSeleceted_level();
         if (actualLevel > 0 && actualLevel < 10) {
-            System.out.println("Iam in changewelcometo game");
-            System.out.println(actualLevel);
-            welcomePanel.setVisible(false);
             gamePanel = new GamePanel(actualLevel);
-            gamePanel.setStackPanel(this);
-            gamePanel.getToolBar().setStackPanel(this);
-            gamePanel.setVisible(true); // Affiche le panneau de jeu
-            getChildren().add(gamePanel);
+            transitionPanel(this.welcomePanel, gamePanel);
 
         }
     }
 
     // Change l'affichage du GamePanel vers le WinnerPanel
     public void changeGameTowinner() {
-        if (winnerPanel == null) {
-            winnerPanel = new WinnerPanel();
-            winnerPanel.setStackPanel(this);
-            getChildren().add(winnerPanel);
-        }
-        gamePanel = null;
-        winnerPanel.setVisible(true); // Affiche le panneau de victoire
-
+        winnerPanel = new WinnerPanel();
+        transitionPanel(gamePanel, winnerPanel);
     }
 
     // Change l'affichage du GamePanel vers le GameOver
     public void changeGameToLoser() {
-        if (gameOver == null) {
-            gameOver = new GameOver();
-            getChildren().add(gameOver);
-        }
-        gameOver.setStackPanel(this);
-        gamePanel = null;
-        gameOver.setVisible(true); // Affiche le panneau de fin de jeu
+        gameOver = new GameOver();
+        transitionPanel(gamePanel, gameOver);
+
     }
 
     public void changeWinnerOrLoserToWelcome() {
-        gameOver.setVisible(false);
-        winnerPanel.setVisible(false);
-        welcomePanel.setVisible(true);
+        welcomePanel = new WelcomePanel();
+        if (winnerPanel != null)
+            transitionPanel(winnerPanel, welcomePanel);
+        else
+            transitionPanel(gameOver, welcomePanel);
 
     }
 
     public void quit() {
-        actualLevel = 0;
-        gamePanel = null;
-        welcomePanel.setVisible(true);
-        getChildren().add(welcomePanel);
+        welcomePanel = new WelcomePanel();
+       
+        transitionPanel(gamePanel, welcomePanel);
 
     }
 
     public void nextLevel() {
+
         gamePanel = new GamePanel(actualLevel + 1);
-        gamePanel.setStackPanel(this);
         gamePanel.getToolBar().setStackPanel(this);
-        gamePanel.setVisible(true);
+
+        transitionPanel(winnerPanel, gamePanel);
+        ;
 
     }
 
     public void restart() {
+
         gamePanel = new GamePanel(actualLevel);
-        gamePanel.setVisible(true);
-        gamePanel.setStackPanel(this);
-        gamePanel.getToolBar().setStackPanel(this);
-        getChildren().add(gamePanel);
+       
+        transitionPanel(gameOver, gamePanel);
+    }
+
+    void transitionPanel(SuperClassPanel current, SuperClassPanel replacepane) {
+        if (current == null) {
+            System.out.println("le paneau courant est null" + current);
+            return;
+        }
+        if (replacepane == null)
+
+        {
+            System.out.println("le paneau a remplacer est null");
+            return;
+        }
+        if (getChildren().contains(current)) {
+            current = null;
+            getChildren().clear();
+            replacepane.setStackPanel(this);
+            replacepane.setVisible(true);
+            getChildren().add(replacepane);
+        }
     }
 }

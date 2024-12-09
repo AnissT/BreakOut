@@ -40,7 +40,7 @@ public abstract class Sprite {
         this.height = image.getHeight();
     }
 
-        /**
+    /**
      * Constructor for the Sprite.
      * 
      * @param image     The image to be used for the sprite.
@@ -212,7 +212,7 @@ public abstract class Sprite {
             this.image = new Image(getClass().getResource(imagePath).toExternalForm());
         } catch (NullPointerException e) {
             System.out.println("Image path not found: " + imagePath);
-            e.printStackTrace();
+
         }
     }
 }

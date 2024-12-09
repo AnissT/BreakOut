@@ -14,7 +14,7 @@ public class StackPaneTest {
 
     private StackPanel stackPane;
     private GameOver gameOver;
-    private Gamepanel gamePanel;
+    private GamePanel gamePanel;
     private WelcomePanel welcomePanel;
     private WinnerPanel winnerPanel;
 
@@ -22,7 +22,7 @@ public class StackPaneTest {
     public static void inittoolKit() {
         Platform.startup(() -> {
         });
-    
+
     }
 
     @Before
@@ -30,13 +30,13 @@ public class StackPaneTest {
         // Instancie les panneaux
         Platform.runLater(() -> {
             gameOver = new GameOver();
-            gamePanel = new Gamepanel();
+            gamePanel = new GamePanel(1);
             welcomePanel = new WelcomePanel();
             winnerPanel = new WinnerPanel();
             // Initialise le StackPane avec les panneaux
-            stackPane = new StackPanel(winnerPanel, gameOver, gamePanel, welcomePanel);
+            stackPane = new StackPanel(welcomePanel);
         });
-        waiting();
+
     }
 
     @Test
@@ -48,7 +48,6 @@ public class StackPaneTest {
             assertFalse("Le panneau de jeu ne devrait pas être visible au départ.", gamePanel.isVisible());
             assertFalse("Le panneau de victoire ne devrait pas être visible au départ.", winnerPanel.isVisible());
         });
-        waiting();
 
     }
 
@@ -62,7 +61,7 @@ public class StackPaneTest {
             assertFalse("Le panneau d'accueil devrait être masqué après le changement.", welcomePanel.isVisible());
             assertTrue("Le panneau de jeu devrait être visible après le changement.", gamePanel.isVisible());
         });
-        waiting();
+
     }
 
     @Test
@@ -75,7 +74,6 @@ public class StackPaneTest {
             assertFalse("Le panneau de jeu devrait être masqué après le changement.", gamePanel.isVisible());
             assertTrue("Le panneau de victoire devrait être visible après le changement.", winnerPanel.isVisible());
         });
-        waiting();
 
     }
 
@@ -89,7 +87,7 @@ public class StackPaneTest {
             assertFalse("Le panneau de jeu devrait être masqué après le changement.", gamePanel.isVisible());
             assertTrue("Le panneau de fin de jeu devrait être visible après le changement.", gameOver.isVisible());
         });
-        waiting();
+
     }
 
     @Test
@@ -104,11 +102,7 @@ public class StackPaneTest {
             assertFalse("Le panneau de fin de jeu devrait être masqué après le changement.", gameOver.isVisible());
             assertFalse("Le panneau de victoire devrait être masqué après le changement.", winnerPanel.isVisible());
         });
-        waiting();
 
     }
 
-    public void waiting() throws InterruptedException {
-        Thread.sleep(100);
-    }
 }

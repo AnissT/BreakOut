@@ -253,11 +253,11 @@ public class GamePanel extends SuperClassPanel {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
     fillBrick(); // Dessine les briques
     drawSprite(paddle); // Dessine la raquette
+    paddle.moveKeyboard(); // Gère les mouvements de la raquette
     for (Ball ball : balls) {
       drawSprite(ball);
     }
     for (Ball ball : balls) {
-      paddle.moveKeyboard(); // Gère les mouvements de la raquette
       ball.move();
     }
     if (bonus.size() != 0) {
@@ -270,8 +270,6 @@ public class GamePanel extends SuperClassPanel {
     for (Ball ball : balls) {
       CollisionHandler.HandleBallPaddleCollision(ball, paddle);
       CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
-    }
-    for (Ball ball : balls) {
       for (Brick brick : bricks) {
         if (!brick.isBroken()) {
           CollisionHandler.HandleBallBrickCollision(ball, brick, this);
@@ -285,9 +283,12 @@ public class GamePanel extends SuperClassPanel {
           CollisionHandler.HandleBallBrickCollision(ball, brick, this);
       }
       // Vérifie si le joueur a perdu
+      System.out.println(verifyLosing());
       if (verifyLosing()) {
+        System.out.println("j ai perdu le jeu ");
         getStackPanel().changeGameToLoser();
       } else if (isWinner()) {
+        System.out.println("j ai gagne la partie");
         getStackPanel().changeGameTowinner();
       }
 

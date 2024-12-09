@@ -27,7 +27,7 @@ public class CollisionHandlerTest {
 
     private Brick brick;
     private Paddle paddle;
-    private panels.Gamepanel gamePanel;
+    private panels.GamePanel GamePanel;
 
     @BeforeClass
     public static void inittoolKit() {
@@ -41,19 +41,19 @@ public class CollisionHandlerTest {
             Image image = null;
 
             brick = new Brick(image, 40, 40, 20, 20);
-            paddle = new Paddle(image, 20, 0, 30, 10, gamePanel);
+            paddle = new Paddle(image, 20, 0, 30, 10, GamePanel);
 
-            ballcollisepaddle_in_far_left = new Ball(15, 10, 10, 5, -5, gamePanel, image);
-            ballcollisepaddle_in_middle_left = new Ball(25, 10, 10, 5, -5, gamePanel, image);
-            ballcollisepaddle_in_middle = new Ball(30, 10, 10, 5, -5, gamePanel, image);
-            ballcollisepaddle_in_middle_right = new Ball(35, 10, 10, 5, -5, gamePanel, image);
-            ballcollisepaddle_in_far_right = new Ball(45, 10, 10, 5, -5, gamePanel, image);
+            ballcollisepaddle_in_far_left = new Ball(15, 10, 10, 5, -5, GamePanel, image);
+            ballcollisepaddle_in_middle_left = new Ball(25, 10, 10, 5, -5, GamePanel, image);
+            ballcollisepaddle_in_middle = new Ball(30, 10, 10, 5, -5, GamePanel, image);
+            ballcollisepaddle_in_middle_right = new Ball(35, 10, 10, 5, -5, GamePanel, image);
+            ballcollisepaddle_in_far_right = new Ball(45, 10, 10, 5, -5, GamePanel, image);
 
-            ballcollisebrick_in_left = new Ball(30, 45, 10, 5, 5, gamePanel, image);
-            ballcollisebrick_in_right = new Ball(60, 45, 10, -5, 5, gamePanel, image);
-            ballcollisebrick_in_top = new Ball(45, 60, 10, 5, -5, gamePanel, image);
-            ballcollisebrick_in_bottom = new Ball(45, 30, 10, 5, 5, gamePanel, image);
-            ballcollisebrick_in_corner = new Ball(35, 30, 10, 5, 5, gamePanel, image);
+            ballcollisebrick_in_left = new Ball(30, 45, 10, 5, 5, GamePanel, image);
+            ballcollisebrick_in_right = new Ball(60, 45, 10, -5, 5, GamePanel, image);
+            ballcollisebrick_in_top = new Ball(45, 60, 10, 5, -5, GamePanel, image);
+            ballcollisebrick_in_bottom = new Ball(45, 30, 10, 5, 5, GamePanel, image);
+            ballcollisebrick_in_corner = new Ball(35, 30, 10, 5, 5, GamePanel, image);
         });
     }
 
@@ -111,19 +111,19 @@ public class CollisionHandlerTest {
     @Test
     public void ChangesVelocityBallWitheBrick() {
         Platform.runLater(() -> {
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_left, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_left, brick, GamePanel);
             assertTrue(ballcollisebrick_in_left.getXVelocity() < 0 && ballcollisebrick_in_left.getYVelocity() > 0);
 
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_right, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_right, brick, GamePanel);
             assertTrue(ballcollisebrick_in_right.getXVelocity() > 0 && ballcollisebrick_in_right.getYVelocity() > 0);
 
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_top, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_top, brick, GamePanel);
             assertTrue(ballcollisebrick_in_top.getYVelocity() > 0 && ballcollisebrick_in_top.getXVelocity() > 0);
 
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_bottom, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_bottom, brick, GamePanel);
             assertTrue(ballcollisebrick_in_bottom.getYVelocity() < 0 && ballcollisebrick_in_bottom.getXVelocity() > 0);
 
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_corner, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_corner, brick, GamePanel);
             assertTrue(ballcollisebrick_in_corner.getXVelocity() < 0 && ballcollisebrick_in_corner.getYVelocity() < 0);
         });
     }
