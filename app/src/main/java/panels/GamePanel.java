@@ -385,8 +385,8 @@ public class GamePanel extends SuperClassPanel {
       double diameter = ball.getDiameter();
 
       // Créer deux nouvelles balles avec des vitesses différentes
-      Ball ball1 = new Ball(x, y, diameter, ball.getXVelocity() + 2, ball.getYVelocity() - 2, this, ball.getImage());
-      Ball ball2 = new Ball(x, y, diameter, ball.getXVelocity() - 2, ball.getYVelocity() + 2, this, ball.getImage());
+      Ball ball1 = new Ball(x, y, diameter, ball.getXVelocity() , ball.getYVelocity() , this, ball.getImage());
+      Ball ball2 = new Ball(x, y, diameter, ball.getXVelocity() , ball.getYVelocity() , this, ball.getImage());
 
       // Ajouter les nouvelles balles à la liste
       balls.add(ball1);
