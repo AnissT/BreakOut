@@ -11,7 +11,7 @@ public class GameScene extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        StackPanel rootpanel = new StackPanel(new WelcomePanel());
+        StackPanel rootpanel = new StackPanel();
         Scene scene = new Scene(rootpanel, width, height);
         rootpanel.requestFocus();
         primaryStage.setScene(scene);

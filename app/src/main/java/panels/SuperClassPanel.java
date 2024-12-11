@@ -15,14 +15,16 @@ import javafx.scene.layout.Pane;
  */
 public class SuperClassPanel extends Pane {
 
-    protected StackPanel stackPane; // Référence au StackPane associé
-    protected Canvas canvas;
-    public GraphicsContext gc;
+    protected StackPanel stackPane; // Référence au StackPane associé à ce panneau
+    protected Canvas canvas;        // Canvas utilisé pour dessiner des graphiques ou des images
+    public GraphicsContext gc;      // Contexte graphique du canvas, utilisé pour dessiner
 
+    // Getter pour le canvas
     public Canvas getCanvas() {
         return canvas;
     }
 
+    // Setter pour le canvas
     public void setCanvas(Canvas canvas) {
         this.canvas = canvas;
     }
@@ -39,32 +41,40 @@ public class SuperClassPanel extends Pane {
 
     /**
      * Constructeur pour initialiser le panneau avec une image de fond et un
-     * identifiant.
+     * identifiant unique.
      * 
-     * @param image L'image du fond qui apparaîtra à l'arrière-plan.
+     * @param image L'image de fond qui apparaîtra à l'arrière-plan du panneau.
      * @param id    L'identifiant unique donné à l'élément pour lui faire référence
      *              en CSS.
      */
     public SuperClassPanel(Image image, String id) {
         try {
-            this.getStylesheets().add("/css/Panel.css"); // Ajoute la feuille de style CSS
+            // Tente d'ajouter une feuille de style CSS au panneau
+            this.getStylesheets().add("/css/Panel.css");
         } catch (NullPointerException e) {
-            e.printStackTrace();
+            e.printStackTrace(); // Capture les exceptions si la feuille de style n'existe pas
         }
+
+        // Initialisation du canvas et de son contexte graphique
         this.canvas = new Canvas();
         gc = canvas.getGraphicsContext2D();
+        
+        // Ajoute le canvas au panneau
         getChildren().add(canvas);
-        this.setId(id); // Définit l'identifiant du panneau
 
+        // Définit l'identifiant du panneau pour une référence en CSS
+        this.setId(id);
     }
 
     /**
      * Vérifie si les touches droite ou gauche sont relâchées.
+     * Cette méthode est utilisée pour détecter les événements de touches directionnelles.
      * 
      * @param event L'événement clavier déclenché lors du relâchement d'une touche.
-     * @return true si une touche d'intérêt est relâchée, false sinon.
+     * @return true si une touche d'intérêt est relâchée (droite ou gauche), false sinon.
      */
     public boolean Keyrealeased(KeyEvent event) {
+        // Vérifie si l'événement correspond à la touche droite ou gauche
         return event.getCode() == KeyCode.RIGHT || event.getCode() == KeyCode.LEFT;
     }
 
