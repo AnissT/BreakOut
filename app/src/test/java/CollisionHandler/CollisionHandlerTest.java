@@ -27,7 +27,7 @@ public class CollisionHandlerTest {
 
     private Brick brick;
     private Paddle paddle;
-    private panels.Gamepanel gamePanel;
+    private panels.GamePanel gamePanel;
 
     @BeforeClass
     public static void inittoolKit() {
@@ -111,19 +111,19 @@ public class CollisionHandlerTest {
     @Test
     public void ChangesVelocityBallWitheBrick() {
         Platform.runLater(() -> {
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_left, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_left, brick, gamePanel);
             assertTrue(ballcollisebrick_in_left.getXVelocity() < 0 && ballcollisebrick_in_left.getYVelocity() > 0);
 
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_right, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_right, brick, gamePanel);
             assertTrue(ballcollisebrick_in_right.getXVelocity() > 0 && ballcollisebrick_in_right.getYVelocity() > 0);
 
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_top, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_top, brick, gamePanel);
             assertTrue(ballcollisebrick_in_top.getYVelocity() > 0 && ballcollisebrick_in_top.getXVelocity() > 0);
 
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_bottom, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_bottom, brick, gamePanel);
             assertTrue(ballcollisebrick_in_bottom.getYVelocity() < 0 && ballcollisebrick_in_bottom.getXVelocity() > 0);
 
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_corner, brick);
+            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_corner, brick, gamePanel);
             assertTrue(ballcollisebrick_in_corner.getXVelocity() < 0 && ballcollisebrick_in_corner.getYVelocity() < 0);
         });
     }

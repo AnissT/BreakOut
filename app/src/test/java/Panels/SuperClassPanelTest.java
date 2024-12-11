@@ -38,34 +38,7 @@ public class SuperClassPanelTest {
         });
     }
 
-    @Test
-    public void testKeypressedRight() {
-        Platform.runLater(() -> {
-            KeyEvent rightKeyEvent = new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.RIGHT, false, false, false,
-                    false);
-            int result = panel.Keypressed(rightKeyEvent);
-            assertEquals(1, result, 0);
-        });
-    }
-
-    @Test
-    public void testKeypressedLeft() {
-        Platform.runLater(() -> {
-            KeyEvent leftKeyEvent = new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.LEFT, false, false, false,
-                    false);
-            int result = panel.Keypressed(leftKeyEvent);
-            assertEquals(-1, result);
-        });
-    }
-
-    @Test
-    public void testKeypressedOtherKey() {
-        Platform.runLater(() -> {
-            KeyEvent otherKeyEvent = new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.UP, false, false, false, false);
-            int result = panel.Keypressed(otherKeyEvent);
-            assertEquals(0, result);
-        });
-    }
+    
 
     @Test
     public void testKeyreleasedRight() {

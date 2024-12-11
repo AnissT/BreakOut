@@ -9,6 +9,7 @@ public class GamePanelToolBar extends SuperClassPanel {
 
     // Déclaration de la variable pour stocker le nombre de chances
     private int chances;
+    protected GamePanel gamePanel;
 
     // Getter pour le nombre de chances
     public int getChances() {
@@ -69,6 +70,8 @@ public class GamePanelToolBar extends SuperClassPanel {
             quit.requestFocus(); // Donner le focus au bouton
             System.out.println(getStackPanel()); // Afficher l'objet StackPanel dans la console
             getStackPanel().quit(); // Appeler la méthode quit pour quitter le jeu
+            gamePanel.getTimeline().stop();
+
         });
 
         // Définir l'action lorsque le bouton "parametres" est cliqué

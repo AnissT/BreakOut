@@ -83,6 +83,7 @@ public class GamePanel extends SuperClassPanel {
 
     this.level = level;
     toolBar = new GamePanelToolBar();
+    toolBar.gamePanel = this;
     getChildren().add(toolBar);
 
     random = new Random();
@@ -291,8 +292,11 @@ public class GamePanel extends SuperClassPanel {
     // Vérifie si le joueur a perdu
     if (isLosing()) {
       getStackPanel().changeGameToLoser();
+      timeline.stop();
     } else if (isWinning()) {
       getStackPanel().changeGameTowinner();
+      timeline.stop();
+
     }
 
   }

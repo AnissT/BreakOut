@@ -60,7 +60,7 @@ public class LaserTest {
         grid.add(brick1);
         grid.add(brick2);
 
-        when(gamePanelMock.getbricks()).thenReturn(grid);
+        when(gamePanelMock.getBricks()).thenReturn(grid);
     }
 
     @Test
