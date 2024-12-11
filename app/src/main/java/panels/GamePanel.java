@@ -1,6 +1,7 @@
 package panels;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -275,29 +276,25 @@ public class GamePanel extends SuperClassPanel {
         }
       }
     }
+    Iterator<Bonus> it = bonus.iterator();
+    while (it.hasNext()) {
+      Bonus b = it.next();
+      boolean rm = CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
+      if (rm) {
+        it.remove();
+      }
+    }
+    for (Brick brick : bricks) {
+      if (!brick.isBroken())
+        CollisionHandler.HandleBallBrickCollision(ball, brick, this);
+    }
+    // Vérifie si le joueur a perdu
+    if (isLosing()) {
+      getStackPanel().changeGameToLoser();
+    } else if (isWinning()) {
+      getStackPanel().changeGameTowinner();
+    }
 
-    if (bonus.size() != 0) {
-      moveBonus(); // Déplace les bonus
-      drawBonus(); // Dessine les bonus
-    }
-    for (Bonus b : bonus) {
-      CollisionHandler.HandleBonusPaddleCollision(b, paddle, this); // Collision bonus/raquette
-      for (Brick brick : bricks) {
-        if (!brick.isBroken()) {
-          CollisionHandler.HandleBallBrickCollision(ball, brick, this); // Collision bonus/brique
-        }
-      }
-      // Vérifie si le joueur a perdu
-      if (isLosing()) {
-        System.out.println("le joueur a perdu");
-        getStackPanel().changeGameToLoser(); // Changer l'écran de jeu à "Perdu"
-        timeline.stop();
-      } else if (isWinning()) {
-        System.out.println("le joueur a gagne");
-        getStackPanel().changeGameTowinner(); // Changer l'écran de jeu à "Gagné"
-        timeline.stop();
-      }
-    }
   }
 
   // Gère les entrées clavier pour la raquette
@@ -383,8 +380,8 @@ public class GamePanel extends SuperClassPanel {
       double diameter = ball.getDiameter();
 
       // Créer deux nouvelles balles avec des vitesses différentes
-      Ball ball1 = new Ball(x, y, diameter, ball.getXVelocity() + 2, ball.getYVelocity() - 2, this, ball.getImage());
-      Ball ball2 = new Ball(x, y, diameter, ball.getXVelocity() - 2, ball.getYVelocity() + 2, this, ball.getImage());
+      Ball ball1 = new Ball(x, y, diameter, ball.getXVelocity(), ball.getYVelocity(), this, ball.getImage());
+      Ball ball2 = new Ball(x, y, diameter, ball.getXVelocity(), ball.getYVelocity(), this, ball.getImage());
 
       // Ajouter les nouvelles balles à la liste
       balls.add(ball1);
