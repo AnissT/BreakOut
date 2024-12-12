@@ -172,7 +172,7 @@ public class GamePanel extends SuperClassPanel {
         paddle.decreaseWidth();
         break;
       case THREE_BALL:
-        ThreeB(); // Ajoute deux nouvelles balles à la liste de balles
+      launchBallsFromPaddle(); // Ajoute deux nouvelles balles à la liste de balles
         break;
       case FAST_BALL:
         ball.setXVelocity(ball.getXVelocity() * 1.5);
@@ -414,5 +414,26 @@ private void removeOffScreenBalls() {
       balls.add(ball2);
     }
   }
+
+  /**
+ * Lance deux nouvelles balles depuis la position actuelle du paddle.
+ * <p>
+ * Cette méthode est appelée lorsqu'un bonus multiball est capturé. 
+ * Les nouvelles balles sont générées à partir du centre du paddle 
+ * avec des trajectoires initiales différentes.
+ * </p>
+ */
+private void launchBallsFromPaddle() {
+  double paddleCenterX = paddle.getX() + paddle.getWidth() / 2;
+  double paddleY = paddle.getY(); // Position au-dessus du paddle
+
+  // Créer deux nouvelles balles avec des directions différentes
+  Ball ball1 = new Ball(paddleCenterX, paddleY, ball.getDiameter(), -2.0, -4.0, this, ball.getImage());
+  Ball ball2 = new Ball(paddleCenterX, paddleY, ball.getDiameter(), 2.0, -4.0, this, ball.getImage());
+
+  // Ajouter les nouvelles balles à la liste
+  balls.add(ball1);
+  balls.add(ball2);
+}
 
 }
