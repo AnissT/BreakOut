@@ -1,8 +1,8 @@
 package Sprite;
 
 import javafx.util.Duration;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
+import javafx.animation.Animation;
+import javafx.animation.PauseTransition;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -41,34 +41,124 @@ public class Paddle extends Sprite {
     // movement.
     private double velocity;
 
-    // denotes the direction in which the paddle is moving, 1 indicate moving to the
-    // right, -1 indicate moving to the left, and 0 mean no movement.
-    private int direction;
-
-    public int getDirection() {
-        return direction;
-    }
+    private boolean rightDir; // Denotes if the user is pressing the key to move right
+    private boolean leftDir; // Denotes if the user is pressing the key to move left
 
     // denotes if the paddle’s movement direction has been inverted
     private boolean inverseDirection;
 
-    public Paddle(Image image, double x, double y, double width, double height, GamePanel gamepanel) {
-        super(image, x, y, width, height, gamepanel);
+    // denotes the duration for state transition in seconds
+    private double timeTransitionState = 10;
+
+    // denotes a PauseTransition to handle state change after a delay
+    private PauseTransition transition;
+
+    //denotes the paths to the images associated with each state
+    private String pathImgNormal = "/graphics/emptygift.png";
+    private String pathImgFast = "/graphics/fastgift.png";
+    private String pathImgSlow = "/graphics/slowgift.png";
+    private String pathImgIncreaseWidth = "/graphics/flechesexterieurs.png";
+    private String pathImgDecreaseWidth = "/graphics/flechesinterieurs.png";
+    private String pathImgThreeBall = "/graphics/threeballs.png";
+
+    // denotes the current state of the object
+    private State state;
+
+    // denotes an enumeration of possible states
+    public enum State {
+        NORMAL,         // Default state with no effect
+        FAST,           // Bonus to speed up
+        SLOW,           // Bonus to slow down
+        INCREASE_WIDTH, // Bonus to increase paddle width
+        DECREASE_WIDTH, // Bonus to decrease paddle width
+        THREE_BALL      // Bonus to spawn three balls
+    }
+
+    public Paddle(Image image, double x, double y, double width, double height, GamePanel gamePanel) {
+        super(image, x, y, width, height, gamePanel);
+        this.state = State.NORMAL;
         this.maxVelocity = startMaxVelocity;
         this.velocity = 0;
-        this.direction = 0;
+        this.rightDir = false;
+        this.leftDir = false;
         this.inverseDirection = false;
         this.mouseIsMoving = false;
     }
 
-    // TODO add acceleration
-    // TODO add deceleration
+    public Paddle(double x, double y, double width, double height, GamePanel gamepanel) {
+        this(null, x, y, width, height, gamepanel);
+        super.setImage(pathImgNormal);
+    }
+
+    public State getState(){
+        return this.state;
+    }
+
+    // Method to change the state and update the associated image
+    public void setState(State state){
+        // Update the image based on the current state
+        this.state = state;
+        switch (state) {
+            case NORMAL:
+                super.setImage(pathImgNormal);
+                break;
+            case FAST:
+                super.setImage(pathImgFast);
+                break;
+            case SLOW:
+                super.setImage(pathImgSlow);
+                break;
+            case INCREASE_WIDTH:
+                super.setImage(pathImgIncreaseWidth);
+                break;
+            case DECREASE_WIDTH:
+                super.setImage(pathImgDecreaseWidth);
+                break;
+            case THREE_BALL:
+                super.setImage(pathImgThreeBall);
+                break;
+            default:
+                break;
+        }
+        startTransitionToNormal();
+    }
+
+    // Method to start a transition back to the NORMAL state
+    private void startTransitionToNormal() {
+        if (transition != null) {
+            transition.stop(); // Stop any ongoing transition
+        }
+
+        // Create a new PauseTransition
+        if (state != State.NORMAL){
+            transition = new PauseTransition(Duration.seconds(timeTransitionState));
+            transition.setOnFinished(event -> setState(State.NORMAL)); // Return to NORMAL state after the duration
+            transition.play(); // Start the transition
+        }
+    }
+
+
+    /*
+     * Gets the position of the paddle.
+     * Positive values indicate rightward movement,
+     * negative values indicate leftward movement.
+     * 0 mean no movement.
+     */
+    public int getDirection() {
+        int direction = 0;
+        if (rightDir && !leftDir)
+            direction = 1;
+        else if (!rightDir && leftDir)
+            direction = -1;
+        return direction;
+    }
 
     /*
      * Decreases the width of the paddle by a factor defined in decreasePartWidth
      */
     public void decreaseWidth() {
         this.setSize(this.height, this.width * decreasePartWidth);
+        this.setState(State.DECREASE_WIDTH);
     }
 
     /*
@@ -76,6 +166,7 @@ public class Paddle extends Sprite {
      */
     public void increaseWidth() {
         this.setSize(this.height, this.width * increasePartWidth);
+        this.setState(State.INCREASE_WIDTH);
     }
 
     /*
@@ -104,6 +195,7 @@ public class Paddle extends Sprite {
      */
     public void decreaseMaxVelocity() {
         setMaxVelocity(this.maxVelocity * decreaseVelocity);
+        this.setState(State.SLOW);
     }
 
     /*
@@ -112,6 +204,7 @@ public class Paddle extends Sprite {
      */
     public void increaseMaxVelocity() {
         setMaxVelocity(this.maxVelocity * increaseVelocity);
+        this.setState(State.FAST);
     }
 
     /*
@@ -130,16 +223,12 @@ public class Paddle extends Sprite {
         return this.maxVelocity;
     }
 
-    /*
-     * Sets the direction of the paddle's movement.
-     *
-     * @param dir The direction in which the paddle should move.
-     * Positive values indicate rightward movement,
-     * negative values indicate leftward movement.
-     * 0 mean no movement
-     */
-    public void setDirection(int dir) {
-        this.direction = dir;
+    public void setRightDir(boolean rightDir){
+        this.rightDir = rightDir;
+    }
+
+    public void setLeftDir(boolean leftDir){
+        this.leftDir = leftDir;
     }
 
     /*
@@ -155,7 +244,9 @@ public class Paddle extends Sprite {
     /*
      * Calculates the velocity of the paddle.
      */
-    public void deplacement() {
+    private void deplacement(){
+        int direction = getDirection();
+        
         if (inverseDirection)
             velocity = maxVelocity * -direction;
         else {
@@ -167,7 +258,6 @@ public class Paddle extends Sprite {
      * Moves the paddle based on keyboard input, if the mouse is not currently
      * moving.
      */
-
     public void moveKeyboard() {
         if (mouseIsMoving)
             return;
@@ -187,7 +277,6 @@ public class Paddle extends Sprite {
         } else if (this.x + this.getWidth() >= this.gamepanel.getWidth()) {
             this.x = this.gamepanel.getWidth() - this.getWidth();
         }
-
     }
 
     /*

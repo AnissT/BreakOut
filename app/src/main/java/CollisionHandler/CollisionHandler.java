@@ -1,8 +1,11 @@
 package CollisionHandler;
 
 import java.awt.geom.Ellipse2D;
+import java.util.ArrayList;
+import java.util.List;
 
 import Sprite.Ball;
+import Sprite.Bonus;
 import Sprite.Brick;
 import Sprite.Paddle;
 import Sprite.Sprite;
@@ -122,28 +125,27 @@ public class CollisionHandler {
      * @param ball  any ball that you want.
      * @param brick any brick that you want.
      */
-    public static void HandleBallBrickCollision(Ball ball, Brick brick) {
+    public static void HandleBallBrickCollision(Ball ball, Brick brick, GamePanel gamePanel) {
         if (checkCollision(ball, brick)) {
             brick.setHealth(brick.getHealth() - 1);
             if (brick.getHealth() == 0) {
                 brick.destroy();
             }
             if (areRectanglesAdjacentVertical(ball, brick) && areRectanglesAdjacentHorizontal(ball, brick)) {
-                if (Math.abs(ball.getXVelocity()) < Math.abs(ball.getYVelocity())) {
-                    ball.setYVelocity(-ball.getYVelocity());
-                } else if (Math.abs(ball.getYVelocity()) < Math.abs(ball.getXVelocity())) {
-                    ball.setXVelocity(-ball.getXVelocity());
-                } else {
-                    ball.setXVelocity(-ball.getXVelocity());
-                    ball.setYVelocity(-ball.getYVelocity());
-                }
+                ball.setXVelocity(-ball.getXVelocity());
+                ball.setYVelocity(-ball.getYVelocity());
             } else if (areRectanglesAdjacentVertical(ball, brick)) {
                 ball.setXVelocity(-ball.getXVelocity());
 
             } else {
                 ball.setYVelocity(-ball.getYVelocity());
             }
-            brick.setBroken(true);
+            if (brick.isBroken() && brick.hasBonus()) {
+                Bonus b = new Bonus(brick.getX(), brick.getY(), brick.getWidth(), brick.getHeight(),
+                        brick.getTypeBonus());
+                gamePanel.addBonus(b);
+            }
+
         }
     }
 
@@ -158,14 +160,20 @@ public class CollisionHandler {
      */
     public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
-            double relativeIntersectX = (ball.getX() + ball.getDiameter() / 2) - paddle.getX();
-            double paddleCenter = paddle.getWidth() / 2;
-            double normalizedRelativeIntersectionX = (relativeIntersectX - paddleCenter) / paddleCenter;
 
-            ball.setXVelocity((float) normalizedRelativeIntersectionX * Math.abs(ball.getXVelocity()));
-            ball.setYVelocity(-ball.getYVelocity());
+            double ballCenterX = ball.getX() + ball.getDiameter() / 2;
+            double paddleX = paddle.getX();
+            double paddleWidth = paddle.getWidth();
+            double impactPosition = 1.5 * (ballCenterX - paddleX) / paddleWidth;
+            double maxVelocityChange = Math
+                    .sqrt(ball.getYVelocity() * ball.getYVelocity() + ball.getXVelocity() * ball.getXVelocity());
+            double newVelocityX = (impactPosition - 0.75) * maxVelocityChange;
+
+            ball.setXVelocity(newVelocityX);
+            ball.setYVelocity(
+                    -Math.sqrt(maxVelocityChange * maxVelocityChange - ball.getXVelocity() * ball.getXVelocity()));
+
         }
-
     }
 
     /**
@@ -175,6 +183,7 @@ public class CollisionHandler {
      * @param ball      The ball object involved in the collision.
      * @param gamePanel The game panel.
      */
+
     public static void HandleSpriteGamepanelCollision(Ball ball, GamePanel gamepanel) {
         double centerX = ball.getBounds().getCenterX();
         double centerY = ball.getBounds().getCenterY();
@@ -187,17 +196,12 @@ public class CollisionHandler {
         }
     }
 
-    private static void HandleSpriteGamepanelCollision(Paddle paddle, GamePanel gamepanel) {
-        if (paddle.getX() + paddle.getWidth() == gamepanel.getCanvas().getWidth() && paddle.getDirection() >= 0) {
-            paddle.setDirection(0);
-        } else {
-            paddle.setDirection(-1);
+    public static boolean HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
+        if (checkCollision(bonus, paddle) && !bonus.isDestroy()) {
+            bonus.destroy();
+            gamepanel.activateBonus(bonus.getType());
+            return true;
         }
-        if (paddle.getX() == 0 && paddle.getDirection() <= 0) {
-            paddle.setDirection(0);
-        } else {
-            paddle.setDirection(1);
-        }
+        return false;
     }
-
 }

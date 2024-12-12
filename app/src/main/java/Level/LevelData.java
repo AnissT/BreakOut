@@ -3,22 +3,28 @@ package Level;
 import java.io.IOException;
 import java.nio.file.Paths;
 import java.nio.file.Files;
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 
+import Sprite.Bonus;
+import Sprite.Bonus.TYPE_BONUS;
 import Sprite.Brick;
 import Sprite.NormalBrick;
 import Sprite.StrongBrick;
+
+
 
 /**
  * @author Zhang Wenxiang
  */
 
 public class LevelData {
+    private Random random;
+
     public static final String LEVEL_PATH = "levels/";
 
     private List<Brick> bricks;
@@ -28,6 +34,7 @@ public class LevelData {
      */
     public LevelData(List<Brick> bricks) {
         this.bricks = bricks;
+        random = new Random();
     }
 
     /**
@@ -104,11 +111,12 @@ public class LevelData {
      * @return The corresponding Brick object.
      */
     private Brick createBrickFromInfo(BrickInfo info) {
+        TYPE_BONUS type = Bonus.typeOfTheBrick(random.nextInt(100));
         switch (info.getType()) {
             case "NormalBrick":
-                return new NormalBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight());
+                return new NormalBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
             case "StrongBrick":
-                return new StrongBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight());
+                return new StrongBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
             default:
                 System.out.println("Unknown brick type: " + info.getType());
                 return null;

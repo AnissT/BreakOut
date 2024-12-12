@@ -1,5 +1,6 @@
 package Sprite;
 
+import Sprite.Bonus.TYPE_BONUS;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -11,6 +12,9 @@ public class Brick extends Sprite {
 
     // denotes how many times can the Brick still get hit
     protected int health;
+
+    protected TYPE_BONUS typeBonus;
+
     public void setHealth(int health) {
         this.health = health;
     }
@@ -26,9 +30,14 @@ public class Brick extends Sprite {
         this.isBroken = isBroken;
     }
 
-    public Brick(Image image, double x, double y, double height, double width) {
-        super(image, x, y, height, width);
+    public Brick(Image image, double x, double y, double width, double height) {
+        super(image, x, y, width, height);
         this.isBroken = false;
+    }
+
+    public Brick(Image image, double x, double y, double height, double width, TYPE_BONUS typeBonus) {
+        this(image, x, y, height, width);
+        this.typeBonus = typeBonus;
     }
 
     /**
@@ -37,6 +46,21 @@ public class Brick extends Sprite {
     public boolean isBroken() {
         return isBroken;
     }
+
+    /**
+     * @return returns if the brick has a Bonus
+     */
+    public boolean hasBonus() {
+        return typeBonus!=null;
+    }
+
+    /**
+     * @return returns the Bonus
+     */
+    public TYPE_BONUS getTypeBonus() {
+        return typeBonus;
+    }
+
 
     @Override
     public void draw(GraphicsContext gc) {

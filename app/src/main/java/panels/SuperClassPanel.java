@@ -1,5 +1,7 @@
 package panels;
 
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -13,75 +15,67 @@ import javafx.scene.layout.Pane;
  */
 public class SuperClassPanel extends Pane {
 
-    protected Image background; // Image de fond du panneau
+    protected StackPanel stackPane; // Référence au StackPane associé à ce panneau
+    protected Canvas canvas;        // Canvas utilisé pour dessiner des graphiques ou des images
+    public GraphicsContext gc;      // Contexte graphique du canvas, utilisé pour dessiner
 
-    protected StackPane stackPane; // Référence au StackPane associé
+    // Getter pour le canvas
+    public Canvas getCanvas() {
+        return canvas;
+    }
+
+    // Setter pour le canvas
+    public void setCanvas(Canvas canvas) {
+        this.canvas = canvas;
+    }
 
     // Getter pour le StackPane
-    public StackPane getStackPane() {
+    public StackPanel getStackPanel() {
         return stackPane;
     }
 
     // Setter pour le StackPane
-    public void setStackPane(StackPane stackPane) {
+    public void setStackPanel(StackPanel stackPane) {
         this.stackPane = stackPane;
     }
 
     /**
      * Constructeur pour initialiser le panneau avec une image de fond et un
-     * identifiant.
+     * identifiant unique.
      * 
-     * @param image L'image du fond qui apparaîtra à l'arrière-plan.
+     * @param image L'image de fond qui apparaîtra à l'arrière-plan du panneau.
      * @param id    L'identifiant unique donné à l'élément pour lui faire référence
      *              en CSS.
      */
     public SuperClassPanel(Image image, String id) {
         try {
-            this.getStylesheets().add("/css/Panel.css"); // Ajoute la feuille de style CSS
+            // Tente d'ajouter une feuille de style CSS au panneau
+            this.getStylesheets().add("/css/Panel.css");
         } catch (NullPointerException e) {
-            System.out.println("erreure de chargement du fichier css");
+            e.printStackTrace(); // Capture les exceptions si la feuille de style n'existe pas
         }
-        this.background = image; // Définit l'image de fond
 
-        this.setId(id); // Définit l'identifiant du panneau
-        this.setFocused(true); // Donne le focus à ce panneau pour capter les événements clavier
-    }
+        // Initialisation du canvas et de son contexte graphique
+        this.canvas = new Canvas();
+        gc = canvas.getGraphicsContext2D();
+        
+        // Ajoute le canvas au panneau
+        getChildren().add(canvas);
 
-    /**
-     * Gère les événements de pression de touche.
-     * 
-     * @param event L'événement clavier déclenché lors de la pression d'une touche.
-     * @return 1 si la touche droite est pressée, -1 si la touche gauche est
-     *         pressée, 0 sinon.
-     */
-    public int Keypressed(KeyEvent event) {
-        if (event.getCode() == KeyCode.RIGHT)
-            return 1; // Touche droite pressée
-        else if (event.getCode() == KeyCode.LEFT)
-            return -1; // Touche gauche pressée
-        return 0; // Aucune touche d'intérêt pressée
+        // Définit l'identifiant du panneau pour une référence en CSS
+        this.setId(id);
     }
 
     /**
      * Vérifie si les touches droite ou gauche sont relâchées.
+     * Cette méthode est utilisée pour détecter les événements de touches directionnelles.
      * 
      * @param event L'événement clavier déclenché lors du relâchement d'une touche.
-     * @return true si une touche d'intérêt est relâchée, false sinon.
+     * @return true si une touche d'intérêt est relâchée (droite ou gauche), false sinon.
      */
     public boolean Keyrealeased(KeyEvent event) {
+        // Vérifie si l'événement correspond à la touche droite ou gauche
         return event.getCode() == KeyCode.RIGHT || event.getCode() == KeyCode.LEFT;
     }
 
-    /**
-     * Setter pour changer l'image de fond du panneau.
-     * 
-     * @param background L'image de fond à définir.
-     */
-    public void setBackground(Image background) {
-        this.background = background; // Met à jour l'image de fond
-    }
-
-    public Image getBackgroundImage() {
-        return background;
-    }
 }

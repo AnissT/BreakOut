@@ -26,19 +26,18 @@
 }
 
 
-#Start_the_game {
+#Start_the_game,#myownlevel {
     -fx-background-color: black;
     -fx-font-weight: bold;
     -fx-text-fill: white;
     -fx-font-size: 20;
-    
+
 }
 
 /*code pour le style de text game over */
 #GameOver {
     -fx-fill: red;
     -fx-font-family: Verdana;
-    -fx-max-width: auto;
     -fx-font-size: 100;
     -fx-font-weight: bold;
 
@@ -46,14 +45,13 @@
 }
 
 /*code pour le style du buton restart*/
-#Restart {
+#Restart,#return ,#NextLevel,#Retour{
     -fx-text-fill: white;
     -fx-font-family: Verdana;
     -fx-font-weight: bold;
     -fx-background-color: black;
     -fx-font-size: 30;
-    -fx-border-radius: 10px;
-    -fx-border-color: white;
+    
 
 }
 
@@ -78,19 +76,36 @@
     -fx-font-size: 50;
 }
 
-#NextLevel {
-    -fx-text-fill: white;
-    -fx-font-family: Verdana;
-    -fx-font-weight: bold;
-    -fx-background-color: black;
-    -fx-font-size: 30;
-    -fx-border-radius: 10px;
-    -fx-border-color: white;
 
-}
 
 #BrickPane {
     -fx-border-color: black;
     -fx-border-width: 2px;
 
+}
+
+.Icones {
+
+
+    -fx-border-width: 2px;
+    -fx-border-color: black;
+    -fx-border-radius: 10px;
+    -fx-border-style: solid;
+
+}
+
+.Icones:hover {
+    -fx-scale-x: 1.3;
+    -fx-scale-y: 1.3;
+    -fx-border-color: blue;
+}
+
+.LevelIconText {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: yellow;
+}
+
+#toolbar {
+    -fx-background-color: rgb(167, 164, 164);
 }

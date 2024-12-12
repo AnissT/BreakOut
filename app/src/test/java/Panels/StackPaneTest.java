@@ -12,7 +12,7 @@ import panels.*;
 
 public class StackPaneTest {
 
-    private StackPane stackPane;
+    private StackPanel stackPane;
     private GameOver gameOver;
     private GamePanel gamePanel;
     private WelcomePanel welcomePanel;
@@ -22,25 +22,25 @@ public class StackPaneTest {
     public static void inittoolKit() {
         Platform.startup(() -> {
         });
+    
     }
 
     @Before
-    public void setUp() {
+    public void setUp() throws Exception {
         // Instancie les panneaux
         Platform.runLater(() -> {
             gameOver = new GameOver();
-            gamePanel = new GamePanel();
+            gamePanel = new GamePanel(1);
             welcomePanel = new WelcomePanel();
             winnerPanel = new WinnerPanel();
-
             // Initialise le StackPane avec les panneaux
-            stackPane = new StackPane(winnerPanel, gameOver, gamePanel, welcomePanel);
+            stackPane = new StackPanel();
         });
-
+        waiting();
     }
 
     @Test
-    public void testInitialVisibility() {
+    public void testInitialVisibility() throws Exception {
         Platform.runLater(() -> {
             // Test pour vérifier l'état de visibilité initial de chaque panneau
             assertTrue("Le panneau d'accueil devrait être visible au départ.", welcomePanel.isVisible());
@@ -48,11 +48,12 @@ public class StackPaneTest {
             assertFalse("Le panneau de jeu ne devrait pas être visible au départ.", gamePanel.isVisible());
             assertFalse("Le panneau de victoire ne devrait pas être visible au départ.", winnerPanel.isVisible());
         });
+        waiting();
 
     }
 
     @Test
-    public void testChangeWelcomeToGame() {
+    public void testChangeWelcomeToGame() throws Exception {
         Platform.runLater(() -> {
             // Appelle la méthode pour changer du panneau Welcome vers le panneau Game
             stackPane.changeWelcomeTogame();
@@ -61,11 +62,11 @@ public class StackPaneTest {
             assertFalse("Le panneau d'accueil devrait être masqué après le changement.", welcomePanel.isVisible());
             assertTrue("Le panneau de jeu devrait être visible après le changement.", gamePanel.isVisible());
         });
-
+        waiting();
     }
 
     @Test
-    public void testChangeGameToWinner() {
+    public void testChangeGameToWinner() throws Exception {
         Platform.runLater(() -> {
             // Change du panneau Game vers le panneau Winner
             stackPane.changeGameTowinner();
@@ -74,11 +75,12 @@ public class StackPaneTest {
             assertFalse("Le panneau de jeu devrait être masqué après le changement.", gamePanel.isVisible());
             assertTrue("Le panneau de victoire devrait être visible après le changement.", winnerPanel.isVisible());
         });
+        waiting();
 
     }
 
     @Test
-    public void testChangeGameToLoser() {
+    public void testChangeGameToLoser() throws Exception {
         Platform.runLater(() -> {
             // Change du panneau Game vers le panneau GameOver
             stackPane.changeGameToLoser();
@@ -87,11 +89,11 @@ public class StackPaneTest {
             assertFalse("Le panneau de jeu devrait être masqué après le changement.", gamePanel.isVisible());
             assertTrue("Le panneau de fin de jeu devrait être visible après le changement.", gameOver.isVisible());
         });
-
+        waiting();
     }
 
     @Test
-    public void testChangeWinnerOrLoserToWelcome() {
+    public void testChangeWinnerOrLoserToWelcome() throws Exception {
         Platform.runLater(() -> {
             // Change vers le panneau Welcome depuis Winner ou GameOver
             stackPane.changeWinnerOrLoserToWelcome();
@@ -102,6 +104,11 @@ public class StackPaneTest {
             assertFalse("Le panneau de fin de jeu devrait être masqué après le changement.", gameOver.isVisible());
             assertFalse("Le panneau de victoire devrait être masqué après le changement.", winnerPanel.isVisible());
         });
+        waiting();
 
+    }
+
+    public void waiting() throws InterruptedException {
+        Thread.sleep(100);
     }
 }

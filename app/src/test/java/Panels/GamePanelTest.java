@@ -3,17 +3,21 @@ package Panels;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 
+import java.util.ArrayList;
+
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
 import Sprite.Brick;
 import javafx.application.Platform;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import panels.*;
 
 public class GamePanelTest {
     GamePanel gamePanel;
-    Brick[][] gridBricks;
+    ArrayList<Brick> bricks;
 
     @BeforeClass
     public static void inittoolKit() {
@@ -24,8 +28,8 @@ public class GamePanelTest {
     @Before
     public void setUp() {
         Platform.runLater(() -> {
-            gamePanel = new GamePanel();
-            gridBricks = gamePanel.fillGridBricks();
+            gamePanel = new GamePanel(1);
+            bricks = gamePanel.getBricks();
         });
     }
 
@@ -33,12 +37,10 @@ public class GamePanelTest {
     @Test
     public void fillGridBricksTest() {
         Platform.runLater(() -> {
-            assertEquals(5, gridBricks.length);
-            assertEquals(12, gridBricks[0].length);
-            assertEquals(0, gridBricks[0][0].getX(), 0.001);
-            assertEquals(30, gridBricks[1][0].getY(), 0.001);
-            assertEquals(880, gridBricks[0][11].getX(), 10);
-            assertEquals(150, gridBricks[4][0].getY(), 10);
+            assertEquals(5, bricks.size());
+            assertEquals(0, bricks.get(0).getX(), 0.001);
+            assertEquals(30, bricks.get(13).getY(), 0.001);
+            assertEquals(880, bricks.get(11).getX(), 10);
         });
 
     }
@@ -78,5 +80,4 @@ public class GamePanelTest {
         });
 
     }
-
 }

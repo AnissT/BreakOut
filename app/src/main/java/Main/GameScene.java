@@ -1,3 +1,4 @@
+package Main;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -10,7 +11,7 @@ public class GameScene extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        StackPane rootpanel = new StackPane(new WinnerPanel(),new GameOver(),new GamePanel(),new WelcomePanel());
+        StackPanel rootpanel = new StackPanel();
         Scene scene = new Scene(rootpanel, width, height);
         rootpanel.requestFocus();
         primaryStage.setScene(scene);

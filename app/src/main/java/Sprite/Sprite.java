@@ -48,7 +48,22 @@ public abstract class Sprite {
      * @param y         The initial y position of the sprite.
      * @param gamepanel The game scene that this sprite is part of.
      */
-    public Sprite(Image image, double x, double y, double height, double width) {
+    public Sprite(Image image, double x, double y, GamePanel gamepanel) {
+        this.image = image;
+        this.x = x;
+        this.y = y;
+        this.gamepanel = gamepanel;
+    }
+
+    /**
+     * Constructor for the Sprite.
+     * 
+     * @param image     The image to be used for the sprite.
+     * @param x         The initial x position of the sprite.
+     * @param y         The initial y position of the sprite.
+     * @param gamepanel The game scene that this sprite is part of.
+     */
+    public Sprite(Image image, double x, double y, double width, double height) {
         this.image = image;
         this.x = x;
         this.y = y;
@@ -193,10 +208,10 @@ public abstract class Sprite {
     public void setImage(String imagePath) {
         try {
             // Load the image from the provided path
-            System.out.println("Loading image from: " + getClass().getResource(imagePath));
+
             this.image = new Image(getClass().getResource(imagePath).toExternalForm());
         } catch (NullPointerException e) {
-            System.out.println("Image path not found: " + imagePath);
+
             e.printStackTrace();
         }
     }
