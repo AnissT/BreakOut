@@ -277,6 +277,10 @@ public class GamePanel extends SuperClassPanel {
         }
       }
     }
+    if (bonus.size() != 0) {
+      moveBonus();
+      drawBonus();
+    }
     Iterator<Bonus> it = bonus.iterator();
     while (it.hasNext()) {
       Bonus b = it.next();
