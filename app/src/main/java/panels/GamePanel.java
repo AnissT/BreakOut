@@ -180,8 +180,8 @@ public class GamePanel extends SuperClassPanel {
         paddle.setState(State.FAST);
         break;
       case SLOW_BALL:
-        ball.setXVelocity(ball.getXVelocity() * 0.5);
-        ball.setYVelocity(ball.getYVelocity() * 0.5);
+        ball.setXVelocity(ball.getXVelocity() * 0.75);
+        ball.setYVelocity(ball.getYVelocity() * 0.75);
         paddle.setState(State.SLOW);
         break;
       case ONE_UP:
@@ -259,6 +259,22 @@ public class GamePanel extends SuperClassPanel {
     return true;
   }
 
+  /**
+ * Supprime les balles qui sont sorties des limites du jeu.
+ * Cette méthode parcourt la liste des balles et supprime celles qui ont dépassé 
+ * la limite inférieure de l'écran (en dehors de la zone visible du jeu).
+ */
+private void removeOffScreenBalls() {
+  Iterator<Ball> iterator = balls.iterator();
+  while (iterator.hasNext()) {
+      Ball ball = iterator.next();
+      // Si la balle sort en dessous de la limite inférieure du jeu
+      if (ball.getY() > HEIGHT) {
+          iterator.remove(); // Supprime la balle de la liste
+      }
+  }
+}
+
   // Méthode exécutée à chaque keyFrame du Timeline pour mettre à jour le jeu
   private void extracted() {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
@@ -276,6 +292,8 @@ public class GamePanel extends SuperClassPanel {
           CollisionHandler.HandleBallBrickCollision(ball, brick, this); // Collision balle/brique
         }
       }
+      // Supprimer les balles qui sortent des limites
+      removeOffScreenBalls();
     }
     if (bonus.size() != 0) {
       moveBonus();
