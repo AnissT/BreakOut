@@ -14,7 +14,6 @@ import Sprite.Bonus;
 import Sprite.Bonus.TYPE_BONUS;
 import Sprite.Brick;
 import Sprite.NormalBrick;
-import Sprite.PowerUpBrick;
 import Sprite.StrongBrick;
 
 
@@ -118,8 +117,6 @@ public class LevelData {
                 return new NormalBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
             case "StrongBrick":
                 return new StrongBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
-            case "PowerUpBrick":
-                return new PowerUpBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
             default:
                 System.out.println("Unknown brick type: " + info.getType());
                 return null;
