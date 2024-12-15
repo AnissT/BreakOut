@@ -1,5 +1,6 @@
 package Sprite;
 
+import Sprite.Bonus.TYPE_BONUS;
 import javafx.scene.image.Image;
 
 /**
@@ -23,6 +24,11 @@ public class PowerUpBrick extends Brick {
      */
     public PowerUpBrick(Image image, double x, double y, double width, double height) {
         super(image, x, y, width, height);
+    }
+
+    public PowerUpBrick(double x, double y, double width, double height, TYPE_BONUS typeBonus) {
+        super(null, x, y, width, height, typeBonus);
+        super.setImage(this.imagePath);
     }
 
     @Override
