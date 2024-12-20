@@ -172,7 +172,7 @@ public class GamePanel extends SuperClassPanel {
         paddle.decreaseWidth();
         break;
       case THREE_BALL:
-        ThreeB(); // Ajoute deux nouvelles balles à la liste de balles
+      launchBallsFromPaddle(); // Ajoute deux nouvelles balles à la liste de balles
         break;
       case FAST_BALL:
         ball.setXVelocity(ball.getXVelocity() * 1.5);
@@ -180,8 +180,8 @@ public class GamePanel extends SuperClassPanel {
         paddle.setState(State.FAST);
         break;
       case SLOW_BALL:
-        ball.setXVelocity(ball.getXVelocity() * 0.5);
-        ball.setYVelocity(ball.getYVelocity() * 0.5);
+        ball.setXVelocity(ball.getXVelocity() * 0.75);
+        ball.setYVelocity(ball.getYVelocity() * 0.75);
         paddle.setState(State.SLOW);
         break;
       case ONE_UP:
@@ -259,6 +259,22 @@ public class GamePanel extends SuperClassPanel {
     return true;
   }
 
+  /**
+ * Supprime les balles qui sont sorties des limites du jeu.
+ * Cette méthode parcourt la liste des balles et supprime celles qui ont dépassé 
+ * la limite inférieure de l'écran (en dehors de la zone visible du jeu).
+ */
+private void removeOffScreenBalls() {
+  Iterator<Ball> iterator = balls.iterator();
+  while (iterator.hasNext()) {
+      Ball ball = iterator.next();
+      // Si la balle sort en dessous de la limite inférieure du jeu
+      if (ball.getY() > HEIGHT) {
+          iterator.remove(); // Supprime la balle de la liste
+      }
+  }
+}
+
   // Méthode exécutée à chaque keyFrame du Timeline pour mettre à jour le jeu
   private void extracted() {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
@@ -276,6 +292,12 @@ public class GamePanel extends SuperClassPanel {
           CollisionHandler.HandleBallBrickCollision(ball, brick, this); // Collision balle/brique
         }
       }
+      // Supprimer les balles qui sortent des limites
+      removeOffScreenBalls();
+    }
+    if (bonus.size() != 0) {
+      moveBonus();
+      drawBonus();
     }
     if (bonus.size() != 0) {
       moveBonus();
@@ -397,5 +419,26 @@ public class GamePanel extends SuperClassPanel {
       balls.add(ball2);
     }
   }
+
+  /**
+ * Lance deux nouvelles balles depuis la position actuelle du paddle.
+ * <p>
+ * Cette méthode est appelée lorsqu'un bonus multiball est capturé. 
+ * Les nouvelles balles sont générées à partir du centre du paddle 
+ * avec des trajectoires initiales différentes.
+ * </p>
+ */
+private void launchBallsFromPaddle() {
+  double paddleCenterX = paddle.getX() + paddle.getWidth() / 2;
+  double paddleY = paddle.getY(); // Position au-dessus du paddle
+
+  // Créer deux nouvelles balles avec des directions différentes
+  Ball ball1 = new Ball(paddleCenterX, paddleY, ball.getDiameter(), -2.0, -4.0, this, ball.getImage());
+  Ball ball2 = new Ball(paddleCenterX, paddleY, ball.getDiameter(), 2.0, -4.0, this, ball.getImage());
+
+  // Ajouter les nouvelles balles à la liste
+  balls.add(ball1);
+  balls.add(ball2);
+}
 
 }
