@@ -196,9 +196,14 @@ public class CollisionHandler {
         }
     }
 
+<<<<<<< HEAD
      
     public static boolean HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
         if(checkCollision(bonus, paddle) && !bonus.isDestroy()){
+=======
+    public static boolean HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
+        if (checkCollision(bonus, paddle) && !bonus.isDestroy()) {
+>>>>>>> c57245f561b346052b4e5604a46cfd0a05fc5b0b
             bonus.destroy();
             gamepanel.activateBonus(bonus.getType());
             return true;

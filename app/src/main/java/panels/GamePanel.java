@@ -26,80 +26,66 @@ import javafx.util.Duration;
 /* @author Rayane Bettouche */
 public class GamePanel extends SuperClassPanel {
 
+  // Instance de Random pour générer des éléments aléatoires
   Random random;
 
-  // Timeline pour gérer l'animation du jeu
+  // Dimensions du canvas du jeu
   private int WIDTH = 960;
   private int HEIGHT = 500;
-  private Timeline timeline;
-  private SoundLauncher soundLauncher;
-  boolean islocked = false;
 
-  public Timeline getTimeline() {
-    return timeline;
-  }
+  // Timeline pour gérer l'animation du jeu
+  protected Timeline timeline;
 
-  public void setTimeline(Timeline timeline) {
-    this.timeline = timeline;
-  }
-
+  // Liste des bonus actifs dans le jeu
   private List<Bonus> bonus;
 
+  // Méthode pour ajouter un bonus à la liste des bonus actifs
   public void addBonus(Bonus b) {
     bonus.add(b);
   }
 
+  // Méthode pour retirer un bonus de la liste des bonus actifs
   public void removeBonus(Bonus b) {
     bonus.remove(b);
   }
 
-  private List<TYPE_BONUS> stockageBonus; // A RETIRER
+  // Liste utilisée pour stocker les types de bonus, à retirer
+  private List<TYPE_BONUS> stockageBonus;
 
   // Tableau de briques qui représente la grille de briques
+  private boolean islocked;
 
   // Raquette du joueur
   private Paddle paddle;
 
-  public Paddle getPaddle() {
-    return paddle;
-  }
-
-  // Balle du jeu créé pour initialiser la liste de balles pour le bonus
+  // Balle du jeu
   private Ball ball;
 
-  // Liste de balles pour le Bonus Multi-Ball
+  // Liste de balles pour le bonus Multi-Ball
   private List<Ball> balls;
 
+  // Niveau actuel du jeu
   private int level = 1;
 
-  public int getLevel() {
-    return level;
-  }
+  // Liste des briques dans le jeu
+  protected ArrayList<Brick> bricks = new ArrayList<>();
 
-  public void setLevel(int level) {
-    this.level = level;
-  }
-
-  private GamePanelToolBar toolBar;
-
-  public GamePanelToolBar getToolBar() {
-    return toolBar;
-  }
-
-  ArrayList<Brick> bricks = new ArrayList<>();
+  // Barre d'outils de jeu
+  protected GamePanelToolBar toolBar;
 
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
     // Appelle le constructeur de la superclasse avec une image de fond
-
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+
     this.level = level;
     toolBar = new GamePanelToolBar();
+    toolBar.gamePanel = this;
     getChildren().add(toolBar);
 
     random = new Random();
 
-    // Initialisation du tableau contenant les bonus actifs
+    // Initialisation de la liste contenant les bonus actifs
     bonus = new ArrayList<>();
 
     // Initialisation de la liste contenant les bonus stockés
@@ -110,6 +96,7 @@ public class GamePanel extends SuperClassPanel {
     this.canvas.setHeight(HEIGHT);
     canvas.setLayoutX(0);
     canvas.setLayoutY(toolBar.HEIGHT);
+
     // Initialisation de la raquette
     try {
       paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
@@ -121,10 +108,14 @@ public class GamePanel extends SuperClassPanel {
 
     // Initialisation de la balle
     try {
+      ball = new Ball(paddle.getX() + paddle.getWidth() / 2, paddle.getY() - 20, 20, 3, 5, this,
+          new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
       ball = new Ball(450, 200, 20, 0, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
       e.printStackTrace();
     }
+
+    // Liste de balles (ajoute la première balle)
     balls = new ArrayList<>();
     balls.add(ball);
 
@@ -133,8 +124,9 @@ public class GamePanel extends SuperClassPanel {
     LevelData data = new LevelData(bricks);
     data.loadLevel("levels/Level" + level + ".json");
 
-    // Mise à jour du panneau (démarre l'animation)
+    // Mise à jour du panneau et démarrage de l'animation
     updatePane();
+
   }
 
   // Dessine un sprite donné sur le canvas
@@ -156,12 +148,14 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
+  // Déplace les bonus sur le canvas
   void moveBonus() {
     for (Bonus b : bonus) {
       b.move();
     }
   }
 
+  // Active un bonus en fonction de son type
   public void activateBonus(TYPE_BONUS type) {
     switch (type) {
       case FAST_PADDLE:
@@ -177,7 +171,7 @@ public class GamePanel extends SuperClassPanel {
         paddle.decreaseWidth();
         break;
       case THREE_BALL:
-        ThreeB(); // Ajoute deux nouvelles balles a la liste de balles
+        launchBallsFromPaddle(); // Ajoute deux nouvelles balles à la liste de balles
         break;
       case FAST_BALL:
         ball.setXVelocity(ball.getXVelocity() * 1.5);
@@ -185,24 +179,24 @@ public class GamePanel extends SuperClassPanel {
         paddle.setState(State.FAST);
         break;
       case SLOW_BALL:
-        ball.setXVelocity(ball.getXVelocity() * 0.5);
-        ball.setYVelocity(ball.getYVelocity() * 0.5);
+        ball.setXVelocity(ball.getXVelocity() * 0.75);
+        ball.setYVelocity(ball.getYVelocity() * 0.75);
         paddle.setState(State.SLOW);
         break;
       case ONE_UP:
-        // waiting for implementation
+        // Attente de l'implémentation
         break;
       case FIRE_BALL:
-        // waiting for implementation or not
+        // Attente de l'implémentation ou à décider
         break;
       case POINTS_50:
-        // waiting for implementation or not
+        // Attente de l'implémentation ou à décider
         break;
       case POINTS_100:
-        // waiting for implementation or not
+        // Attente de l'implémentation ou à décider
         break;
       case POINTS_500:
-        // waiting for implementation or not
+        // Attente de l'implémentation ou à décider
         break;
 
       default:
@@ -210,6 +204,7 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
+  // Utilise le premier bonus stocké dans la liste des bonus
   public void useStockageBonus() {
     if (!stockageBonus.isEmpty()) {
       TYPE_BONUS type = stockageBonus.remove(0);
@@ -217,6 +212,7 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
+  // Gère les entrées clavier
   public void use() {
     this.setOnKeyPressed(event -> {
       if (event.getCode() == KeyCode.SPACE) {
@@ -225,7 +221,7 @@ public class GamePanel extends SuperClassPanel {
     });
   }
 
-  // Dessine toutes les briques dans le tableau donné
+  // Dessine toutes les briques dans la grille de briques
   public void fillBrick() {
 
     for (Brick brick : bricks) {
@@ -233,17 +229,18 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
-  // Met à jour le panneau et démarre la timeline pour l'animation
+  // Met à jour le panneau et démarre l'animation
   private void updatePane() {
     timeline = new Timeline();
     KeyFrame keyFrame = new KeyFrame(Duration.millis(20), e -> extracted());
     timeline.setCycleCount(Animation.INDEFINITE); // Animation indéfinie
     timeline.getKeyFrames().add(keyFrame);
-    timeline.play(); // Démarre l'animation
+    timeline.play();
+
   }
 
-  // Vérifie si la ou les balle(s) sont tombée(s) en dehors de l'écran
-  private boolean verifyLosing() {
+  // Vérifie si la ou les balles sont tombées en dehors de l'écran
+  private boolean isLosing() {
     for (Ball ball : balls) {
       if (ball.getY() < getHeight()) { // Si une balle est encore sur l'écran
         return false; // La partie continue, car il reste des balles
@@ -253,65 +250,58 @@ public class GamePanel extends SuperClassPanel {
   }
 
   /**
-   * @return un boolean qui indiqu si le joueur a gagne ou pas
+   * @return un boolean qui indique si le joueur a gagné ou non
    */
-  private boolean isWinner() {
+  private boolean isWinning() {
     for (Brick brick : bricks) {
       if (!brick.isBroken())
-        return false;// si il reste une brique dans la grille alors le joueur n'a pas encore gagné
+        return false; // Si une brique n'est pas brisée, le joueur n'a pas encore gagné
     }
     return true;
   }
 
-  private void movePaddle(Paddle paddle) {
-    this.setOnKeyPressed(event -> {
-      int direction = Keypressed(event);
-      if (direction == 1)
-        paddle.setRightDir(true);
-      else if (direction == -1)
-        paddle.setLeftDir(true);
-    });
-    this.setOnKeyReleased(event -> {
-      int direction = Keypressed(event);
-      if (direction == 1)
-        paddle.setRightDir(false);
-      else if (direction == -1)
-        paddle.setLeftDir(false);
-    });
+  /**
+   * Supprime les balles qui sont sorties des limites du jeu.
+   * Cette méthode parcourt la liste des balles et supprime celles qui ont dépassé
+   * la limite inférieure de l'écran (en dehors de la zone visible du jeu).
+   */
+  private void removeOffScreenBalls() {
+    Iterator<Ball> iterator = balls.iterator();
+    while (iterator.hasNext()) {
+      Ball ball = iterator.next();
+      // Si la balle sort en dessous de la limite inférieure du jeu
+      if (ball.getY() > HEIGHT) {
+        iterator.remove(); // Supprime la balle de la liste
+      }
+    }
   }
 
-  // Méthode exécutée à chaque a chaque keyFrame du Timeline pour mettre à jour le
-  // jeu
+  // Méthode exécutée à chaque keyFrame du Timeline pour mettre à jour le jeu
   private void extracted() {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
+    handlekeyAndMouseINputs();
+    paddle.moveKeyboard();
     fillBrick(); // Dessine les briques
     movePaddle(paddle); // Déplace la raquette
     paddle.moveKeyboard(); // Gère les mouvements de la raquette
     drawSprite(paddle); // Dessine la raquette
     paddle.moveKeyboard(); // Gère les mouvements de la raquette
     for (Ball ball : balls) {
-      drawSprite(ball);
-    }
-    for (Ball ball : balls) {
-      ball.move();
+      drawSprite(ball); // Dessine chaque balle
+      ball.move(); // Déplace chaque balle
+      CollisionHandler.HandleBallPaddleCollision(ball, paddle); // Collision balle/raquette
+      CollisionHandler.HandleSpriteGamepanelCollision(ball, this); // Collision avec le panneau
+      for (Brick brick : bricks) {
+        if (!brick.isBroken()) {
+          CollisionHandler.HandleBallBrickCollision(ball, brick, this); // Collision balle/brique
+        }
+      }
+      // Supprimer les balles qui sortent des limites
+      removeOffScreenBalls();
     }
     if (bonus.size() != 0) {
       moveBonus();
       drawBonus();
-    }
-    // use();
-
-    // Gère les collisions
-    for (Ball ball : balls) {
-      CollisionHandler.HandleBallPaddleCollision(ball, paddle);
-      CollisionHandler.HandleSpriteGamepanelCollision(ball, this);
-    }
-    for (Ball ball : balls) {
-      for (Brick brick : bricks) {
-        if (!brick.isBroken()) {
-          CollisionHandler.HandleBallBrickCollision(ball, brick, this);
-        }
-      }
     }
     Iterator<Bonus> it = bonus.iterator();
     while (it.hasNext()) {
@@ -320,43 +310,63 @@ public class GamePanel extends SuperClassPanel {
       if (rm) {
         it.remove();
       }
-
     }
-
-    // Vérifie si le joueur a perdu
-    if (verifyLosing()) {
-      getStackPanel().changeGameToLoser();// elle change le paneau actuel
-      // si le joueur a gagne alors le paneau actuel est redirigé vers le winner
-      // paneal
-      soundLauncher.play(GamePanel.class.getResourceAsStream("/audio/bb-gameover.wav").toString());
-    }
-    if (isWinner()) {
-      soundLauncher.play(getClass().getResourceAsStream("/audio/bb-newtlevel.wav").toString());
-      getStackPanel().changeGameTowinner();
+    for (Brick brick : bricks) {
+      if (!brick.isBroken())
+        CollisionHandler.HandleBallBrickCollision(ball, brick, this);
     }
     // Vérifie si le joueur a perdu
-    if (verifyLosing())
+    if (isLosing()) {
       getStackPanel().changeGameToLoser();
-    if (isWinner())
+      timeline.stop();
+    } else if (isWinning()) {
       getStackPanel().changeGameTowinner();
+      timeline.stop();
+
+    }
 
   }
 
-  // Gère le mouvement de la raquette avec les événements clavier
-  private void movePaddle(Paddle paddle) {
-    this.setOnKeyPressed(event -> {
-      int direction = Keypressed(event);
-      if (direction == 1)
-        paddle.setRightDir(true);
-      else if (direction == -1)
-        paddle.setLeftDir(true);
+  // Gère les entrées clavier pour la raquette
+  private void handlekeyAndMouseINputs() {
+    int n = 0;
+    System.out.println("je suis dans la méthode handle" + n++);
+    this.canvas.setFocusTraversable(true);
+    canvas.requestFocus();
+    setOnKeyPressed(event -> {
+      switch (event.getCode()) {
+        case SPACE:
+          if (islocked) {
+            System.out.println("space clicked");
+            islocked = false;
+            timeline.play();
+          } else {
+            timeline.pause();
+            islocked = true;
+          }
+          break;
+        case RIGHT:
+          paddle.setRightDir(true); // Mouvement à droite de la raquette
+          break;
+        case LEFT:
+          paddle.setLeftDir(true); // Mouvement à gauche de la raquette
+          break;
+        default:
+          break;
+      }
     });
-    this.setOnKeyReleased(event -> {
-      int direction = Keypressed(event);
-      if (direction == 1)
-        paddle.setRightDir(false);
-      else if (direction == -1)
-        paddle.setLeftDir(false);
+
+    setOnKeyReleased(event -> {
+      switch (event.getCode()) {
+        case RIGHT:
+          paddle.setRightDir(false); // Arrêt du mouvement à droite
+          break;
+        case LEFT:
+          paddle.setLeftDir(false); // Arrêt du mouvement à gauche
+          break;
+        default:
+          break;
+      }
     });
   }
 
@@ -364,6 +374,7 @@ public class GamePanel extends SuperClassPanel {
     return bricks;
   }
 
+  // Ajoute deux nouvelles balles au jeu pour le bonus "THREE_BALL"
   public void ThreeB() {
     if (balls.size() > 0) {
       double x = ball.getX();
@@ -371,13 +382,34 @@ public class GamePanel extends SuperClassPanel {
       double diameter = ball.getDiameter();
 
       // Créer deux nouvelles balles avec des vitesses différentes
-      Ball ball1 = new Ball(x, y, diameter, ball.getXVelocity() + 2, ball.getYVelocity() - 2, this, ball.getImage());
-      Ball ball2 = new Ball(x, y, diameter, ball.getXVelocity() - 2, ball.getYVelocity() + 2, this, ball.getImage());
+      Ball ball1 = new Ball(x, y, diameter, ball.getXVelocity(), ball.getYVelocity(), this, ball.getImage());
+      Ball ball2 = new Ball(x, y, diameter, ball.getXVelocity(), ball.getYVelocity(), this, ball.getImage());
 
       // Ajouter les nouvelles balles à la liste
       balls.add(ball1);
       balls.add(ball2);
     }
+  }
+
+  /**
+   * Lance deux nouvelles balles depuis la position actuelle du paddle.
+   * <p>
+   * Cette méthode est appelée lorsqu'un bonus multiball est capturé.
+   * Les nouvelles balles sont générées à partir du centre du paddle
+   * avec des trajectoires initiales différentes.
+   * </p>
+   */
+  private void launchBallsFromPaddle() {
+    double paddleCenterX = paddle.getX() + paddle.getWidth() / 2;
+    double paddleY = paddle.getY(); // Position au-dessus du paddle
+
+    // Créer deux nouvelles balles avec des directions différentes
+    Ball ball1 = new Ball(paddleCenterX, paddleY, ball.getDiameter(), -2.0, -4.0, this, ball.getImage());
+    Ball ball2 = new Ball(paddleCenterX, paddleY, ball.getDiameter(), 2.0, -4.0, this, ball.getImage());
+
+    // Ajouter les nouvelles balles à la liste
+    balls.add(ball1);
+    balls.add(ball2);
   }
 
 }

@@ -34,7 +34,11 @@ public class StackPaneTest {
             welcomePanel = new WelcomePanel();
             winnerPanel = new WinnerPanel();
             // Initialise le StackPane avec les panneaux
+<<<<<<< HEAD
             stackPane = new StackPanel(welcomePanel);
+=======
+            stackPane = new StackPanel();
+>>>>>>> c57245f561b346052b4e5604a46cfd0a05fc5b0b
         });
 
     }
