@@ -14,7 +14,7 @@ public class Laser extends Sprite {
     private boolean isDestroy;
 
     // Static variable representing the laser's lifetime in seconds
-    public static double timeLife = 2;
+    public static double timeLife = 3;
 
     // Instance variables for the laser's dimensions
     private double width;
@@ -27,7 +27,7 @@ public class Laser extends Sprite {
     private List<Brick> bricksToDestroys;
 
     // Path to the laser image
-    private String pathLaser = "graphics/LaserBeam.png";
+    private String pathLaser = "/graphics/LaserBeam.png";
 
     // Constructor that initializes the laser object with an image, position, width,
     // and the game panel
@@ -86,14 +86,14 @@ public class Laser extends Sprite {
         if (bricksInPath.size() == 0) // If no bricks are in path, return early
             return;
 
-        double minY = bricksInPath.get(0).getY(); // Initialize minY with the Y position of the first brick in path
+        double maxY = bricksInPath.get(0).getY(); // Initialize minY with the Y position of the first brick in path
         for (int i = 1; i < bricksInPath.size(); i++) { // Loop through remaining bricks
-            if (bricksInPath.get(i).getY() < minY) { // Find the minimum Y position
-                minY = bricksInPath.get(i).getY();
+            if (bricksInPath.get(i).getY() > maxY) { // Find the maximum Y position
+                maxY = bricksInPath.get(i).getY();
             }
         }
         for (int i = 0; i < bricksInPath.size(); i++) { // Loop again to find all bricks at the same minY position
-            if (bricksInPath.get(i).getY() == minY) {
+            if (bricksInPath.get(i).getY() == maxY) {
                 bricksToDestroys.add(bricksInPath.get(i)); // Add bricks at the same minY to the list of bricks to
                                                            // destroy
             }
@@ -113,7 +113,7 @@ public class Laser extends Sprite {
         return isDestroy;
     }
 
-    // Override the draw method to display the laser on the game panel
+    // Override the draw method to display the laser on the gamepanel
     @Override
     public void draw(GraphicsContext gc) {
         if (!this.isDestroy) {
