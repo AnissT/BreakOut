@@ -2,7 +2,10 @@ package Panels;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
+import java.security.PublicKey;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -16,11 +19,7 @@ import javafx.scene.input.KeyEvent;
 import panels.*;
 
 public class GamePanelTest {
-<<<<<<< HEAD
-    GamePanel GamePanel;
-=======
     GamePanel gamePanel;
->>>>>>> c57245f561b346052b4e5604a46cfd0a05fc5b0b
     ArrayList<Brick> bricks;
 
     @BeforeClass
@@ -32,14 +31,8 @@ public class GamePanelTest {
     @Before
     public void setUp() {
         Platform.runLater(() -> {
-<<<<<<< HEAD
-            GamePanel = new GamePanel(1);
-            bricks = GamePanel.getBricks();
-
-=======
             gamePanel = new GamePanel(1);
             bricks = gamePanel.getBricks();
->>>>>>> c57245f561b346052b4e5604a46cfd0a05fc5b0b
         });
     }
 
@@ -47,19 +40,10 @@ public class GamePanelTest {
     @Test
     public void fillGridBricksTest() {
         Platform.runLater(() -> {
-<<<<<<< HEAD
-
-            assertEquals(60, bricks.size());
-            assertEquals(0, bricks.get(0).getX(), 0.001);
-            assertEquals(30, bricks.get(0).getY(), 0.001);
-            assertEquals(880, bricks.get(11).getX(), 0.001);
-            assertEquals(150, bricks.get(12).getY(), 10);
-=======
             assertEquals(5, bricks.size());
             assertEquals(0, bricks.get(0).getX(), 0.001);
             assertEquals(30, bricks.get(13).getY(), 0.001);
             assertEquals(880, bricks.get(11).getX(), 10);
->>>>>>> c57245f561b346052b4e5604a46cfd0a05fc5b0b
         });
 
     }
@@ -68,23 +52,22 @@ public class GamePanelTest {
 
     public void testConstructorInitializesWidthAndHeight() {
         Platform.runLater(() -> {
-
-            assertEquals(960, GamePanel.getWidth(), 5);
-            assertEquals(500, GamePanel.getHeight(), 5);
+            assertEquals(960, gamePanel.getWidth(), 5);
+            assertEquals(500, gamePanel.getHeight(), 5);
         });
 
     }
 
-    // methodes pour le teste du constructeur du GamePanel
+    // methodes pour le teste du constructeur du gamePanel
     @Test
     public void Paddeltest() {
         Platform.runLater(() -> {
 
-            assertNotEquals(null, GamePanel.getPaddle());
-            assertEquals(100, GamePanel.getPaddle().getWidth(), 5);
-            assertEquals(20, GamePanel.getPaddle().getHeight(), 5);
-            assertEquals(450, GamePanel.getPaddle().getX(), 5);
-            assertEquals(450, GamePanel.getPaddle().getY(), 5);
+            assertNotEquals(null, gamePanel.getPaddle());
+            assertEquals(100, gamePanel.getPaddle().getWidth(), 5);
+            assertEquals(20, gamePanel.getPaddle().getHeight(), 5);
+            assertEquals(450, gamePanel.getPaddle().getX(), 5);
+            assertEquals(450, gamePanel.getPaddle().getY(), 5);
         });
 
     }
@@ -93,10 +76,25 @@ public class GamePanelTest {
     public void canvasTest() {
         Platform.runLater(() -> {
 
-            assertNotEquals(null, GamePanel.getCanvas());
-            assertEquals(500, GamePanel.getCanvas().getHeight(), 5);
-            assertEquals(1000, GamePanel.getCanvas().getWidth(), 5);
+            assertNotEquals(null, gamePanel.getCanvas());
+            assertEquals(500, gamePanel.getCanvas().getHeight(), 5);
+            assertEquals(1000, gamePanel.getCanvas().getWidth(), 5);
         });
-
     }
+
+    @Test
+    public void ballTest() {
+        Platform.runLater(() -> {
+            assertNotNull(gamePanel.getBall());
+            assertTrue("la balle est mal positionne dans la barre d'outil", gamePanel.getBall()
+                    .getX() == (gamePanel.getPaddle().getX() + gamePanel.getPaddle().getWidth()) / 2);
+            assertTrue("la balle est mal positionne dans la barre d'outil",
+                    gamePanel.getBall().getY() == (gamePanel.getPaddle().getY() - 20));
+            assertTrue("la balle est mal dimensionnee dans le gamepanel", gamePanel.getBall().getDiameter() == 20);
+            assertTrue(gamePanel.getBall().getXVelocity() == 3);
+            assertTrue(gamePanel.getBall().getYVelocity() == 5);
+
+        });
+    }
+
 }

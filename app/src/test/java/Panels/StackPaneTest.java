@@ -1,6 +1,8 @@
 package Panels;
 
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Before;
@@ -17,6 +19,7 @@ public class StackPaneTest {
     private GamePanel gamePanel;
     private WelcomePanel welcomePanel;
     private WinnerPanel winnerPanel;
+    private int actualLevel;
 
     @BeforeClass
     public static void inittoolKit() {
@@ -26,85 +29,137 @@ public class StackPaneTest {
     }
 
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         // Instancie les panneaux
         Platform.runLater(() -> {
+            actualLevel = 1;
+
             gameOver = new GameOver();
-            gamePanel = new GamePanel(1);
+            gamePanel = new GamePanel(actualLevel);
             welcomePanel = new WelcomePanel();
             winnerPanel = new WinnerPanel();
+
             // Initialise le StackPane avec les panneaux
-<<<<<<< HEAD
-            stackPane = new StackPanel(welcomePanel);
-=======
             stackPane = new StackPanel();
->>>>>>> c57245f561b346052b4e5604a46cfd0a05fc5b0b
+            stackPane.setActualLevel(actualLevel);
+            stackPane.setWelcomePanel(welcomePanel);
+            stackPane.setGameOver(gameOver);
+            stackPane.setGamePanel(gamePanel);
+            stackPane.setWinnerPanel(winnerPanel);
         });
 
     }
 
     @Test
-    public void testInitialVisibility() throws Exception {
+    public void testInitialVisibility() {
         Platform.runLater(() -> {
             // Test pour vérifier l'état de visibilité initial de chaque panneau
             assertTrue("Le panneau d'accueil devrait être visible au départ.", welcomePanel.isVisible());
-            assertFalse("Le panneau de fin de jeu ne devrait pas être visible au départ.", gameOver.isVisible());
-            assertFalse("Le panneau de jeu ne devrait pas être visible au départ.", gamePanel.isVisible());
-            assertFalse("Le panneau de victoire ne devrait pas être visible au départ.", winnerPanel.isVisible());
+            assertTrue("le stackpane doit contenir un welcome panel a l initialisation du jeu",
+                    stackPane.getChildren().contains(welcomePanel));
+            assertTrue("le satckpane doit contenir un seul enfant ", stackPane.getChildren().size() == 1);
+
         });
 
     }
 
     @Test
-    public void testChangeWelcomeToGame() throws Exception {
+    public void testChangeWelcomeToGame() {
         Platform.runLater(() -> {
             // Appelle la méthode pour changer du panneau Welcome vers le panneau Game
             stackPane.changeWelcomeTogame();
+            assertTrue("Le panneau du jeu  devrait être visible au départ.", gamePanel.isVisible());
+            assertNotNull("le gamepanel ne devrait pas etre null apres la transition",
+                    stackPane.getChildren().contains(gamePanel));
+            assertTrue("le satckpane doit contenir un seul enfant ", stackPane.getChildren().size() == 1);
 
-            // Vérifie que le panneau Welcome est masqué et que le panneau Game est visible
-            assertFalse("Le panneau d'accueil devrait être masqué après le changement.", welcomePanel.isVisible());
-            assertTrue("Le panneau de jeu devrait être visible après le changement.", gamePanel.isVisible());
         });
 
     }
 
     @Test
-    public void testChangeGameToWinner() throws Exception {
+    public void testChangeGameToWinner() {
         Platform.runLater(() -> {
             // Change du panneau Game vers le panneau Winner
             stackPane.changeGameTowinner();
 
             // Vérifie que le panneau Game est masqué et que le panneau Winner est visible
-            assertFalse("Le panneau de jeu devrait être masqué après le changement.", gamePanel.isVisible());
-            assertTrue("Le panneau de victoire devrait être visible après le changement.", winnerPanel.isVisible());
+            assertTrue("le satckpane doit contenir un seul enfant ", stackPane.getChildren().size() == 1);
+
+            assertTrue(stackPane.getChildren().contains(winnerPanel));
+            assertTrue("le winner panel doit etre visible", stackPane.getChildren().contains(winnerPanel));
         });
 
     }
 
     @Test
-    public void testChangeGameToLoser() throws Exception {
+    public void testChangeGameToLoser() {
         Platform.runLater(() -> {
             // Change du panneau Game vers le panneau GameOver
             stackPane.changeGameToLoser();
 
             // Vérifie que le panneau Game est masqué et que le panneau GameOver est visible
-            assertFalse("Le panneau de jeu devrait être masqué après le changement.", gamePanel.isVisible());
-            assertTrue("Le panneau de fin de jeu devrait être visible après le changement.", gameOver.isVisible());
+            assertTrue("le paneau gameover doit etre dans le stackpane apres la transition ",
+                    stackPane.getChildren().contains(gameOver));
+            assertTrue("le satckpane doit contenir un seul enfant ", stackPane.getChildren().size() == 1);
         });
 
     }
 
     @Test
-    public void testChangeWinnerOrLoserToWelcome() throws Exception {
+    public void testChangeWinnerOrLoserToWelcome() {
         Platform.runLater(() -> {
             // Change vers le panneau Welcome depuis Winner ou GameOver
             stackPane.changeWinnerOrLoserToWelcome();
+            assertTrue("le paneau gameover doit etre dans le stackpane apres la transition ",
+                    stackPane.getChildren().contains(gameOver));
+            assertTrue("le satckpane doit contenir un seul enfant ", stackPane.getChildren().size() == 1);
 
-            // Vérifie que le panneau Welcome est visible et les autres sont masqués
-            assertTrue("Le panneau d'accueil devrait être visible après le changement.", welcomePanel.isVisible());
-            assertFalse("Le panneau de jeu devrait être masqué après le changement.", gamePanel.isVisible());
-            assertFalse("Le panneau de fin de jeu devrait être masqué après le changement.", gameOver.isVisible());
-            assertFalse("Le panneau de victoire devrait être masqué après le changement.", winnerPanel.isVisible());
+        });
+
+    }
+
+    @Test
+    public void testQuit() {
+        Platform.runLater(() -> {
+            // Change vers le panneau Welcome depuis Winner ou GameOver
+            stackPane.quit();
+            assertTrue("le paneau welcome doit etre dans le stackpane apres la transition ",
+                    stackPane.getChildren().contains(welcomePanel));
+            assertTrue("le satckpane doit contenir un seul enfant ", stackPane.getChildren().size() == 1);
+
+        });
+
+    }
+
+    @Test
+    public void testNextLevel() {
+        Platform.runLater(() -> {
+            // Change vers le panneau Welcome depuis Winner ou GameOver
+            int y = stackPane.getActualLevel();
+            stackPane.nextLevel();
+            assertTrue("la valeur du level doit etre incrementer lors du passage au niveau superieur",
+                    stackPane.getActualLevel() == y + 1);
+
+            assertTrue("le paneau gamepanel doit etre dans le stackpane apres la transition ",
+                    stackPane.getChildren().contains(gamePanel));
+            assertTrue("le satckpane doit contenir un seul enfant ", stackPane.getChildren().size() == 1);
+
+        });
+
+    }
+
+    @Test
+    public void testRestart() {
+        Platform.runLater(() -> {
+            int y= stackPane.getActualLevel();
+            // Change vers le panneau Welcome depuis Winner ou GameOver
+            stackPane.quit();
+                        assertTrue("la valeur du level doit etre incrementer lors du passage au niveau superieur",stackPane.getActualLevel()==y+1);
+
+            assertTrue("le paneau gamepanel doit etre dans le stackpane apres la transition ",
+                    stackPane.getChildren().contains(gamePanel));
+            assertTrue("le satckpane doit contenir un seul enfant ", stackPane.getChildren().size() == 1);
         });
 
     }
