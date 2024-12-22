@@ -2,7 +2,7 @@ package CollisionHandler;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-
+/*Cette calsse servira comme objet qui se chargera du lancement des differents sons lors du jeu  */
 public class SoundLauncher {
     public static void play(String FilePath) {
         try {
