@@ -16,8 +16,8 @@ import javafx.scene.layout.Pane;
 public class SuperClassPanel extends Pane {
 
     protected StackPanel stackPane; // Référence au StackPane associé à ce panneau
-    protected Canvas canvas;        // Canvas utilisé pour dessiner des graphiques ou des images
-    public GraphicsContext gc;      // Contexte graphique du canvas, utilisé pour dessiner
+    protected Canvas canvas; // Canvas utilisé pour dessiner des graphiques ou des images
+    public GraphicsContext gc; // Contexte graphique du canvas, utilisé pour dessiner
 
     // Getter pour le canvas
     public Canvas getCanvas() {
@@ -58,7 +58,7 @@ public class SuperClassPanel extends Pane {
         // Initialisation du canvas et de son contexte graphique
         this.canvas = new Canvas();
         gc = canvas.getGraphicsContext2D();
-        
+
         // Ajoute le canvas au panneau
         getChildren().add(canvas);
 
@@ -68,14 +68,17 @@ public class SuperClassPanel extends Pane {
 
     /**
      * Vérifie si les touches droite ou gauche sont relâchées.
-     * Cette méthode est utilisée pour détecter les événements de touches directionnelles.
+     * Cette méthode est utilisée pour détecter les événements de touches
+     * directionnelles.
      * 
      * @param event L'événement clavier déclenché lors du relâchement d'une touche.
-     * @return true si une touche d'intérêt est relâchée (droite ou gauche), false sinon.
+     * @return true si une touche d'intérêt est relâchée (droite ou gauche), false
+     *         sinon.
      */
     public boolean Keyrealeased(KeyEvent event) {
         // Vérifie si l'événement correspond à la touche droite ou gauche
         return event.getCode() == KeyCode.RIGHT || event.getCode() == KeyCode.LEFT;
     }
 
+   
 }

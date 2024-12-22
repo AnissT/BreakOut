@@ -1,11 +1,16 @@
 package panels;
 
+import javafx.animation.ScaleTransition;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 
 public class Icones extends BorderPane {
 
@@ -22,7 +27,7 @@ public class Icones extends BorderPane {
             Image image = new Image(Icones.class.getResourceAsStream(image_Path));
             ImageView imageView = new ImageView(image); // Crée un ImageView pour afficher l'image
             imageView.setFitHeight(height); // Définit la hauteur de l'image
-            imageView.setFitWidth(width);   // Définit la largeur de l'image
+            imageView.setFitWidth(width); // Définit la largeur de l'image
 
             // Ajoute l'ImageView au centre du BorderPane
             this.setCenter(imageView);
@@ -54,5 +59,6 @@ public class Icones extends BorderPane {
             glow.setLevel(0.2); // Augmenter la lueur à 0.2 lorsqu'on clique sur l'icône
             this.setEffect(glow); // Appliquer l'effet de lueur sur l'icône
         });
+
     }
 }

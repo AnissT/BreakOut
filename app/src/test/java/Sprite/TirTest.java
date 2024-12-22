@@ -27,8 +27,9 @@ public class TirTest {
     public void moveTest(){
         double old_y = tir.y;
         tir.move();
-        assertEquals(old_y, tir.y, delta);
+        assertEquals(old_y + tir.getYVelocity(), tir.y, delta); // Vérifier que la position a été mise à jour
     }
+    
 
     
 
