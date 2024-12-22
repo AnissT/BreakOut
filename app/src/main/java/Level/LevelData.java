@@ -29,6 +29,7 @@ public class LevelData {
     public static final String LEVEL_PATH = "levels/";
 
     private List<Brick> bricks;
+    
 
     /**
      * @param bricks List of bricks that contain level info
