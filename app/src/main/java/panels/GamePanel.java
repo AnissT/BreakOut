@@ -58,11 +58,35 @@ public class GamePanel extends SuperClassPanel {
   // Raquette du joueur
   private Paddle paddle;
 
+  public Paddle getPaddle() {
+    return paddle;
+  }
+
+  public void setPaddle(Paddle paddle) {
+    this.paddle = paddle;
+  }
+
   // Balle du jeu
   private Ball ball;
 
+  public Ball getBall() {
+    return ball;
+  }
+
+  public void setBall(Ball ball) {
+    this.ball = ball;
+  }
+
   // Liste de balles pour le bonus Multi-Ball
   private List<Ball> balls;
+
+  public List<Ball> getBalls() {
+    return balls;
+  }
+
+  public void setBalls(List<Ball> balls) {
+    this.balls = balls;
+  }
 
   // Niveau actuel du jeu
   private int level = 1;
@@ -70,8 +94,20 @@ public class GamePanel extends SuperClassPanel {
   // Liste des briques dans le jeu
   protected ArrayList<Brick> bricks = new ArrayList<>();
 
+  public void setBricks(ArrayList<Brick> bricks) {
+    this.bricks = bricks;
+  }
+
+  public ArrayList<Brick> getBricks() {
+    return bricks;
+  }
+
   // Barre d'outils de jeu
   protected GamePanelToolBar toolBar;
+
+  public GamePanelToolBar getToolBar() {
+    return toolBar;
+  }
 
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
@@ -123,6 +159,9 @@ public class GamePanel extends SuperClassPanel {
 
     LevelData data = new LevelData(bricks);
     data.loadLevel("levels/Level" + level + ".json");
+    for (Brick brick : bricks) {
+      System.out.println(brick.getHealth());
+    }
 
     // Mise à jour du panneau et démarrage de l'animation
     updatePane();
@@ -282,7 +321,6 @@ public class GamePanel extends SuperClassPanel {
     handlekeyAndMouseINputs();
     paddle.moveKeyboard();
     fillBrick(); // Dessine les briques
-    movePaddle(paddle); // Déplace la raquette
     paddle.moveKeyboard(); // Gère les mouvements de la raquette
     drawSprite(paddle); // Dessine la raquette
     paddle.moveKeyboard(); // Gère les mouvements de la raquette
@@ -311,15 +349,13 @@ public class GamePanel extends SuperClassPanel {
         it.remove();
       }
     }
-    for (Brick brick : bricks) {
-      if (!brick.isBroken())
-        CollisionHandler.HandleBallBrickCollision(ball, brick, this);
-    }
     // Vérifie si le joueur a perdu
     if (isLosing()) {
+      SoundLauncher.play(GamePanel.class.getResource("/audio/bb-gameover.wav").toString());
       getStackPanel().changeGameToLoser();
       timeline.stop();
     } else if (isWinning()) {
+      SoundLauncher.play(GamePanel.class.getResource("/audio/bb-nextlevel.wav").toString());
       getStackPanel().changeGameTowinner();
       timeline.stop();
 
@@ -329,15 +365,14 @@ public class GamePanel extends SuperClassPanel {
 
   // Gère les entrées clavier pour la raquette
   private void handlekeyAndMouseINputs() {
-    int n = 0;
-    System.out.println("je suis dans la méthode handle" + n++);
+
     this.canvas.setFocusTraversable(true);
     canvas.requestFocus();
     setOnKeyPressed(event -> {
       switch (event.getCode()) {
         case SPACE:
           if (islocked) {
-            System.out.println("space clicked");
+
             islocked = false;
             timeline.play();
           } else {
