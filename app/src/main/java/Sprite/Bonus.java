@@ -26,10 +26,10 @@ public class Bonus extends Sprite {
     private String pathOneUp = "/graphics/oneUP.png";
 	private String pathTir = "/graphics/Tir.png";
 	private String pathLaser = "/graphics/Laser.png";
-    private String pathFireBall;
-    private String pathPoints50;
-    private String pathPoints100;
-    private String pathPoints500;
+    private String pathFireBall= "/graphics/Laser.png";
+    private String pathPoints50= "/graphics/50.png";
+    private String pathPoints100= "/graphics/100.png";
+    private String pathPoints500= "/graphics/500.png";
 
     // Enum to define the various types of bonuses
     public enum TYPE_BONUS {
