@@ -60,6 +60,7 @@ public class Paddle extends Sprite {
     private String pathImgIncreaseWidth = "/graphics/flechesexterieurs.png";
     private String pathImgDecreaseWidth = "/graphics/flechesinterieurs.png";
     private String pathImgThreeBall = "/graphics/threeballs.png";
+	private String pathImFireball = "/graphics/firegift.png";
 
     // denotes the current state of the object
     private State state;
@@ -71,7 +72,8 @@ public class Paddle extends Sprite {
         SLOW,           // Bonus to slow down
         INCREASE_WIDTH, // Bonus to increase paddle width
         DECREASE_WIDTH, // Bonus to decrease paddle width
-        THREE_BALL      // Bonus to spawn three balls
+        THREE_BALL,      // Bonus to spawn three balls
+		FIREBALL
     }
 
     public Paddle(Image image, double x, double y, double width, double height, GamePanel gamePanel) {
@@ -116,6 +118,9 @@ public class Paddle extends Sprite {
                 break;
             case THREE_BALL:
                 super.setImage(pathImgThreeBall);
+                break;
+			case FIREBALL:
+				super.setImage(pathImFireball);
                 break;
             default:
                 break;

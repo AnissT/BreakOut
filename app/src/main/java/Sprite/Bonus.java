@@ -24,6 +24,8 @@ public class Bonus extends Sprite {
     private String pathFastBall = "/graphics/FastBall.png";
     private String pathSlowBall = "/graphics/SlowBall.png";
     private String pathOneUp = "/graphics/oneUP.png";
+	private String pathTir = "/graphics/Tir.png";
+	private String pathLaser = "/graphics/Laser.png";
     private String pathFireBall;
     private String pathPoints50;
     private String pathPoints100;
@@ -40,6 +42,8 @@ public class Bonus extends Sprite {
         SLOW_BALL,         // Bonus to decrease ball speed
         ONE_UP,            // Bonus to gain an extra life
         FIRE_BALL,         // Bonus to enable fireball mode
+		LASER,			   // Bonus to throw a laser
+		TIR,			   // Bonus to throw a tir
         POINTS_50,         // Bonus to add 50 points
         POINTS_100,        // Bonus to add 100 points
         POINTS_500         // Bonus to add 500 points
@@ -83,6 +87,10 @@ public class Bonus extends Sprite {
             return TYPE_BONUS.POINTS_100;
         else if (score <= 60)
             return TYPE_BONUS.POINTS_500;
+		else if (score <= 65)
+            return TYPE_BONUS.LASER;
+		else if (score <= 70)
+            return TYPE_BONUS.TIR;
         else 
             return null;
     }
@@ -137,6 +145,14 @@ public class Bonus extends Sprite {
 
             case POINTS_500:
                 super.setImage(pathPoints500);
+                break;
+			
+			case LASER:
+                super.setImage(pathLaser);
+                break;
+
+			case TIR:
+                super.setImage(pathTir);
                 break;
 
             default:
