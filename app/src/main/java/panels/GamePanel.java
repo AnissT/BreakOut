@@ -148,7 +148,8 @@ private void updateScoreDisplay() {
 
     random = new Random();
     bonus = new ArrayList<>();
-    stockageBonus = new LinkedList<>();
+	tirs = new ArrayList<>();
+	lasers = new ArrayList<>();
     this.canvas.setWidth(WIDTH);
     this.canvas.setHeight(HEIGHT);
     canvas.setLayoutX(0);
@@ -313,7 +314,7 @@ private void updateScoreDisplay() {
 
 	  case LASER:
 		paddle.setState(State.FIREBALL);
-		Laser l = new Laser(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 60, this);
+		Laser l = new Laser(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 78, this);
 		lasers.add(l);
 		break;
       case FIRE_BALL:
