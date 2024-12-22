@@ -1,6 +1,8 @@
 package panels;
 
 import javafx.scene.control.Button;
+import javafx.scene.control.ToolBar;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -70,7 +72,7 @@ public class GamePanelToolBar extends SuperClassPanel {
             quit.requestFocus(); // Donner le focus au bouton
             System.out.println(getStackPanel()); // Afficher l'objet StackPanel dans la console
             getStackPanel().quit(); // Appeler la méthode quit pour quitter le jeu
-            gamePanel.getTimeline().stop();
+            gamePanel.timeline.stop();
 
         });
 

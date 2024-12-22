@@ -15,13 +15,12 @@ public class NormalBrick extends Brick {
 
     public NormalBrick(double x, double y, double width, double height) {
         super(null, x, y, width, height);
-        super.setImage(this.imagePath);
 
     }
 
     public NormalBrick(double x, double y, double width, double height, TYPE_BONUS typeBonus) {
         super(null, x, y, width, height, typeBonus);
-        super.setImage(this.imagePath);
+
     }
 
     /*
@@ -31,19 +30,18 @@ public class NormalBrick extends Brick {
         super(image, x, y, width, height);
     }
 
-     /*
+    /*
      * contructor primarily used in tests
      */
     public NormalBrick(Image image, double x, double y, double width, double height, TYPE_BONUS typeBonus) {
         super(image, x, y, width, height, typeBonus);
     }
 
-
     @Override
     public int getHealth() {
         return this.health;
     }
-    
+
     @Override
     public void setHealth(int health) {
         this.health = health;

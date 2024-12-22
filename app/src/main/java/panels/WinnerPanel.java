@@ -1,6 +1,7 @@
 package panels;
 
 import javafx.animation.RotateTransition;
+import javafx.event.Event;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
@@ -39,7 +40,8 @@ public class WinnerPanel extends SuperClassPanel {
         HBox hbox = new HBox(returnTowelcome, btn);
         hbox.setSpacing(100); // Espacement entre les boutons
 
-        // Ajout des éléments à la scène : texte "You win", texte "Score:" et HBox avec les boutons
+        // Ajout des éléments à la scène : texte "You win", texte "Score:" et HBox avec
+        // les boutons
         this.getChildren().addAll(text, text1, hbox);
 
         // Action à effectuer lorsqu'on clique sur le bouton "Next level"
@@ -65,5 +67,6 @@ public class WinnerPanel extends SuperClassPanel {
         // Positionner le texte "Score:"
         text1.setLayoutX(300);
         text1.setLayoutY(250);
+
     }
 }
