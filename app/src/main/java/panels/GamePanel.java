@@ -109,6 +109,28 @@ public class GamePanel extends SuperClassPanel {
     return toolBar;
   }
 
+  // Constructeur vide de la classe GamePanel, spécialement pour les classes test
+  public GamePanel() {
+    // Appel au constructeur de la superclasse avec une image vide (ou une image par défaut) et un ID
+    super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+
+    // Initialisation des variables
+    this.level = 1;
+    toolBar = new GamePanelToolBar();
+    toolBar.gamePanel = this;
+    getChildren().add(toolBar);
+
+    random = new Random();
+    bonus = new ArrayList<>();
+    stockageBonus = new LinkedList<>();
+    this.canvas.setWidth(WIDTH);
+    this.canvas.setHeight(HEIGHT);
+    canvas.setLayoutX(0);
+    canvas.setLayoutY(toolBar.HEIGHT);
+  }
+
+
+
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
     // Appelle le constructeur de la superclasse avec une image de fond

@@ -27,11 +27,8 @@ public class CollisionHandlerTest {
 
     private Brick brick;
     private Paddle paddle;
-<<<<<<< HEAD
+
     private panels.GamePanel GamePanel;
-=======
-    private panels.GamePanel gamePanel;
->>>>>>> c57245f561b346052b4e5604a46cfd0a05fc5b0b
 
     @BeforeClass
     public static void inittoolKit() {
@@ -115,7 +112,6 @@ public class CollisionHandlerTest {
     @Test
     public void ChangesVelocityBallWitheBrick() {
         Platform.runLater(() -> {
-<<<<<<< HEAD
             CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_left, brick, GamePanel);
             assertTrue(ballcollisebrick_in_left.getXVelocity() < 0 && ballcollisebrick_in_left.getYVelocity() > 0);
 
@@ -129,21 +125,6 @@ public class CollisionHandlerTest {
             assertTrue(ballcollisebrick_in_bottom.getYVelocity() < 0 && ballcollisebrick_in_bottom.getXVelocity() > 0);
 
             CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_corner, brick, GamePanel);
-=======
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_left, brick, gamePanel);
-            assertTrue(ballcollisebrick_in_left.getXVelocity() < 0 && ballcollisebrick_in_left.getYVelocity() > 0);
-
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_right, brick, gamePanel);
-            assertTrue(ballcollisebrick_in_right.getXVelocity() > 0 && ballcollisebrick_in_right.getYVelocity() > 0);
-
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_top, brick, gamePanel);
-            assertTrue(ballcollisebrick_in_top.getYVelocity() > 0 && ballcollisebrick_in_top.getXVelocity() > 0);
-
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_bottom, brick, gamePanel);
-            assertTrue(ballcollisebrick_in_bottom.getYVelocity() < 0 && ballcollisebrick_in_bottom.getXVelocity() > 0);
-
-            CollisionHandler.HandleBallBrickCollision(ballcollisebrick_in_corner, brick, gamePanel);
->>>>>>> c57245f561b346052b4e5604a46cfd0a05fc5b0b
             assertTrue(ballcollisebrick_in_corner.getXVelocity() < 0 && ballcollisebrick_in_corner.getYVelocity() < 0);
         });
     }
