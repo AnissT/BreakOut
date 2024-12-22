@@ -1,7 +1,10 @@
 package panels;
 
 import CollisionHandler.SoundLauncher;
+import Main.GameScene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
 
@@ -87,12 +90,23 @@ public class WelcomePanel extends SuperClassPanel {
         btn.setOnAction(event -> {
             btn.requestFocus(); // Demande le focus pour le bouton
             System.out.println("boutton clique "); // Affiche un message dans la console
-            this.getStackPanel().changeWelcomeTogame(); // Change le panneau d'accueil pour le panneau de jeu
+            if (seleceted_level == 0) {
+                try {
+                    Alert alert = new Alert(AlertType.WARNING);
+                    alert.setContentText("Veuillez selectionner un niveau pour commencer le jeu");
+                    alert.show();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            } else {
+                getStackPanel().changeWelcomeTogame();
+            }
         });
 
         // Action à réaliser lorsque le bouton "Generer mon level" est cliqué
         myownlevel.setOnAction(event -> {
             btn.requestFocus(); // Demande le focus pour le bouton
+            GameScene.launchLevelEditor();
             System.out.println("le boutton de level est clique"); // Affiche un message dans la console
         });
     }
