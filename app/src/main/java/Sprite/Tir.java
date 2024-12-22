@@ -45,4 +45,8 @@ public class Tir extends Sprite {
     public void destroy() {
         this.isDestroy = true;
     }
+
+    public double getYVelocity(){
+        return yVelocity; 
+    }
 }
