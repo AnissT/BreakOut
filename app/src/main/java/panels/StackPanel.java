@@ -52,7 +52,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     }
 
     // Panneau de victoire
-    protected WinnerPanel winnerPanel = new WinnerPanel();
+    protected WinnerPanel winnerPanel = new WinnerPanel(0);
 
     public WinnerPanel getWinnerPanel() {
         return winnerPanel;
@@ -83,13 +83,15 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         }
     }
 
-    // Change l'affichage du GamePanel vers le WinnerPanel
+     // Change l'affichage du GamePanel vers le WinnerPanel
     public void changeGameTowinner() {
+        int score = gamePanel.getScore();  // Récupère le score du GamePanel
+        winnerPanel = new WinnerPanel(score); // Crée un WinnerPanel en passant le score
         winnerPanel.setStackPanel(this); // Lie le panneau de victoire au StackPanel
         getChildren().clear();
         getChildren().add(winnerPanel); // Ajoute le panneau de victoire au StackPane
+}
 
-    }
 
     // Change l'affichage du GamePanel vers le GameOver
     public void changeGameToLoser() {
