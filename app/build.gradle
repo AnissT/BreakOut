@@ -21,6 +21,8 @@ dependencies {
     // Use JUnit test framework.
     testImplementation libs.junit
     testImplementation libs.mockito
+    testImplementation 'org.testfx:testfx-core:4.0.18'
+    testImplementation 'org.testfx:testfx-junit:4.0.18'
 
     // This dependency is used by the application.
     implementation libs.guava
