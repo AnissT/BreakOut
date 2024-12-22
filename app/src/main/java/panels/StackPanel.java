@@ -2,20 +2,65 @@ package panels;
 
 import javafx.util.Duration;
 import javafx.animation.PauseTransition;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.Pane;
 
 // Classe représentant un panneau de type StackPane qui gère les différents états du jeu
 public class StackPanel extends javafx.scene.layout.StackPane {
     // Panneau de fin de jeu
     protected GameOver gameOver = new GameOver();
+
+    public GameOver getGameOver() {
+        return gameOver;
+    }
+
+    public void setGameOver(GameOver gameOver) {
+        this.gameOver = gameOver;
+    }
+
     // Niveau actuel du jeu
     protected int actualLevel;
 
+    public int getActualLevel() {
+        return actualLevel;
+    }
+
+    public void setActualLevel(int actualLevel) {
+        this.actualLevel = actualLevel;
+    }
+
     // Panneau d'accueil
     protected WelcomePanel welcomePanel = new WelcomePanel();
+
+    public WelcomePanel getWelcomePanel() {
+        return welcomePanel;
+    }
+
+    public void setWelcomePanel(WelcomePanel welcomePanel) {
+        this.welcomePanel = welcomePanel;
+    }
+
     protected GamePanel gamePanel;
+
+    public GamePanel getGamePanel() {
+        return gamePanel;
+    }
+
+    public void setGamePanel(GamePanel gamePanel) {
+        this.gamePanel = gamePanel;
+    }
+
     // Panneau de victoire
     protected WinnerPanel winnerPanel = new WinnerPanel();
+
+    public WinnerPanel getWinnerPanel() {
+        return winnerPanel;
+    }
+
+    public void setWinnerPanel(WinnerPanel winnerPanel) {
+        this.winnerPanel = winnerPanel;
+    }
 
     // Constructeur qui initialise les panneaux et configure leur visibilité
     public StackPanel() {
@@ -69,11 +114,17 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
     // Passe au niveau suivant du jeu
     public void nextLevel() {
-        gamePanel = new GamePanel(actualLevel + 1); // Crée un panneau pour le niveau suivant
-        gamePanel.setStackPanel(this); // Lie le panneau de jeu au StackPanel
-        gamePanel.toolBar.setStackPanel(this); // Lie la barre d'outils du panneau de jeu
-        getChildren().clear();
-        getChildren().add(gamePanel); // Affiche le panneau du niveau suivant
+
+        try {
+
+            gamePanel = new GamePanel(actualLevel + 1); // Crée un panneau pour le niveau suivant
+            gamePanel.setStackPanel(this); // Lie le panneau de jeu au StackPanel
+            gamePanel.toolBar.setStackPanel(this); // Lie la barre d'outils du panneau de jeu
+            getChildren().clear();
+            getChildren().add(gamePanel); // Affiche le panneau du niveau suivant
+        } catch (Exception e) {
+            warn("Felicitation! Vous etes arrive au dernier niveau du jeu,vous ne pouver pas acceder a des niveaux plus superieurs");
+        }
     }
 
     // Redémarre le jeu en réinitialisant le panneau de jeu au niveau actuel
@@ -85,5 +136,12 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         getChildren().clear();
 
         getChildren().add(gamePanel);
+    }
+
+    public static void warn(String message) {
+        Alert alert = new Alert(AlertType.WARNING);
+        alert.setResizable(false);
+        alert.setContentText(message);
+
     }
 }

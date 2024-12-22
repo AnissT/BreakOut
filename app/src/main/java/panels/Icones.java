@@ -27,7 +27,7 @@ public class Icones extends BorderPane {
             Image image = new Image(Icones.class.getResourceAsStream(image_Path));
             ImageView imageView = new ImageView(image); // Crée un ImageView pour afficher l'image
             imageView.setFitHeight(height); // Définit la hauteur de l'image
-            imageView.setFitWidth(width);   // Définit la largeur de l'image
+            imageView.setFitWidth(width); // Définit la largeur de l'image
 
             // Ajoute l'ImageView au centre du BorderPane
             this.setCenter(imageView);
@@ -59,5 +59,6 @@ public class Icones extends BorderPane {
             glow.setLevel(0.2); // Augmenter la lueur à 0.2 lorsqu'on clique sur l'icône
             this.setEffect(glow); // Appliquer l'effet de lueur sur l'icône
         });
+
     }
 }

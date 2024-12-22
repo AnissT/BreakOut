@@ -26,7 +26,7 @@
 }
 
 
-#Start_the_game {
+#Start_the_game , #myownlevel {
     -fx-background-color: black;
     -fx-font-weight: bold;
     -fx-text-fill: white;
@@ -46,7 +46,7 @@
 }
 
 /*code pour le style du buton restart*/
-#Restart {
+#Restart, #return {
     -fx-text-fill: white;
     -fx-font-family: Verdana;
     -fx-font-weight: bold;

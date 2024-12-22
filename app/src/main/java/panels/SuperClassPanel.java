@@ -80,16 +80,5 @@ public class SuperClassPanel extends Pane {
         return event.getCode() == KeyCode.RIGHT || event.getCode() == KeyCode.LEFT;
     }
 
-    /**
-     * Setter pour changer l'image de fond du panneau.
-     * 
-     * @param background L'image de fond à définir.
-     */
-    public void setBackground(Image background) {
-        this.background = background; // Met à jour l'image de fond
-    }
-
-    public Image getBackgroundImage() {
-        return background;
-    }
+   
 }

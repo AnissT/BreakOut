@@ -66,5 +66,5 @@ tasks.jar {
 application {
     // Define the main class for the application.
     //mainClass = 'GameScene'
-    mainClass = 'Level.LevelEditor'
+    mainClass = 'Main.GameScene'
 }
