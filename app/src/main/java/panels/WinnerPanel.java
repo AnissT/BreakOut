@@ -1,6 +1,7 @@
 package panels;
 
 import javafx.animation.RotateTransition;
+import javafx.event.Event;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
@@ -9,21 +10,17 @@ import javafx.util.Duration;
 
 public class WinnerPanel extends SuperClassPanel {
 
-    private int score;  // Variable pour stocker le score
-
-    // Constructeur de la classe WinnerPanel, qui prend un score en paramètre
-    public WinnerPanel(int score) {
+    // Constructeur de la classe WinnerPanel
+    public WinnerPanel() {
         // Appel du constructeur parent de SuperClassPanel avec une image et un titre
         super(new Image(WinnerPanel.class.getResourceAsStream("/graphics/WinnerImage.png")), "WinnerPanel");
-
-        this.score = score;  // Initialiser le score
 
         // Création du texte "You win" et attribution d'un identifiant CSS
         Text text = new Text("You win");
         text.setId("YouWin");
 
         // Création du texte "Score:" et attribution d'un identifiant CSS
-        Text text1 = new Text("Score: " + score);  // Afficher le score ici
+        Text text1 = new Text("Score:");
         text1.setId("Score");
 
         // Création d'une animation de rotation pour le texte "You win"
@@ -70,5 +67,6 @@ public class WinnerPanel extends SuperClassPanel {
         // Positionner le texte "Score:"
         text1.setLayoutX(300);
         text1.setLayoutY(250);
+
     }
 }
