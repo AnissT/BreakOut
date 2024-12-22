@@ -11,6 +11,8 @@ import CollisionHandler.SoundLauncher;
 import Level.LevelData;
 import Sprite.Ball;
 import Sprite.Bonus;
+import Sprite.Tir;
+import Sprite.Laser;
 import Sprite.Bonus.TYPE_BONUS;
 import Sprite.Brick;
 import Sprite.Paddle;
@@ -39,6 +41,12 @@ public class GamePanel extends SuperClassPanel {
   // Liste des bonus actifs dans le jeu
   private List<Bonus> bonus;
 
+  // Liste des Tirs actifs dans le jeu
+  private List<Tir> tirs;
+
+  // Liste des Lasers actifs dans le jeu
+  private List<Laser> lasers;
+
   // Méthode pour ajouter un bonus à la liste des bonus actifs
   public void addBonus(Bonus b) {
     bonus.add(b);
@@ -48,9 +56,6 @@ public class GamePanel extends SuperClassPanel {
   public void removeBonus(Bonus b) {
     bonus.remove(b);
   }
-
-  // Liste utilisée pour stocker les types de bonus, à retirer
-  private List<TYPE_BONUS> stockageBonus;
 
   // Tableau de briques qui représente la grille de briques
   private boolean islocked;
@@ -145,9 +150,8 @@ public class GamePanel extends SuperClassPanel {
 
     // Initialisation de la liste contenant les bonus actifs
     bonus = new ArrayList<>();
-
-    // Initialisation de la liste contenant les bonus stockés
-    stockageBonus = new LinkedList<>();
+	tirs = new ArrayList<>();
+	lasers = new ArrayList<>();
 
     // Définition des dimensions du canvas
     this.canvas.setWidth(WIDTH);
@@ -216,6 +220,28 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
+  // Dessine les Laser sur le canvas
+  void drawLaser() {
+    for (Laser l : lasers) {
+		l.draw(gc);
+    }
+  }
+
+  // Dessine les Tir sur le canvas
+  void drawTir() {
+    for (Tir t : tirs) {
+      t.draw(gc);
+    }
+  }
+
+  // Déplace les Tir sur le canvas
+  void moveTir() {
+    for (Tir t : tirs) {
+      t.move();
+	  System.out.println(t.getY());
+    }
+  }
+
   // Active un bonus en fonction de son type
   public void activateBonus(TYPE_BONUS type) {
     switch (type) {
@@ -232,7 +258,7 @@ public class GamePanel extends SuperClassPanel {
         paddle.decreaseWidth();
         break;
       case THREE_BALL:
-        launchBallsFromPaddle(); // Ajoute deux nouvelles balles à la liste de balles
+      	launchBallsFromPaddle(); // Ajoute deux nouvelles balles à la liste de balles
         break;
       case FAST_BALL:
         ball.setXVelocity(ball.getXVelocity() * 1.5);
@@ -247,6 +273,18 @@ public class GamePanel extends SuperClassPanel {
       case ONE_UP:
         // Attente de l'implémentation
         break;
+
+	  case TIR:
+		paddle.setState(State.FIREBALL);
+		Tir t = new Tir(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 60, 100);
+		tirs.add(t);
+		break;
+
+	  case LASER:
+		paddle.setState(State.FIREBALL);
+		Laser l = new Laser(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 60, this);
+		lasers.add(l);
+		break;
       case FIRE_BALL:
         // Attente de l'implémentation ou à décider
         break;
@@ -265,22 +303,6 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
-  // Utilise le premier bonus stocké dans la liste des bonus
-  public void useStockageBonus() {
-    if (!stockageBonus.isEmpty()) {
-      TYPE_BONUS type = stockageBonus.remove(0);
-      activateBonus(type);
-    }
-  }
-
-  // Gère les entrées clavier
-  public void use() {
-    this.setOnKeyPressed(event -> {
-      if (event.getCode() == KeyCode.SPACE) {
-        useStockageBonus();
-      }
-    });
-  }
 
   // Dessine toutes les briques dans la grille de briques
   public void fillBrick() {
@@ -375,6 +397,51 @@ public class GamePanel extends SuperClassPanel {
       if (rm) {
         it.remove();
       }
+    }
+
+	Iterator<Tir> it2 = tirs.iterator();
+	boolean rm;
+	while (it2.hasNext()) {
+		rm = false;
+		Tir t = it2.next();
+		for (Brick brick: bricks){
+			rm = rm || CollisionHandler.HandleTirBrickCollision(t, brick);
+		}
+		if (rm || t.isDestroy()){
+		  it2.remove();
+		}
+	}
+
+	if (tirs.size() > 0){
+		moveTir();
+		drawTir();
+	}
+	
+	
+	Iterator<Laser> it3 = lasers.iterator();
+	while (it3.hasNext()) {
+		Laser l = it3.next();
+		List<Brick> brickToDestroy = l.getBricksToDestroy();
+		for (Brick brick: brickToDestroy){
+			if (!brick.isBroken()){
+				brick.setHealth(brick.getHealth() - 1);
+				if (brick.getHealth() == 0) {
+					brick.destroy();
+				}
+			}
+		}
+		if (l.isDestroy()){
+			it3.remove();
+		}
+	}
+
+	if (lasers.size() > 0){
+		drawLaser();
+	}
+
+    for (Brick brick : bricks) {
+      if (!brick.isBroken())
+        CollisionHandler.HandleBallBrickCollision(ball, brick, this);
     }
     // Vérifie si le joueur a perdu
     if (isLosing()) {

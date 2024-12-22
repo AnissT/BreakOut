@@ -10,6 +10,7 @@ import Sprite.Bonus;
 import Sprite.Brick;
 import Sprite.Paddle;
 import Sprite.Sprite;
+import Sprite.Tir;
 import javafx.geometry.Rectangle2D;
 import panels.GamePanel;
 
@@ -213,5 +214,16 @@ public class CollisionHandler {
             return true;
         }
         return false;
+    }
+
+	public static boolean HandleTirBrickCollision(Tir tir, Brick brick) {
+		if (checkCollision(tir, brick) && !tir.isDestroy() && !brick.isBroken()) {
+            brick.setHealth(brick.getHealth() - 1);
+            if (brick.getHealth() == 0) {
+                brick.destroy();
+            }
+			return true;
+		}
+		return false;
     }
 }
