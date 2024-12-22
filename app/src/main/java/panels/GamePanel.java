@@ -114,6 +114,27 @@ public class GamePanel extends SuperClassPanel {
     return toolBar;
   }
 
+  // Variable qui compte le score
+  private int score; 
+
+// Méthode pour ajouter des points au score
+public void addScore(int points) {
+    score += points;
+    updateScoreDisplay(); // Mets à jour l'affichage en temps réel
+}
+
+// Getter pour le score
+public int getScore() {
+    return score;
+}
+
+private void updateScoreDisplay() {
+  if (toolBar != null) { // Vérifie que la barre d'outils est définie
+      toolBar.updateScoreDisplay(score); // Mets à jour le score affiché
+  }
+}
+
+
   // Constructeur vide de la classe GamePanel, spécialement pour les classes test
   public GamePanel() {
     // Appel au constructeur de la superclasse avec une image vide (ou une image par défaut) et un ID
@@ -247,31 +268,41 @@ public class GamePanel extends SuperClassPanel {
     switch (type) {
       case FAST_PADDLE:
         paddle.increaseMaxVelocity();
+        addScore(10);
         break;
       case SLOW_PADDLE:
         paddle.decreaseMaxVelocity();
+        addScore(5);
         break;
       case INCREASE_WIDTH_PADDLE:
         paddle.increaseWidth();
+        addScore(15);
         break;
       case DECREASE_WIDTH_PADDLE:
         paddle.decreaseWidth();
+        addScore(-10);
         break;
       case THREE_BALL:
-      	launchBallsFromPaddle(); // Ajoute deux nouvelles balles à la liste de balles
+        launchBallsFromPaddle(); // Ajoute deux nouvelles balles à la liste de balles
+        addScore(20);
+
+
         break;
       case FAST_BALL:
         ball.setXVelocity(ball.getXVelocity() * 1.5);
         ball.setYVelocity(ball.getYVelocity() * 1.5);
         paddle.setState(State.FAST);
+        addScore(10);
         break;
       case SLOW_BALL:
         ball.setXVelocity(ball.getXVelocity() * 0.75);
         ball.setYVelocity(ball.getYVelocity() * 0.75);
         paddle.setState(State.SLOW);
+        addScore(-5);
         break;
       case ONE_UP:
         // Attente de l'implémentation
+        addScore(30);
         break;
 
 	  case TIR:
@@ -287,15 +318,19 @@ public class GamePanel extends SuperClassPanel {
 		break;
       case FIRE_BALL:
         // Attente de l'implémentation ou à décider
+        addScore(25);
         break;
       case POINTS_50:
         // Attente de l'implémentation ou à décider
+        addScore(50);
         break;
       case POINTS_100:
         // Attente de l'implémentation ou à décider
+        addScore(100);
         break;
       case POINTS_500:
         // Attente de l'implémentation ou à décider
+        addScore(500);
         break;
 
       default:
