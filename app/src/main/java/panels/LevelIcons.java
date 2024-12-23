@@ -1,5 +1,7 @@
 package panels;
 
+import Level.LevelData;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 public class LevelIcons extends Icones {
@@ -8,7 +10,8 @@ public class LevelIcons extends Icones {
 
     // Constructeur de la classe LevelIcons
     public LevelIcons(int x, int y, int width, int height, String path, int level) {
-        // Appel du constructeur de la classe parente Icones pour initialiser l'image et la position
+        // Appel du constructeur de la classe parente Icones pour initialiser l'image et
+        // la position
         super(x, y, height, width, path);
 
         // Ajout d'une classe CSS spécifique pour personnaliser l'icône de niveau

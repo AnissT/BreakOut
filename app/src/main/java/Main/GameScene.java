@@ -1,5 +1,6 @@
 package Main;
 
+import Level.LevelEditor;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -18,9 +19,18 @@ public class GameScene extends Application {
         primaryStage.setTitle("Casse-briques");
         primaryStage.centerOnScreen();
         primaryStage.setResizable(false);
-
         primaryStage.show();
 
+    }
+
+    public static void launchLevelEditor() {
+        try {
+            LevelEditor levelEditor = new LevelEditor();
+            Stage LevelEditorStage = new Stage();
+            levelEditor.start(LevelEditorStage);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public static void main(String[] args) {

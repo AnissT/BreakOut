@@ -3,12 +3,14 @@ package CollisionHandler;
 import java.awt.geom.Ellipse2D;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import Sprite.Ball;
 import Sprite.Bonus;
 import Sprite.Brick;
 import Sprite.Paddle;
 import Sprite.Sprite;
+import Sprite.Tir;
 import javafx.geometry.Rectangle2D;
 import panels.GamePanel;
 
@@ -127,10 +129,17 @@ public class CollisionHandler {
      */
     public static void HandleBallBrickCollision(Ball ball, Brick brick, GamePanel gamePanel) {
         if (checkCollision(ball, brick)) {
+
+            SoundLauncher.play(SoundLauncher.class.getResource("/audio/bb-ball.wav").toString());
             brick.setHealth(brick.getHealth() - 1);
+
             if (brick.getHealth() == 0) {
                 brick.destroy();
+                gamePanel.getbricks().remove(brick);
             }
+            Random random = new Random();
+
+            brick.setImage(brick.getImagePaths()[random.nextInt(100) % brick.getImagePaths().length]);
             if (areRectanglesAdjacentVertical(ball, brick) && areRectanglesAdjacentHorizontal(ball, brick)) {
                 ball.setXVelocity(-ball.getXVelocity());
                 ball.setYVelocity(-ball.getYVelocity());
@@ -160,7 +169,6 @@ public class CollisionHandler {
      */
     public static void HandleBallPaddleCollision(Ball ball, Paddle paddle) {
         if (checkCollision(ball, paddle)) {
-
             double ballCenterX = ball.getX() + ball.getDiameter() / 2;
             double paddleX = paddle.getX();
             double paddleWidth = paddle.getWidth();
@@ -174,6 +182,7 @@ public class CollisionHandler {
                     -Math.sqrt(maxVelocityChange * maxVelocityChange - ball.getXVelocity() * ball.getXVelocity()));
 
         }
+
     }
 
     /**
@@ -198,10 +207,23 @@ public class CollisionHandler {
 
     public static boolean HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
         if (checkCollision(bonus, paddle) && !bonus.isDestroy()) {
+            SoundLauncher.play(SoundLauncher.class.getResource("/audio/bb-bonus.wav").toString());
+
             bonus.destroy();
             gamepanel.activateBonus(bonus.getType());
             return true;
         }
         return false;
+    }
+
+	public static boolean HandleTirBrickCollision(Tir tir, Brick brick) {
+		if (checkCollision(tir, brick) && !tir.isDestroy() && !brick.isBroken()) {
+            brick.setHealth(brick.getHealth() - 1);
+            if (brick.getHealth() == 0) {
+                brick.destroy();
+            }
+			return true;
+		}
+		return false;
     }
 }

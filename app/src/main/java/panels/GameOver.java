@@ -12,7 +12,8 @@ public class GameOver extends SuperClassPanel {
 
     // Constructeur de la classe GameOver
     public GameOver() {
-        // Appelle le constructeur de la superclasse avec une image de fond (null ici car pas d'image définie)
+        // Appelle le constructeur de la superclasse avec une image de fond (null ici
+        // car pas d'image définie)
         super(null, "GameOver");
 
         // Création d'un texte pour afficher "Game Over"
@@ -20,7 +21,7 @@ public class GameOver extends SuperClassPanel {
         label.setId("GameOver"); // Attribue un identifiant au texte pour l'utilisation dans les fichiers CSS
 
         // Création d'une animation de rotation pour le texte
-        RotateTransition rotate = new RotateTransition(Duration.seconds(3), label);
+        RotateTransition rotate = new RotateTransition(Duration.seconds(1), label);
         rotate.setByAngle(360); // Effectue une rotation de 360 degrés
         rotate.play(); // Démarre l'animation de rotation sur le texte "Game Over"
 
@@ -40,7 +41,8 @@ public class GameOver extends SuperClassPanel {
         // Action à effectuer lorsqu'on clique sur le bouton "Retour à l'accueil"
         returntowelcomButton.setOnAction(event -> {
             returntowelcomButton.requestFocus(); // Met le focus sur le bouton "Retour à l'accueil"
-            // Appelle la méthode changeWinnerOrLoserToWelcome() pour revenir à l'écran d'accueil
+            // Appelle la méthode changeWinnerOrLoserToWelcome() pour revenir à l'écran
+            // d'accueil
             this.getStackPanel().changeWinnerOrLoserToWelcome();
         });
 
@@ -61,4 +63,5 @@ public class GameOver extends SuperClassPanel {
         // Ajoute le texte "Game Over" et l'HBox des boutons au panneau
         getChildren().addAll(label, hbox);
     }
+
 }

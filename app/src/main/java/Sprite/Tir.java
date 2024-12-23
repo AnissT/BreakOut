@@ -10,10 +10,10 @@ public class Tir extends Sprite {
     private boolean isDestroy;
 
     // Vertical velocity of the projectile (moves upwards)
-    private double yVelocity = 20;
+    private double yVelocity = 6;
 
     // Path to the default image for the projectile
-    private String pathTir = "graphics/TirBeam.png";
+    private String pathTir = "/graphics/TirBeam.png";
 
     // Constructor to initialize the projectile with a given image
     public Tir(Image image, double x, double y, double width, double height) {
@@ -29,7 +29,11 @@ public class Tir extends Sprite {
 
     // Method to move the projectile upwards
     public void move() {
-        y += yVelocity; // Increase the y-coordinate by the velocity to simulate upward motion
+        y -= yVelocity; // Decrease the y-coordinate by the velocity to simulate upward motion
+    }
+
+	public boolean isDestroy() {
+        return isDestroy;
     }
 
     // Override the draw method to render the projectile on the canvas if not destroyed
@@ -44,5 +48,9 @@ public class Tir extends Sprite {
     @Override
     public void destroy() {
         this.isDestroy = true;
+    }
+
+    public double getYVelocity(){
+        return yVelocity; 
     }
 }

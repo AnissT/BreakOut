@@ -10,11 +10,10 @@ public class PowerUpBrick extends Brick {
 
     private final String imagePath = "/graphics/RedBriques.png";
 
-    public int health = 1;
-
     public PowerUpBrick(double x, double y, double width, double height) {
         super(null, x, y, width, height);
-        super.setImage(this.imagePath);
+        
+        this.health = 3;
 
     }
 
@@ -23,6 +22,13 @@ public class PowerUpBrick extends Brick {
      */
     public PowerUpBrick(Image image, double x, double y, double width, double height) {
         super(image, x, y, width, height);
+        this.health = 3;
+    }
+
+    public PowerUpBrick(double x, double y, double width, double height, TYPE_BONUS typeBonus) {
+        super(null, x, y, width, height, typeBonus);
+    
+        this.health = 3;
     }
 
     @Override

@@ -2,7 +2,10 @@ package Panels;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
+import java.security.PublicKey;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -49,7 +52,6 @@ public class GamePanelTest {
 
     public void testConstructorInitializesWidthAndHeight() {
         Platform.runLater(() -> {
-
             assertEquals(960, gamePanel.getWidth(), 5);
             assertEquals(500, gamePanel.getHeight(), 5);
         });
@@ -78,6 +80,21 @@ public class GamePanelTest {
             assertEquals(500, gamePanel.getCanvas().getHeight(), 5);
             assertEquals(1000, gamePanel.getCanvas().getWidth(), 5);
         });
-
     }
+
+    @Test
+    public void ballTest() {
+        Platform.runLater(() -> {
+            assertNotNull(gamePanel.getBall());
+            assertTrue("la balle est mal positionne dans la barre d'outil", gamePanel.getBall()
+                    .getX() == (gamePanel.getPaddle().getX() + gamePanel.getPaddle().getWidth()) / 2);
+            assertTrue("la balle est mal positionne dans la barre d'outil",
+                    gamePanel.getBall().getY() == (gamePanel.getPaddle().getY() - 20));
+            assertTrue("la balle est mal dimensionnee dans le gamepanel", gamePanel.getBall().getDiameter() == 20);
+            assertTrue(gamePanel.getBall().getXVelocity() == 3);
+            assertTrue(gamePanel.getBall().getYVelocity() == 5);
+
+        });
+    }
+
 }
