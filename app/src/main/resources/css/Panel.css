@@ -78,7 +78,7 @@
     -fx-font-size: 50;
 }
 
-#NextLevel {
+#NextLevel,#Retour {
     -fx-text-fill: white;
     -fx-font-family: Verdana;
     -fx-font-weight: bold;
