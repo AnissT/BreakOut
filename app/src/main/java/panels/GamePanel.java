@@ -103,10 +103,6 @@ public class GamePanel extends SuperClassPanel {
     this.bricks = bricks;
   }
 
-  public ArrayList<Brick> getBricks() {
-    return bricks;
-  }
-
   // Barre d'outils de jeu
   protected GamePanelToolBar toolBar;
 
@@ -115,29 +111,29 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Variable qui compte le score
-  private int score; 
+  private int score;
 
-// Méthode pour ajouter des points au score
-public void addScore(int points) {
+  // Méthode pour ajouter des points au score
+  public void addScore(int points) {
     score += points;
     updateScoreDisplay(); // Mets à jour l'affichage en temps réel
-}
-
-// Getter pour le score
-public int getScore() {
-    return score;
-}
-
-private void updateScoreDisplay() {
-  if (toolBar != null) { // Vérifie que la barre d'outils est définie
-      toolBar.updateScoreDisplay(score); // Mets à jour le score affiché
   }
-}
 
+  // Getter pour le score
+  public int getScore() {
+    return score;
+  }
+
+  private void updateScoreDisplay() {
+    if (toolBar != null) { // Vérifie que la barre d'outils est définie
+      toolBar.updateScoreDisplay(score); // Mets à jour le score affiché
+    }
+  }
 
   // Constructeur vide de la classe GamePanel, spécialement pour les classes test
   public GamePanel() {
-    // Appel au constructeur de la superclasse avec une image vide (ou une image par défaut) et un ID
+    // Appel au constructeur de la superclasse avec une image vide (ou une image par
+    // défaut) et un ID
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
 
     // Initialisation des variables
@@ -148,15 +144,13 @@ private void updateScoreDisplay() {
 
     random = new Random();
     bonus = new ArrayList<>();
-	tirs = new ArrayList<>();
-	lasers = new ArrayList<>();
+    tirs = new ArrayList<>();
+    lasers = new ArrayList<>();
     this.canvas.setWidth(WIDTH);
     this.canvas.setHeight(HEIGHT);
     canvas.setLayoutX(0);
     canvas.setLayoutY(toolBar.HEIGHT);
   }
-
-
 
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
@@ -172,8 +166,8 @@ private void updateScoreDisplay() {
 
     // Initialisation de la liste contenant les bonus actifs
     bonus = new ArrayList<>();
-	tirs = new ArrayList<>();
-	lasers = new ArrayList<>();
+    tirs = new ArrayList<>();
+    lasers = new ArrayList<>();
 
     // Définition des dimensions du canvas
     this.canvas.setWidth(WIDTH);
@@ -245,7 +239,7 @@ private void updateScoreDisplay() {
   // Dessine les Laser sur le canvas
   void drawLaser() {
     for (Laser l : lasers) {
-		l.draw(gc);
+      l.draw(gc);
     }
   }
 
@@ -260,7 +254,7 @@ private void updateScoreDisplay() {
   void moveTir() {
     for (Tir t : tirs) {
       t.move();
-	  System.out.println(t.getY());
+      System.out.println(t.getY());
     }
   }
 
@@ -287,7 +281,6 @@ private void updateScoreDisplay() {
         launchBallsFromPaddle(); // Ajoute deux nouvelles balles à la liste de balles
         addScore(20);
 
-
         break;
       case FAST_BALL:
         ball.setXVelocity(ball.getXVelocity() * 1.5);
@@ -306,17 +299,17 @@ private void updateScoreDisplay() {
         addScore(30);
         break;
 
-	  case TIR:
-		paddle.setState(State.FIREBALL);
-		Tir t = new Tir(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 60, 100);
-		tirs.add(t);
-		break;
+      case TIR:
+        paddle.setState(State.FIREBALL);
+        Tir t = new Tir(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 60, 100);
+        tirs.add(t);
+        break;
 
-	  case LASER:
-		paddle.setState(State.FIREBALL);
-		Laser l = new Laser(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 78, this);
-		lasers.add(l);
-		break;
+      case LASER:
+        paddle.setState(State.FIREBALL);
+        Laser l = new Laser(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 78, this);
+        lasers.add(l);
+        break;
       case FIRE_BALL:
         // Attente de l'implémentation ou à décider
         addScore(25);
@@ -338,7 +331,6 @@ private void updateScoreDisplay() {
         break;
     }
   }
-
 
   // Dessine toutes les briques dans la grille de briques
   public void fillBrick() {
@@ -435,45 +427,44 @@ private void updateScoreDisplay() {
       }
     }
 
-	Iterator<Tir> it2 = tirs.iterator();
-	boolean rm;
-	while (it2.hasNext()) {
-		rm = false;
-		Tir t = it2.next();
-		for (Brick brick: bricks){
-			rm = rm || CollisionHandler.HandleTirBrickCollision(t, brick);
-		}
-		if (rm || t.isDestroy()){
-		  it2.remove();
-		}
-	}
+    Iterator<Tir> it2 = tirs.iterator();
+    boolean rm;
+    while (it2.hasNext()) {
+      rm = false;
+      Tir t = it2.next();
+      for (Brick brick : bricks) {
+        rm = rm || CollisionHandler.HandleTirBrickCollision(t, brick);
+      }
+      if (rm || t.isDestroy()) {
+        it2.remove();
+      }
+    }
 
-	if (tirs.size() > 0){
-		moveTir();
-		drawTir();
-	}
-	
-	
-	Iterator<Laser> it3 = lasers.iterator();
-	while (it3.hasNext()) {
-		Laser l = it3.next();
-		List<Brick> brickToDestroy = l.getBricksToDestroy();
-		for (Brick brick: brickToDestroy){
-			if (!brick.isBroken()){
-				brick.setHealth(brick.getHealth() - 1);
-				if (brick.getHealth() == 0) {
-					brick.destroy();
-				}
-			}
-		}
-		if (l.isDestroy()){
-			it3.remove();
-		}
-	}
+    if (tirs.size() > 0) {
+      moveTir();
+      drawTir();
+    }
 
-	if (lasers.size() > 0){
-		drawLaser();
-	}
+    Iterator<Laser> it3 = lasers.iterator();
+    while (it3.hasNext()) {
+      Laser l = it3.next();
+      List<Brick> brickToDestroy = l.getBricksToDestroy();
+      for (Brick brick : brickToDestroy) {
+        if (!brick.isBroken()) {
+          brick.setHealth(brick.getHealth() - 1);
+          if (brick.getHealth() == 0) {
+            brick.destroy();
+          }
+        }
+      }
+      if (l.isDestroy()) {
+        it3.remove();
+      }
+    }
+
+    if (lasers.size() > 0) {
+      drawLaser();
+    }
 
     for (Brick brick : bricks) {
       if (!brick.isBroken())
