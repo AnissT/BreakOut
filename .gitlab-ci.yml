@@ -5,7 +5,7 @@ stages:
   - test
 
 variables:
-  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dhttp.proxyHost=193.254.199.96 -Dhttp.proxyPort=3128 -Dhttps.proxyHost=194.254.199.96 -Dhttps.proxyPort=3128"
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
 
 before_script:
