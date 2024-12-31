@@ -259,7 +259,8 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Active un bonus en fonction de son type
-  public void activateBonus(TYPE_BONUS type) {
+  public void activateBonus(Bonus b) {
+	TYPE_BONUS type = b.getType();
     switch (type) {
       case FAST_PADDLE:
         paddle.increaseMaxVelocity();
@@ -283,14 +284,18 @@ public class GamePanel extends SuperClassPanel {
 
         break;
       case FAST_BALL:
-        ball.setXVelocity(ball.getXVelocity() * 1.5);
-        ball.setYVelocity(ball.getYVelocity() * 1.5);
+	  	for (Ball ball : balls){
+		  ball.setXVelocity(ball.getXVelocity() * 1.25);
+		  ball.setYVelocity(ball.getYVelocity() * 1.25);
+		}
         paddle.setState(State.FAST);
         addScore(10);
         break;
       case SLOW_BALL:
-        ball.setXVelocity(ball.getXVelocity() * 0.75);
-        ball.setYVelocity(ball.getYVelocity() * 0.75);
+		for (Ball ball : balls){
+		  ball.setXVelocity(ball.getXVelocity() * 0.75);
+	      ball.setYVelocity(ball.getYVelocity() * 0.75);
+	  	}
         paddle.setState(State.SLOW);
         addScore(-5);
         break;
@@ -301,13 +306,13 @@ public class GamePanel extends SuperClassPanel {
 
       case TIR:
         paddle.setState(State.FIREBALL);
-        Tir t = new Tir(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 60, 100);
+        Tir t = new Tir(b.getX(), paddle.getY(), 60, 100);
         tirs.add(t);
         break;
 
       case LASER:
         paddle.setState(State.FIREBALL);
-        Laser l = new Laser(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 78, this);
+        Laser l = new Laser(b.getX(), paddle.getY(), 60, this);
         lasers.add(l);
         break;
       case FIRE_BALL:
@@ -315,18 +320,14 @@ public class GamePanel extends SuperClassPanel {
         addScore(25);
         break;
       case POINTS_50:
-        // Attente de l'implémentation ou à décider
         addScore(50);
         break;
       case POINTS_100:
-        // Attente de l'implémentation ou à décider
         addScore(100);
         break;
       case POINTS_500:
-        // Attente de l'implémentation ou à décider
         addScore(500);
         break;
-
       default:
         break;
     }
@@ -409,10 +410,7 @@ public class GamePanel extends SuperClassPanel {
       // Supprimer les balles qui sortent des limites
       removeOffScreenBalls();
     }
-    if (bonus.size() != 0) {
-      moveBonus();
-      drawBonus();
-    }
+
     if (bonus.size() != 0) {
       moveBonus();
       drawBonus();
@@ -422,7 +420,7 @@ public class GamePanel extends SuperClassPanel {
     while (it.hasNext()) {
       Bonus b = it.next();
       boolean rm = CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
-      if (rm) {
+      if (rm || b.getY() > this.getHeight()) {
         it.remove();
       }
     }
@@ -435,7 +433,7 @@ public class GamePanel extends SuperClassPanel {
       for (Brick brick : bricks) {
         rm = rm || CollisionHandler.HandleTirBrickCollision(t, brick);
       }
-      if (rm || t.isDestroy()) {
+      if (rm || t.isDestroy() || t.getY() < 0) {
         it2.remove();
       }
     }
@@ -466,10 +464,7 @@ public class GamePanel extends SuperClassPanel {
       drawLaser();
     }
 
-    for (Brick brick : bricks) {
-      if (!brick.isBroken())
-        CollisionHandler.HandleBallBrickCollision(ball, brick, this);
-    }
+
     // Vérifie si le joueur a perdu
     if (isLosing()) {
       SoundLauncher.play(GamePanel.class.getResource("/audio/bb-gameover.wav").toString());

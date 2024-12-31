@@ -87,7 +87,7 @@ public class Bonus extends Sprite {
             return TYPE_BONUS.POINTS_100;
         else if (score <= 60)
             return TYPE_BONUS.POINTS_500;
-		else if (score <= 65)
+		else if (score <= 100)
             return TYPE_BONUS.LASER;
 		else if (score <= 70)
             return TYPE_BONUS.TIR;

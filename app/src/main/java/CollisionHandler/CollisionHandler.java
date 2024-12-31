@@ -208,9 +208,8 @@ public class CollisionHandler {
     public static boolean HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
         if (checkCollision(bonus, paddle) && !bonus.isDestroy()) {
             SoundLauncher.play(SoundLauncher.class.getResource("/audio/bb-bonus.wav").toString());
-
+			gamepanel.activateBonus(bonus);
             bonus.destroy();
-            gamepanel.activateBonus(bonus.getType());
             return true;
         }
         return false;
