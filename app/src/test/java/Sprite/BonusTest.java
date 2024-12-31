@@ -26,7 +26,7 @@ public class BonusTest {
     public void moveTest(){
         double old_y = bonus.y;
         bonus.move();
-        assertEquals(bonus.y, old_y, delta);
+        assertEquals(bonus.y, old_y + bonus.getVelocity(), delta);
     }
 
     @Test

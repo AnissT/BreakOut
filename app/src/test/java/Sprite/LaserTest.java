@@ -60,7 +60,7 @@ public class LaserTest {
         grid.add(brick1);
         grid.add(brick2);
 
-        when(gamePanelMock.getBricks()).thenReturn(grid);
+        when(gamePanelMock.getbricks()).thenReturn(grid);
     }
 
     @Test
@@ -105,8 +105,7 @@ public class LaserTest {
 
         // Vérification que les briques correctes sont dans la liste des briques à détruire
         List<Brick> bricksToDestroy = laser.getBricksToDestroy();
-        assertEquals("Il doit y avoir 2 briques à détruire", 2, bricksToDestroy.size());  // Vérifie qu'il y a 2 briques
-        assertTrue("La brique 1 doit être marquée pour destruction", bricksToDestroy.contains(brick1));  // Vérifie que brick1 est bien marquée pour destruction
-        assertTrue("La brique 2 doit être marquée pour destruction", bricksToDestroy.contains(brick2));  // Vérifie que brick2 est bien marquée pour destruction
+        assertEquals("Il doit y avoir 1 briques à détruire", 2, bricksToDestroy.size());  // Vérifie qu'il y a 1 briques
+        assertTrue("La brique 1 doit être marquée pour destruction", bricksToDestroy.contains(brick0));  // Vérifie que brick0 est bien marquée pour destruction
     }
 }

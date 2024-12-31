@@ -95,6 +95,9 @@ public class Bonus extends Sprite {
             return null;
     }
     
+	public double getVelocity(){
+		return yVelocity;
+	}
 
     // Method to set the image of the bonus based on its type
     public void setImage() {
