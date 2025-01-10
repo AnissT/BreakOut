@@ -211,9 +211,10 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Constructeur de la classe GamePanel
-  public GamePanel(String level) {
+  public GamePanel(String levelPath) {
     // Appelle le constructeur de la superclasse avec une image de fond
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+    this.level = 8888;
 
     toolBar = new GamePanelToolBar();
     toolBar.gamePanel = this;
@@ -257,7 +258,7 @@ public class GamePanel extends SuperClassPanel {
     // Remplissage de la grille de briques
 
     LevelData data = new LevelData(bricks);
-    data.loadLevel("levels/" + level + ".json");
+    data.loadLevel(levelPath);
     for (Brick brick : bricks) {
       System.out.println(brick.getHealth());
     }
