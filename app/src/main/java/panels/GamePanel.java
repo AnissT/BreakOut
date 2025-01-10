@@ -214,7 +214,7 @@ public class GamePanel extends SuperClassPanel {
   public GamePanel(String levelPath) {
     // Appelle le constructeur de la superclasse avec une image de fond
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
-    this.level = 8888;
+    this.level = 0;
 
     toolBar = new GamePanelToolBar();
     toolBar.gamePanel = this;
