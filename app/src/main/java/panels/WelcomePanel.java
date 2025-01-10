@@ -78,7 +78,7 @@ public class WelcomePanel extends SuperClassPanel {
 
         // Création des boutons pour démarrer le jeu et générer un niveau personnalisé
         Button btn = new Button("Start the game"); // Bouton pour démarrer le jeu
-        Button myownlevel = new Button("Generer mon level"); // Bouton pour générer un niveau personnalisé
+        Button myownlevel = new Button("Create my level"); // Bouton pour générer un niveau personnalisé
         HBox hBox = new HBox(100, btn, myownlevel); // Boîte horizontale pour contenir les boutons
         btn.setId("Start_the_game"); // Identifiant CSS pour le bouton de démarrage
         myownlevel.setId("myownlevel"); // Identifiant CSS pour le bouton de génération de niveau

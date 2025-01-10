@@ -210,6 +210,63 @@ public class GamePanel extends SuperClassPanel {
 
   }
 
+  // Constructeur de la classe GamePanel
+  public GamePanel(String level) {
+    // Appelle le constructeur de la superclasse avec une image de fond
+    super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+
+    toolBar = new GamePanelToolBar();
+    toolBar.gamePanel = this;
+    getChildren().add(toolBar);
+
+    random = new Random();
+
+    // Initialisation de la liste contenant les bonus actifs
+    bonus = new ArrayList<>();
+    tirs = new ArrayList<>();
+    lasers = new ArrayList<>();
+
+    // Définition des dimensions du canvas
+    this.canvas.setWidth(WIDTH);
+    this.canvas.setHeight(HEIGHT);
+    canvas.setLayoutX(0);
+    canvas.setLayoutY(toolBar.HEIGHT);
+
+    // Initialisation de la raquette
+    try {
+      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
+          450 - toolBar.HEIGHT, 100, 20,
+          this);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    // Initialisation de la balle
+    try {
+      ball = new Ball(paddle.getX() + paddle.getWidth() / 2, paddle.getY() - 20, 20, 3, 5, this,
+          new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+      ball = new Ball(450, 200, 20, 0, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    // Liste de balles (ajoute la première balle)
+    balls = new ArrayList<>();
+    balls.add(ball);
+
+    // Remplissage de la grille de briques
+
+    LevelData data = new LevelData(bricks);
+    data.loadLevel("levels/" + level + ".json");
+    for (Brick brick : bricks) {
+      System.out.println(brick.getHealth());
+    }
+
+    // Mise à jour du panneau et démarrage de l'animation
+    updatePane();
+
+  }
+
   // Dessine un sprite donné sur le canvas
   public void drawSprite(Sprite sprite) {
     sprite.draw(gc);
@@ -260,7 +317,7 @@ public class GamePanel extends SuperClassPanel {
 
   // Active un bonus en fonction de son type
   public void activateBonus(Bonus b) {
-	TYPE_BONUS type = b.getType();
+    TYPE_BONUS type = b.getType();
     switch (type) {
       case FAST_PADDLE:
         paddle.increaseMaxVelocity();
@@ -284,18 +341,18 @@ public class GamePanel extends SuperClassPanel {
 
         break;
       case FAST_BALL:
-	  	for (Ball ball : balls){
-		  ball.setXVelocity(ball.getXVelocity() * 1.25);
-		  ball.setYVelocity(ball.getYVelocity() * 1.25);
-		}
+        for (Ball ball : balls) {
+          ball.setXVelocity(ball.getXVelocity() * 1.25);
+          ball.setYVelocity(ball.getYVelocity() * 1.25);
+        }
         paddle.setState(State.FAST);
         addScore(10);
         break;
       case SLOW_BALL:
-		for (Ball ball : balls){
-		  ball.setXVelocity(ball.getXVelocity() * 0.75);
-	      ball.setYVelocity(ball.getYVelocity() * 0.75);
-	  	}
+        for (Ball ball : balls) {
+          ball.setXVelocity(ball.getXVelocity() * 0.75);
+          ball.setYVelocity(ball.getYVelocity() * 0.75);
+        }
         paddle.setState(State.SLOW);
         addScore(-5);
         break;
@@ -463,7 +520,6 @@ public class GamePanel extends SuperClassPanel {
     if (lasers.size() > 0) {
       drawLaser();
     }
-
 
     // Vérifie si le joueur a perdu
     if (isLosing()) {
