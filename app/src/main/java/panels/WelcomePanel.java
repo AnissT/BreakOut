@@ -1,6 +1,7 @@
 package panels;
 
 import CollisionHandler.SoundLauncher;
+import Level.LevelData;
 import Main.GameScene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -85,6 +86,41 @@ public class WelcomePanel extends SuperClassPanel {
         hBox.setLayoutX(200); // Position X des boutons
         hBox.setLayoutY(350); // Position Y des boutons
         this.getChildren().add(hBox); // Ajoute la boîte des boutons au panneau
+
+        // Add a button to select a level file
+        Button selectLevelFileButton = new Button("Play My own level"); // Button for selecting a level file
+        selectLevelFileButton.setId("Select_Level_File"); // CSS identifier for the select level button
+        hBox.getChildren().add(selectLevelFileButton); // Add the new button to the existing button box
+
+        // Set action for the "Select Level File" button
+        selectLevelFileButton.setOnAction(event -> {
+            // Open a file chooser for the user to select a level file
+            javafx.stage.FileChooser fileChooser = new javafx.stage.FileChooser();
+            fileChooser.setTitle("Select Level File");
+            // Set the initial directory to the "level/" folder
+            fileChooser.setInitialDirectory(new java.io.File(LevelData.LEVEL_PATH));
+            // Filter to only show level files (e.g., .lvl or similar)
+            fileChooser.getExtensionFilters()
+                    .add(new javafx.stage.FileChooser.ExtensionFilter("Level Files", "*.json"));
+            java.io.File selectedFile = fileChooser.showOpenDialog(null);
+
+            if (selectedFile != null) {
+                System.out.println("Selected file: " + selectedFile.getAbsolutePath()); // Log the selected file path
+                // Logic to load and start the game with the selected level file
+                try {
+                    // Replace with your own logic to load the level file
+                    getStackPanel().changeWelcomeTogame(selectedFile.getAbsolutePath());
+                    System.out.println("Level loaded successfully: " + seleceted_level);
+                } catch (Exception e) {
+                    Alert alert = new Alert(AlertType.ERROR);
+                    alert.setContentText("Failed to load the level file. Please check the file format.");
+                    alert.show();
+                    e.printStackTrace();
+                }
+            } else {
+                System.out.println("No file selected."); // Log if no file is selected
+            }
+        });
 
         // Action à réaliser lorsque le bouton "Start the game" est cliqué
         btn.setOnAction(event -> {
