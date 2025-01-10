@@ -95,6 +95,16 @@ public class LevelEditor extends Application {
         Button clearButton = new Button("Clear Level");
         clearButton.setOnAction(e -> clearLevel(gc));
 
+        Button playButton = new Button("Play Level");
+        playButton.setOnAction(e -> {
+            File selectedFile = fileChooser.showOpenDialog(primaryStage);
+            if (selectedFile != null) {
+                playLevel(selectedFile);
+            } else {
+                System.out.println("No level file selected.");
+            }
+        });
+
         sideMenu.getChildren().addAll(brickTypeSelector, fileNameInput, saveButton, loadButton, clearButton);
 
         /*
@@ -108,6 +118,22 @@ public class LevelEditor extends Application {
 
         primaryStage.setTitle("Level Editor");
         primaryStage.show();
+    }
+
+    /**
+     * Starts the game with the selected level.
+     */
+    private void playLevel(File levelFile) {
+        if (levelFile.exists() && levelFile.isFile()) {
+            try {
+
+            } catch (Exception e) {
+                System.out.println("Failed to start the game: " + e.getMessage());
+                e.printStackTrace();
+            }
+        } else {
+            System.out.println("Invalid level file.");
+        }
     }
 
     /**
