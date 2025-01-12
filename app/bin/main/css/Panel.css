@@ -109,3 +109,10 @@
 #toolbar {
     -fx-background-color: rgb(167, 164, 164);
 }
+
+#Save {
+    -fx-font-size: 35px; 
+    -fx-font-family: Arial, sans-serif; 
+    -fx-fill: black; 
+    -fx-font-weight: bold; 
+}
