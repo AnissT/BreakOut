@@ -31,7 +31,7 @@ public class GamePanelTest {
     @Before
     public void setUp() {
         Platform.runLater(() -> {
-            gamePanel = new GamePanel(1);
+            gamePanel = new GamePanel(1, false);
             bricks = gamePanel.getbricks();
         });
     }

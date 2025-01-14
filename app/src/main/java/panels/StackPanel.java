@@ -1,10 +1,7 @@
 package panels;
 
-import javafx.util.Duration;
-import javafx.animation.PauseTransition;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.layout.Pane;
 
 // Classe représentant un panneau de type StackPane qui gère les différents états du jeu
 public class StackPanel extends javafx.scene.layout.StackPane {
@@ -30,12 +27,11 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         this.actualLevel = actualLevel;
     }
 
-	private boolean isDuo;
+    private boolean isDuo;
 
-	public boolean isDuo() {
+    public boolean isDuo() {
         return isDuo;
     }
-
 
     // Panneau d'accueil
     protected WelcomePanel welcomePanel = new WelcomePanel();
@@ -79,10 +75,10 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     // Change l'affichage du WelcomePanel vers le GamePanel
     public void changeWelcomeTogame() {
         actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel
-		isDuo = welcomePanel.isDuo();
+        isDuo = welcomePanel.isDuo();
         if (actualLevel > 0 && actualLevel < 10) {
             System.out.println("je suis dans la fonction de transition de welcome to game");
-			System.out.println("multi: " + isDuo);
+            System.out.println("multi: " + isDuo);
             getChildren().clear();
             gamePanel = new GamePanel(actualLevel, isDuo);
             gamePanel.setStackPanel(this);
@@ -96,9 +92,9 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel
         System.out.println("je suis dans la fonction de transition de welcome to game");
         getChildren().clear();
-        gamePanel = new GamePanel(levelPath);
+        gamePanel = new GamePanel(actualLevel, isDuo);
         gamePanel.setStackPanel(this);
-        ;
+
         gamePanel.toolBar.setStackPanel(this);
         getChildren().add(gamePanel);
 
