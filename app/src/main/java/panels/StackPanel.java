@@ -91,15 +91,27 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         }
     }
 
-     // Change l'affichage du GamePanel vers le WinnerPanel
+    // Change l'affichage du WelcomePanel vers le GamePanel
+    public void changeWelcomeTogame(String levelPath) {
+        actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel
+        System.out.println("je suis dans la fonction de transition de welcome to game");
+        getChildren().clear();
+        gamePanel = new GamePanel(levelPath);
+        gamePanel.setStackPanel(this);
+        ;
+        gamePanel.toolBar.setStackPanel(this);
+        getChildren().add(gamePanel);
+
+    }
+
+    // Change l'affichage du GamePanel vers le WinnerPanel
     public void changeGameTowinner() {
-        int score = gamePanel.getScore();  // Récupère le score du GamePanel
+        int score = gamePanel.getScore(); // Récupère le score du GamePanel
         winnerPanel = new WinnerPanel(score); // Crée un WinnerPanel en passant le score
         winnerPanel.setStackPanel(this); // Lie le panneau de victoire au StackPanel
         getChildren().clear();
         getChildren().add(winnerPanel); // Ajoute le panneau de victoire au StackPane
-}
-
+    }
 
     // Change l'affichage du GamePanel vers le GameOver
     public void changeGameToLoser() {

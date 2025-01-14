@@ -361,18 +361,18 @@ public class GamePanel extends SuperClassPanel {
 
         break;
       case FAST_BALL:
-	  	for (Ball ball : balls){
-		  ball.setXVelocity(ball.getXVelocity() * 1.25);
-		  ball.setYVelocity(ball.getYVelocity() * 1.25);
-		}
+        for (Ball ball : balls) {
+          ball.setXVelocity(ball.getXVelocity() * 1.25);
+          ball.setYVelocity(ball.getYVelocity() * 1.25);
+        }
         paddle.setState(State.FAST);
         addScore(10);
         break;
       case SLOW_BALL:
-		for (Ball ball : balls){
-		  ball.setXVelocity(ball.getXVelocity() * 0.75);
-	      ball.setYVelocity(ball.getYVelocity() * 0.75);
-	  	}
+        for (Ball ball : balls) {
+          ball.setXVelocity(ball.getXVelocity() * 0.75);
+          ball.setYVelocity(ball.getYVelocity() * 0.75);
+        }
         paddle.setState(State.SLOW);
         addScore(-5);
         break;
@@ -550,7 +550,6 @@ public class GamePanel extends SuperClassPanel {
     if (lasers.size() > 0) {
       drawLaser();
     }
-
 
     // Vérifie si le joueur a perdu
     if (isLosing()) {
