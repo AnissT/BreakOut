@@ -40,7 +40,11 @@ public class WelcomePanel extends SuperClassPanel {
 
     // TODO LATER in the 3 release : variable pour gérer le mode sélectionné (non
     // implémentée)
-    protected boolean seleceted_mode;
+    protected boolean isDuo;
+
+	public boolean isDuo() {
+        return isDuo;
+    }
 
     /**
      * Constructeur du panneau d'accueil.
@@ -54,9 +58,13 @@ public class WelcomePanel extends SuperClassPanel {
 
         try {
             // Création des icônes représentant les modes de jeu
-            Icones icones = new Icones(100, 100, 100, 100, "/graphics/joueur_solo.png"); // Icône solo
-            Icones icones1 = new Icones(100, 100, 100, 100, "/graphics/joueur_duo.png"); // Icône duo
-            HBox hbox = new HBox(icones, icones1); // Mise en boîte horizontale des icônes
+			isDuo = false;
+            Icones iconeSolo = new Icones(100, 100, 100, 100, "/graphics/joueur_solo.png"); // Icône solo
+            Icones iconeDuo = new Icones(100, 100, 100, 100, "/graphics/joueur_duo.png"); // Icône duo
+			iconeSolo.setOnMouseClicked(event -> isDuo = false);
+			iconeDuo.setOnMouseClicked(event -> isDuo = true);
+
+            HBox hbox = new HBox(iconeSolo, iconeDuo); // Mise en boîte horizontale des icônes
             hbox.setSpacing(150); // Espacement entre les icônes
             hbox.setLayoutX(325); // Position X des icônes
             hbox.setLayoutY(50); // Position Y des icônes
