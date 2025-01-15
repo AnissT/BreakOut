@@ -153,13 +153,10 @@ public class GamePanel extends SuperClassPanel {
     // Appel au constructeur de la superclasse avec une image vide (ou une image par
     // défaut) et un ID
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
-
     // Initialisation des variables
-    this.level = 1;
     toolBar = new GamePanelToolBar();
     toolBar.gamePanel = this;
     getChildren().add(toolBar);
-
     random = new Random();
     bonus = new ArrayList<>();
     tirs = new ArrayList<>();
@@ -171,6 +168,8 @@ public class GamePanel extends SuperClassPanel {
     canvas.setLayoutX(0);
     canvas.setLayoutY(toolBar.HEIGHT);
   }
+
+  <<<<<<<HEAD
 
   // Constructeur de la classe GamePanel
   public GamePanel(int level) {
@@ -234,33 +233,20 @@ public class GamePanel extends SuperClassPanel {
 
   // Constructeur GamePanel pour duo
   public GamePanel(int level, boolean isDuo) {
-    // Appelle le constructeur de la superclasse avec une image de fond
-    super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+    this();
     this.isDuo = isDuo;
     this.level = level;
-    toolBar = new GamePanelToolBar();
-    toolBar.gamePanel = this;
-    getChildren().add(toolBar);
-
-    random = new Random();
-
-    // Initialisation de la liste contenant les bonus actifs
-    bonus = new ArrayList<>();
-    tirs = new ArrayList<>();
-    lasers = new ArrayList<>();
-
-    // Définition des dimensions du canvas
-    this.canvas.setWidth(WIDTH);
-    this.canvas.setHeight(HEIGHT);
-    canvas.setLayoutX(0);
-    canvas.setLayoutY(toolBar.HEIGHT);
 
     // Initialisation de la raquette
     try {
-      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
+      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/emptygift.png")), 450,
           450 - toolBar.HEIGHT, 100, 20,
           this);
+<<<<<<< HEAD
       paddle2 = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
+=======
+      paddle2 = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/emptygift.png")), 450,
+>>>>>>> d75f5329e1514f9114b85aa1021fe75c93240b7b
           400 - toolBar.HEIGHT, 100, 20,
           this);
     } catch (Exception e) {
@@ -271,7 +257,6 @@ public class GamePanel extends SuperClassPanel {
     try {
       ball = new Ball(paddle.getX() + paddle.getWidth() / 2, paddle.getY() - 20, 20, 3, 5, this,
           new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
-      ball = new Ball(450, 200, 20, 0, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -285,9 +270,6 @@ public class GamePanel extends SuperClassPanel {
     LevelData data = new LevelData(bricks, level * 100);
 
     data.loadLevel("levels/Level" + level + ".json");
-    for (Brick brick : bricks) {
-      System.out.println(brick.getHealth());
-    }
 
     // Mise à jour du panneau et démarrage de l'animation
     updatePane();
@@ -384,7 +366,7 @@ public class GamePanel extends SuperClassPanel {
         addScore(-5);
         break;
       case ONE_UP:
-        // Attente de l'implémentation
+        addLife(); // Ajoute une vie
         addScore(30);
         break;
 
@@ -437,12 +419,7 @@ public class GamePanel extends SuperClassPanel {
 
   // Vérifie si la ou les balles sont tombées en dehors de l'écran
   private boolean isLosing() {
-    for (Ball ball : balls) {
-      if (ball.getY() < getHeight()) { // Si une balle est encore sur l'écran
-        return false; // La partie continue, car il reste des balles
-      }
-    }
-    return true; // Toutes les balles sont sorties, la partie est perdue
+    return lives < 0;
   }
 
   /**
@@ -504,9 +481,15 @@ public class GamePanel extends SuperClassPanel {
       removeOffScreenBalls();
     }
 
+<<<<<<< HEAD
     if (bonus.size() != 0)
 
     {
+=======
+    checkBallOutOfBounds();
+
+    if (bonus.size() != 0) {
+>>>>>>> d75f5329e1514f9114b85aa1021fe75c93240b7b
       moveBonus();
       drawBonus();
     }
@@ -677,6 +660,107 @@ public class GamePanel extends SuperClassPanel {
     // Ajouter les nouvelles balles à la liste
     balls.add(ball1);
     balls.add(ball2);
+  }
+
+  // les vies du joueur
+  private int lives = 2; // Initialisation à 2 vies
+
+  public int getLives() {
+    return lives;
+  }
+
+  public void setLives(int lives) {
+    this.lives = lives;
+  }
+
+  /**
+   * Ajoute une vie au joueur.
+   * - Incrémente le nombre de vies.
+   * - Met à jour l'affichage des vies dans la barre d'outils.
+   */
+  public void addLife() {
+    lives++;
+    toolBar.updateLivesDisplay(lives); // Met à jour l'affichage des vies
+  }
+
+  /**
+   * Gère la perte d'une vie du joueur.
+   * - Décrémente le nombre de vies.
+   * - Met à jour l'affichage des vies dans la barre d'outils.
+   * - Si le joueur a encore des vies, réinitialise les balles et la raquette
+   * après un délai de 2 secondes.
+   * - Si le joueur n'a plus de vies, déclenche un "Game Over".
+   */
+  public void loseLife() {
+    lives--;
+    toolBar.updateLivesDisplay(lives); // Met à jour l'affichage des vies
+
+    if (lives > 0) {
+      // Relancer les balles après un délai
+      timeline.stop(); // Arrête l'animation
+      new java.util.Timer().schedule(
+          new java.util.TimerTask() {
+            @Override
+            public void run() {
+              resetBallsAndPaddle(); // Réinitialise les balles et la raquette
+              timeline.play(); // Relance l'animation
+            }
+          },
+          2000 // Délai de 2 secondes avant de relancer
+      );
+    } else {
+      // Game Over si plus de vies
+      SoundLauncher.play(GamePanel.class.getResource("/audio/bb-gameover.wav").toString());
+      getStackPanel().changeGameToLoser();
+      timeline.stop();
+    }
+  }
+
+  /**
+   * Réinitialise toutes les balles et la raquette à leur position de départ.
+   * - Replace la raquette au centre de l'écran.
+   * - Supprime toutes les balles actuelles et en ajoute une nouvelle au-dessus de
+   * la raquette.
+   */
+  private void resetBallsAndPaddle() {
+    // Réinitialiser la position de la raquette
+    paddle.setX(450); // Centre de l'écran en X
+    paddle.setY(450 - toolBar.HEIGHT); // Position en Y (au-dessus du bas de l'écran)
+
+    // Réinitialiser toutes les balles
+    balls.clear(); // Supprime toutes les balles actuelles
+
+    // Ajouter une nouvelle balle au centre de la raquette
+    Ball newBall = new Ball(
+        paddle.getX() + paddle.getWidth() / 2, // Position X : centre de la raquette
+        paddle.getY() - 20, // Position Y : légèrement au-dessus de la raquette
+        20, // Diamètre de la balle
+        3, // Vitesse initiale en X
+        -5, // Vitesse initiale en Y
+        this, // Référence au GamePanel
+        ball.getImage() // Image de la balle
+    );
+    balls.add(newBall); // Ajoute la nouvelle balle à la liste
+  }
+
+  /**
+   * Vérifie si toutes les balles sont sorties de l'écran.
+   * Si toutes les balles sont sorties, appelle la méthode `loseLife()` pour
+   * diminuer la vie du joueur.
+   */
+  private void checkBallOutOfBounds() {
+    boolean allBallsOut = true; // Supposons que toutes les balles sont sorties
+
+    for (Ball ball : balls) {
+      if (ball.getY() <= HEIGHT) { // Si une balle est encore dans l'écran
+        allBallsOut = false; // Toutes les balles ne sont pas sorties
+        break;
+      }
+    }
+
+    if (allBallsOut) {
+      loseLife(); // Diminuer la vie seulement si toutes les balles sont sorties
+    }
   }
 
 }

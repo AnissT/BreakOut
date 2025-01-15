@@ -25,7 +25,7 @@ public class PaddleTest {
     public void setup() {
         Platform.runLater(() -> {
 
-            gamepanel = new GamePanel(1);
+            gamepanel = new GamePanel(1, false);
             paddle = new Paddle(null, 0, 0, 40, 5, gamepanel);
         });
     }
@@ -42,14 +42,13 @@ public class PaddleTest {
 
     @Test
     public void moveTest() {
-        //Tests if the paddle move
+        // Tests if the paddle move
         Platform.runLater(() -> {
             double old_x = paddle.x;
             paddle.setRightDir(true); // set direction to move right
             paddle.moveKeyboard(); // move the paddle to the right
             assertEquals(old_x + paddle.getMaxVelocity(), paddle.x, delta);
 
-                
             paddle.moveMouse(120); // move the paddle with the mouse
             assertEquals(120, paddle.x, delta);
 
@@ -58,7 +57,6 @@ public class PaddleTest {
             paddle.setLeftDir(true); // set direction to move left
             paddle.moveKeyboard(); // move the paddle to the left
             assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
-
 
             paddle.moveMouse(gamepanel.getWidth() + 123); // move to the right more than the gamepanel
             assertEquals(gamepanel.getWidth(), paddle.x, delta);
@@ -95,7 +93,7 @@ public class PaddleTest {
     }
 
     @Test
-    public void InverseDirectionTest(){
+    public void InverseDirectionTest() {
         Platform.runLater(() -> {
             double old_x = paddle.x;
             paddle.setLeftDir(false); // set direction to move left
@@ -104,6 +102,5 @@ public class PaddleTest {
             assertEquals(old_x - paddle.getMaxVelocity(), paddle.x, delta);
         });
     }
-
 
 }

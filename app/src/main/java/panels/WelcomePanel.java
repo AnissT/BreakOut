@@ -69,7 +69,7 @@ public class WelcomePanel extends SuperClassPanel {
 
             // Création de la boîte pour les icônes de niveaux
             HBox boxlevel = new HBox(35); // Espace entre les icônes de niveaux
-            boxlevel.setLayoutX(20); // Position X des icônes de niveaux
+            boxlevel.setLayoutX(30); // Position X des icônes de niveaux
             boxlevel.setLayoutY(250); // Position Y des icônes de niveaux
 
             // Ajout des icônes de niveaux (1 à 9)
@@ -142,7 +142,6 @@ public class WelcomePanel extends SuperClassPanel {
         // Action à réaliser lorsque le bouton "Start the game" est cliqué
         btn.setOnAction(event -> {
             btn.requestFocus(); // Demande le focus pour le bouton
-            System.out.println("boutton clique "); // Affiche un message dans la console
             if (seleceted_level == 0) {
                 try {
                     Alert alert = new Alert(AlertType.WARNING);
@@ -160,7 +159,6 @@ public class WelcomePanel extends SuperClassPanel {
         myownlevel.setOnAction(event -> {
             btn.requestFocus(); // Demande le focus pour le bouton
             GameScene.launchLevelEditor();
-            System.out.println("le boutton de level est clique"); // Affiche un message dans la console
         });
     }
 

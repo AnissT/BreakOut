@@ -26,7 +26,11 @@
 }
 
 
+<<<<<<< HEAD
 #Start_the_game , #myownlevel,#Select_Level_File ,#High_score {
+=======
+#Start_the_game , #myownlevel ,#Select_Level_File{
+>>>>>>> d75f5329e1514f9114b85aa1021fe75c93240b7b
     -fx-background-color: black;
     -fx-font-weight: bold;
     -fx-text-fill: white;

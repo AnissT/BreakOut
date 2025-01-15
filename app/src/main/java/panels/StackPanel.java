@@ -1,10 +1,7 @@
 package panels;
 
-import javafx.util.Duration;
-import javafx.animation.PauseTransition;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.layout.Pane;
 
 // Classe représentant un panneau de type StackPane qui gère les différents états du jeu
 public class StackPanel extends javafx.scene.layout.StackPane {
@@ -95,9 +92,13 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel
         System.out.println("je suis dans la fonction de transition de welcome to game");
         getChildren().clear();
+<<<<<<< HEAD
         gamePanel = new GamePanel(actualLevel);
+=======
+        gamePanel = new GamePanel(actualLevel, isDuo);
+>>>>>>> d75f5329e1514f9114b85aa1021fe75c93240b7b
         gamePanel.setStackPanel(this);
-        ;
+
         gamePanel.toolBar.setStackPanel(this);
         getChildren().add(gamePanel);
 
