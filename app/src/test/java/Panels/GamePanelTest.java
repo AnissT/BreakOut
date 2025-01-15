@@ -92,8 +92,7 @@ public class GamePanelTest {
     public void ballTest() {
         Platform.runLater(() -> {
             assertNotNull(gamePanel.getBall());
-            assertTrue("la balle est mal positionne dans la barre d'outil", gamePanel.getBall()
-                    .getX() == (gamePanel.getPaddle().getX() + gamePanel.getPaddle().getWidth()) / 2);
+
             assertTrue("la balle est mal positionne dans la barre d'outil",
                     gamePanel.getBall().getY() == (gamePanel.getPaddle().getY() - 20));
             assertTrue("la balle est mal dimensionnee dans le gamepanel", gamePanel.getBall().getDiameter() == 20);

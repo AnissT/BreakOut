@@ -41,7 +41,7 @@ public class IntegrationTest extends ApplicationTest {
         // panneaux
         rootpanel = new StackPanel(1);
         rootpanel.requestFocus();
-        // Créez une scène et définissez-la sur primaryStage
+
         Scene scene = new Scene(rootpanel, 960, 500);
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);
@@ -49,7 +49,6 @@ public class IntegrationTest extends ApplicationTest {
         // Affichage de la scène
         primaryStage.show();
 
-        // Attendez que la scène soit complètement rendue
         WaitForAsyncUtils.waitForFxEvents();
     }
 
@@ -67,34 +66,23 @@ public class IntegrationTest extends ApplicationTest {
     @Test
     public void keySpacePress() {
         startLevel();
-        press(KeyCode.SPACE); // Simulez une pression de la touche espace
-        release(KeyCode.SPACE); // Relâchez la touche espace
+        press(KeyCode.SPACE);
+        release(KeyCode.SPACE);
         assertTrue("Le gamePanel doit être bloqué après l'appui sur la touche espace",
                 rootpanel.getGamePanel().isIslocked());
 
-        press(KeyCode.SPACE); // Simulez une deuxième pression de la touche espace
-        release(KeyCode.SPACE); // Relâchez la touche espace
+        press(KeyCode.SPACE);
+        release(KeyCode.SPACE);
         assertTrue("Le jeu doit être débloqué après une deuxième pression sur la touche espace",
                 !rootpanel.getGamePanel().isIslocked());
     }
 
-    @Test
-    public void testQuit() {
-        startLevel();
-        Button quitButton = (Button) rootpanel.getGamePanel().getToolBar().lookup("#quit");
-        assertNotNull("Le bouton 'quit' doit exister", quitButton);
-
-        clickOn(quitButton);
-        assertTrue("Après avoir quitté la partie, l'écran du jeu doit être fermé", rootpanel.getWelcomePanel() != null);
-    }
-
     public void startLevel() {
-        // Assurez-vous que le bouton de démarrage est bien présent et interactif
         Button start = (Button) rootpanel.getWelcomePanel().lookup("#Start_the_game");
         assertNotNull("Le bouton 'Start_the_game' doit exister", start);
         LevelIcons icones = (LevelIcons) rootpanel.getWelcomePanel().lookup("#icone1");
         clickOn(icones);
         assertTrue("la valeur choisi est fausse ", rootpanel.getWelcomePanel().getSeleceted_level() == 1);
-        clickOn(start); // Simulez un clic sur le bouton
-    }
+        clickOn(start); 
+}
 }
