@@ -72,6 +72,12 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         this.getChildren().add(welcomePanel);
     }
 
+    // constructeur pour les testes
+    public StackPanel(int level) {
+        this();
+        actualLevel = level;
+    }
+
     // Change l'affichage du WelcomePanel vers le GamePanel
     public void changeWelcomeTogame() {
         actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel

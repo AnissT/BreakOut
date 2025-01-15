@@ -8,8 +8,10 @@ import javafx.scene.paint.Color;
 
 /**
  * La classe GamePanelToolBar crée une barre d'outils personnalisée pour le jeu.
- * Elle affiche un score à gauche et des boutons pour quitter le jeu et ouvrir les paramètres à droite.
- * La barre d'outils utilise un style visuel futuriste avec des couleurs néon et une police moderne.
+ * Elle affiche un score à gauche et des boutons pour quitter le jeu et ouvrir
+ * les paramètres à droite.
+ * La barre d'outils utilise un style visuel futuriste avec des couleurs néon et
+ * une police moderne.
  */
 public class GamePanelToolBar extends SuperClassPanel {
 
@@ -24,12 +26,12 @@ public class GamePanelToolBar extends SuperClassPanel {
     private Text scoreText;
 
     // Texte pour afficher les vies
-    private Text livesText; 
-
+    private Text livesText;
 
     /**
      * Constructeur de la classe GamePanelToolBar.
-     * Initialise les composants visuels de la barre d'outils, y compris le score et les boutons.
+     * Initialise les composants visuels de la barre d'outils, y compris le score et
+     * les boutons.
      */
     public GamePanelToolBar() {
         // Appel du constructeur parent de SuperClassPanel avec un titre "toolbar"
@@ -44,9 +46,11 @@ public class GamePanelToolBar extends SuperClassPanel {
         setLayoutY(0);
 
         // Appliquer un fond sombre et un effet de dégradé futuriste
-        setStyle("-fx-background-color: #1a1a1a; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,255,255,0.7), 10, 0, 0, 0);");
+        setStyle(
+                "-fx-background-color: #1a1a1a; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,255,255,0.7), 10, 0, 0, 0);");
 
-        // Initialisation du texte pour afficher le score avec une police futuriste et une couleur néon
+        // Initialisation du texte pour afficher le score avec une police futuriste et
+        // une couleur néon
         scoreText = new Text("Score : 0000");
         scoreText.setFont(Font.font("Audiowide", 20)); // Police futuriste Audiowide
         scoreText.setFill(Color.LIME); // Couleur du texte en vert néon
@@ -60,6 +64,7 @@ public class GamePanelToolBar extends SuperClassPanel {
 
         // Création d'un bouton "Quitter la partie"
         Button quit = new Button("Quitter la partie");
+        quit.setId("quit");
         quit.setStyle("-fx-background-color: #ff0000; -fx-text-fill: white; -fx-font-size: 14px;");
         quit.setOnAction(event -> {
             quit.requestFocus(); // Donner le focus au bouton
@@ -78,10 +83,10 @@ public class GamePanelToolBar extends SuperClassPanel {
 
         // Création d'un conteneur HBox pour aligner les éléments horizontalement
         HBox hbox = new HBox();
-        hbox.getChildren().addAll(scoreText, livesText, quit, parameters); 
+        hbox.getChildren().addAll(scoreText, livesText, quit, parameters);
         hbox.setSpacing(30);
         hbox.setPrefHeight(HEIGHT);
-    
+
         getChildren().add(hbox);
     }
 
@@ -95,10 +100,10 @@ public class GamePanelToolBar extends SuperClassPanel {
     }
 
     /**
-    * Met à jour l'affichage des vies dans la barre d'outils.
-    * 
-    * @param lives Le nombre de vies restantes à afficher.
-    */
+     * Met à jour l'affichage des vies dans la barre d'outils.
+     * 
+     * @param lives Le nombre de vies restantes à afficher.
+     */
     public void updateLivesDisplay(int lives) {
         livesText.setText("Vies : " + lives);
     }

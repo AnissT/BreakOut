@@ -60,6 +60,15 @@ public class GamePanel extends SuperClassPanel {
   // Tableau de briques qui représente la grille de briques
   private boolean islocked;
 
+  public boolean isIslocked() {
+    return islocked;
+  }
+
+  public void setIslocked(boolean islocked) {
+    this.islocked = islocked;
+  }
+
+  private int level;
   // Raquette du joueur
   private Paddle paddle;
 
@@ -102,9 +111,6 @@ public class GamePanel extends SuperClassPanel {
   public void setBalls(List<Ball> balls) {
     this.balls = balls;
   }
-
-  // Niveau actuel du jeu
-  private int level = 1;
 
   // Liste des briques dans le jeu
   protected ArrayList<Brick> bricks = new ArrayList<>();
@@ -445,7 +451,8 @@ public class GamePanel extends SuperClassPanel {
       while (iterator.hasNext()) {
         Brick brick = iterator.next();
         if (!brick.isBroken()) {
-          CollisionHandler.HandleBallBrickCollision(ball, brick, this); // Collision balle/brique
+          if (CollisionHandler.HandleBallBrickCollision(ball, brick, this))
+            iterator.remove();
         }
       }
       // Supprimer les balles qui sortent des limites
