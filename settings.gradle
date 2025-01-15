@@ -11,4 +11,4 @@ plugins {
 }
 
 rootProject.name = 'casse-briques'
-include('app')
+//include('app')
