@@ -23,8 +23,14 @@ public class StackPaneTest {
 
     @BeforeClass
     public static void inittoolKit() {
-        Platform.startup(() -> {
-        });
+        try {
+            Platform.startup(() -> {
+                // Initialisation du toolkit JavaFX
+                new javafx.embed.swing.JFXPanel();
+            });
+        } catch (IllegalStateException e) {
+            // Ignore si le toolkit est déjà initialisé
+        }
 
     }
 
@@ -35,7 +41,7 @@ public class StackPaneTest {
             actualLevel = 1;
 
             gameOver = new GameOver();
-            gamePanel = new GamePanel(actualLevel);
+            gamePanel = new GamePanel(actualLevel, false);
             welcomePanel = new WelcomePanel();
             winnerPanel = new WinnerPanel();
 
@@ -152,10 +158,11 @@ public class StackPaneTest {
     @Test
     public void testRestart() {
         Platform.runLater(() -> {
-            int y= stackPane.getActualLevel();
+            int y = stackPane.getActualLevel();
             // Change vers le panneau Welcome depuis Winner ou GameOver
             stackPane.quit();
-                        assertTrue("la valeur du level doit etre incrementer lors du passage au niveau superieur",stackPane.getActualLevel()==y+1);
+            assertTrue("la valeur du level doit etre incrementer lors du passage au niveau superieur",
+                    stackPane.getActualLevel() == y + 1);
 
             assertTrue("le paneau gamepanel doit etre dans le stackpane apres la transition ",
                     stackPane.getChildren().contains(gamePanel));

@@ -1,5 +1,7 @@
 package Sprite;
 
+import java.util.Random;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -16,7 +18,7 @@ public class Bonus extends Sprite {
     private TYPE_BONUS type;
 
     // Paths to the images for each type of bonus
-    private String pathFastPaddle = "/graphics/Fast.png";
+    private String pathFastPaddle = "/graphics/fastg.png";
     private String pathSlowPaddle = "/graphics/Slow.png";
     private String pathIncreaseWidthPaddle = "/graphics/Widthi.png";
     private String pathDecreaseWidthPaddle = "/graphics/WidthD.png";
@@ -24,77 +26,93 @@ public class Bonus extends Sprite {
     private String pathFastBall = "/graphics/FastBall.png";
     private String pathSlowBall = "/graphics/SlowBall.png";
     private String pathOneUp = "/graphics/oneUP.png";
-	private String pathTir = "/graphics/Tir.png";
-	private String pathLaser = "/graphics/Laser.png";
-    private String pathFireBall= "/graphics/Laser.png";
-    private String pathPoints50= "/graphics/50.png";
-    private String pathPoints100= "/graphics/100.png";
-    private String pathPoints500= "/graphics/500.png";
+    private String pathTir = "/graphics/Tir.png";
+    private String pathLaser = "/graphics/Laser.png";
+    private String pathFireBall = "/graphics/Laser.png";
+    private String pathPoints50 = "/graphics/50.png";
+    private String pathPoints100 = "/graphics/100.png";
+    private String pathPoints500 = "/graphics/500.png";
 
     // Enum to define the various types of bonuses
     public enum TYPE_BONUS {
-        FAST_PADDLE,       // Bonus to increase paddle speed
-        SLOW_PADDLE,       // Bonus to decrease paddle speed
+        FAST_PADDLE, // Bonus to increase paddle speed
+        SLOW_PADDLE, // Bonus to decrease paddle speed
         INCREASE_WIDTH_PADDLE, // Bonus to increase paddle width
         DECREASE_WIDTH_PADDLE, // Bonus to decrease paddle width
-        THREE_BALL,        // Bonus to spawn three balls
-        FAST_BALL,         // Bonus to increase ball speed
-        SLOW_BALL,         // Bonus to decrease ball speed
-        ONE_UP,            // Bonus to gain an extra life
-        FIRE_BALL,         // Bonus to enable fireball mode
-		LASER,			   // Bonus to throw a laser
-		TIR,			   // Bonus to throw a tir
-        POINTS_50,         // Bonus to add 50 points
-        POINTS_100,        // Bonus to add 100 points
-        POINTS_500         // Bonus to add 500 points
+        THREE_BALL, // Bonus to spawn three balls
+        FAST_BALL, // Bonus to increase ball speed
+        SLOW_BALL, // Bonus to decrease ball speed
+        ONE_UP, // Bonus to gain an extra life
+        FIRE_BALL, // Bonus to enable fireball mode
+        LASER, // Bonus to throw a laser
+        TIR, // Bonus to throw a tir
+        POINTS_50, // Bonus to add 50 points
+        POINTS_100, // Bonus to add 100 points
+        POINTS_500 // Bonus to add 500 points
     };
 
     // Constructor to initialize the Bonus with an image and specific attributes
     public Bonus(Image image, double x, double y, double width, double height, TYPE_BONUS type) {
         super(image, x, y, width, height); // Call the parent constructor
-        this.type = type;                 // Set the bonus type
-        isDestroy = false;                // Initialize the bonus as not destroyed
+        this.type = type; // Set the bonus type
+        isDestroy = false; // Initialize the bonus as not destroyed
     }
 
     // Constructor to initialize the Bonus without an initial image
     public Bonus(double x, double y, double width, double height, TYPE_BONUS type) {
         this(null, x, y, width, height, type); // Delegate to the main constructor
-        this.setImage();                       // Set the appropriate image based on the type
+        this.setImage(); // Set the appropriate image based on the type
     }
 
-    public static TYPE_BONUS typeOfTheBrick(int score) {
-        if (score <= 5)
-            return TYPE_BONUS.FAST_PADDLE;
-        else if (score <= 10)
-            return TYPE_BONUS.SLOW_PADDLE;
-        else if (score <= 15)
-            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
-        else if (score <= 20)
-            return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
-        else if (score <= 25)
-            return TYPE_BONUS.THREE_BALL;
-        else if (score <= 30)
-            return TYPE_BONUS.FAST_BALL;
-        else if (score <= 35)
-            return TYPE_BONUS.SLOW_BALL;
-        else if (score <= 40)
-            return TYPE_BONUS.ONE_UP;
-        else if (score <= 45)
-            return TYPE_BONUS.FIRE_BALL;
-        else if (score <= 50)
-            return TYPE_BONUS.POINTS_50;
-        else if (score <= 55)
-            return TYPE_BONUS.POINTS_100;
-        else if (score <= 60)
-            return TYPE_BONUS.POINTS_500;
-		else if (score <= 65)
-            return TYPE_BONUS.LASER;
-		else if (score <= 70)
-            return TYPE_BONUS.TIR;
-        else 
-            return null;
+    public static TYPE_BONUS typeOfTheBrick(int difficulty) {
+        Random random = new Random();
+        int rand = random.nextInt(difficulty);
+        System.out.println("le niveau de dificulte est " + difficulty);
+        System.out.println("le niveau de dificulte est " + rand);
+
+        boolean isbonusnull = (rand % 2 == 0) ? true : false;
+        if (!isbonusnull) {
+            return typeByRand(rand);
+        }
+        return null;
     }
-    
+
+    public static TYPE_BONUS typeByRand(int rand) {
+        if (rand >= 150 && rand < 250) // 50 chances sur la plage
+            return TYPE_BONUS.FAST_PADDLE;
+        else if (rand >= 0 && rand < 150) // 100 chances
+            return TYPE_BONUS.FAST_BALL;
+        else if (rand >= 250 && rand < 300) // 100 chances
+            return TYPE_BONUS.POINTS_50;
+        else if (rand >= 400 && rand < 500) // 100 chances
+            return TYPE_BONUS.TIR;
+        else if (rand >= 500 && rand < 600) // 100 chances
+        return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
+        else if (rand >= 600 && rand < 750) // 100 chances
+            return TYPE_BONUS.THREE_BALL;
+        else if (rand >= 750 && rand < 825) // 100 chances
+            return TYPE_BONUS.SLOW_BALL;
+        else if (rand >= 870 && rand < 750) // 100 chances
+            return TYPE_BONUS.ONE_UP;
+        else if (rand >= 750 && rand < 850) // 100 chances
+            return TYPE_BONUS.FIRE_BALL;
+        else if (rand >= 850 && rand < 875) // 50 chances
+            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
+        else if (rand >= 875 && rand < 900) // 50 chances
+            return TYPE_BONUS.POINTS_100;
+        else if (rand >= 900 && rand < 950) // 25 chances
+            return TYPE_BONUS.SLOW_PADDLE;
+        else if (rand >= 300 && rand < 400) // 15 chances
+            return TYPE_BONUS.LASER;
+        else if (rand >= 950 && rand < 1000) // 10 chances
+            return TYPE_BONUS.POINTS_500;
+
+        return null;
+    }
+
+    public double getVelocity() {
+        return yVelocity;
+    }
 
     // Method to set the image of the bonus based on its type
     public void setImage() {
@@ -146,12 +164,12 @@ public class Bonus extends Sprite {
             case POINTS_500:
                 super.setImage(pathPoints500);
                 break;
-			
-			case LASER:
+
+            case LASER:
                 super.setImage(pathLaser);
                 break;
 
-			case TIR:
+            case TIR:
                 super.setImage(pathTir);
                 break;
 
@@ -184,7 +202,7 @@ public class Bonus extends Sprite {
         isDestroy = true; // Set the flag to true, indicating the bonus is destroyed
     }
 
-    public TYPE_BONUS getType(){
+    public TYPE_BONUS getType() {
         return type;
     }
 }

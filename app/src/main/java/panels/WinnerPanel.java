@@ -6,10 +6,14 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
+import javafx.scene.control.TextInputDialog;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class WinnerPanel extends SuperClassPanel {
-
-    private int score;  // Variable pour stocker le score
 
     public WinnerPanel() {
         // Appel du constructeur parent de SuperClassPanel avec une image et un titre
@@ -70,20 +74,25 @@ public class WinnerPanel extends SuperClassPanel {
 
     }
 
+    private int score; // Variable pour stocker le score
 
-    // Constructeur de la classe WinnerPanel, qui prend un score en paramètre
+    /**
+     * Constructeur du panneau WinnerPanel avec un score spécifique.
+     * 
+     * @param score Le score du joueur à afficher sur l'écran de victoire.
+     */
     public WinnerPanel(int score) {
         // Appel du constructeur parent de SuperClassPanel avec une image et un titre
         super(new Image(WinnerPanel.class.getResourceAsStream("/graphics/WinnerImage.png")), "WinnerPanel");
 
-        this.score = score;  // Initialiser le score
+        this.score = score; // Initialiser le score
 
         // Création du texte "You win" et attribution d'un identifiant CSS
         Text text = new Text("You win");
         text.setId("YouWin");
 
         // Création du texte "Score:" et attribution d'un identifiant CSS
-        Text text1 = new Text("Score: " + score);  // Afficher le score ici
+        Text text1 = new Text("Score: " + score); // Afficher le score ici
         text1.setId("Score");
 
         // Création d'une animation de rotation pour le texte "You win"
@@ -96,8 +105,8 @@ public class WinnerPanel extends SuperClassPanel {
         btn.setId("NextLevel");
 
         // Création du bouton "Retour à l'accueil"
-        Button returnTowelcome = new Button("Retour a l'accueil");
-        returnTowelcome.setId("Retour");
+        Button returnTowelcome = new Button("Retour à l'accueil");
+        returnTowelcome.setId("NextLevel");
 
         // Création d'un conteneur HBox pour disposer les boutons horizontalement
         HBox hbox = new HBox(returnTowelcome, btn);
@@ -130,6 +139,50 @@ public class WinnerPanel extends SuperClassPanel {
         // Positionner le texte "Score:"
         text1.setLayoutX(300);
         text1.setLayoutY(250);
+
+        Button save = new Button("Save the score ");
+        save.setId("save");
+        save.setLayoutX(300);
+        save.setLayoutY(380);
+
+        // Ajout des éléments au panneau
+        this.getChildren().addAll(save);
+
+        // Action pour le bouton "Oui"
+        save.setOnAction(event -> {
+            // Masquer les éléments "Voulez-vous sauvegarder votre score ?"
+
+            save.setVisible(false);
+
+            // Afficher une boîte de dialogue pour saisir le nom
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.setTitle("Sauvegarde du Score");
+            dialog.setHeaderText("Veuillez entrer votre nom :");
+            dialog.showAndWait().ifPresent(name -> {
+                // Enregistrer le score dans le fichier texte
+                saveScoreToFile(name);
+            });
+        });
+
+    }
+
+    /**
+     * Enregistre le score dans un fichier texte avec le format : Nom, Score,
+     * Niveau, Date.
+     * 
+     * @param name Le nom du joueur à sauvegarder avec son score.
+     */
+    private void saveScoreToFile(String name) {
+        // Création du fichier highscore.txt et ajout des informations de score
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("highscore.txt", true))) {
+            // Récupération de la date actuelle
+            String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+
+            // Enregistrement du score avec le format : Nom Score Niveau Date
+            writer.write(name + "      " + score + "      " + date); // "1" ici représente le niveau actuel
+            writer.newLine();
+        } catch (IOException e) {
+            e.printStackTrace(); // En cas d'erreur d'écriture dans le fichier
+        }
     }
 }
-

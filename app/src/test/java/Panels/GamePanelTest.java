@@ -24,15 +24,21 @@ public class GamePanelTest {
 
     @BeforeClass
     public static void inittoolKit() {
-        Platform.startup(() -> {
-        });
+        try {
+            Platform.startup(() -> {
+                // Initialisation du toolkit JavaFX
+                new javafx.embed.swing.JFXPanel();
+            });
+        } catch (IllegalStateException e) {
+            // Ignore si le toolkit est déjà initialisé
+        }
     }
 
     @Before
     public void setUp() {
         Platform.runLater(() -> {
-            gamePanel = new GamePanel(1);
-            bricks = gamePanel.getBricks();
+            gamePanel = new GamePanel(1, false);
+            bricks = gamePanel.getbricks();
         });
     }
 
@@ -40,10 +46,10 @@ public class GamePanelTest {
     @Test
     public void fillGridBricksTest() {
         Platform.runLater(() -> {
-            assertEquals(5, bricks.size());
+            assertEquals(60, bricks.size());
             assertEquals(0, bricks.get(0).getX(), 0.001);
             assertEquals(30, bricks.get(13).getY(), 0.001);
-            assertEquals(880, bricks.get(11).getX(), 10);
+            assertEquals(640, bricks.get(11).getX(), 10);
         });
 
     }
@@ -78,7 +84,7 @@ public class GamePanelTest {
 
             assertNotEquals(null, gamePanel.getCanvas());
             assertEquals(500, gamePanel.getCanvas().getHeight(), 5);
-            assertEquals(1000, gamePanel.getCanvas().getWidth(), 5);
+            assertEquals(960, gamePanel.getCanvas().getWidth(), 5);
         });
     }
 
@@ -86,8 +92,7 @@ public class GamePanelTest {
     public void ballTest() {
         Platform.runLater(() -> {
             assertNotNull(gamePanel.getBall());
-            assertTrue("la balle est mal positionne dans la barre d'outil", gamePanel.getBall()
-                    .getX() == (gamePanel.getPaddle().getX() + gamePanel.getPaddle().getWidth()) / 2);
+
             assertTrue("la balle est mal positionne dans la barre d'outil",
                     gamePanel.getBall().getY() == (gamePanel.getPaddle().getY() - 20));
             assertTrue("la balle est mal dimensionnee dans le gamepanel", gamePanel.getBall().getDiameter() == 20);

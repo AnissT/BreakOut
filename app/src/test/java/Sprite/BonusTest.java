@@ -13,7 +13,7 @@ public class BonusTest {
 
     @Before
     public void setup(){
-        bonus = new Bonus(300, 300, 20, 20, TYPE_BONUS.DECREASE_WIDTH_PADDLE);
+        bonus = new Bonus(null, 300, 300, 20, 20, TYPE_BONUS.DECREASE_WIDTH_PADDLE);
     }
 
     @Test
@@ -26,11 +26,11 @@ public class BonusTest {
     public void moveTest(){
         double old_y = bonus.y;
         bonus.move();
-        assertEquals(bonus.y, old_y, delta);
+        assertEquals(bonus.y, old_y + bonus.getVelocity(), delta);
     }
 
     @Test
     public void typeOfBrickTest(){
-        assertEquals(TYPE_BONUS.POINTS_50 , Bonus.typeOfTheBrick(50));
+        assertEquals(TYPE_BONUS.FAST_BALL , Bonus.typeByRand(25));
     }
 }

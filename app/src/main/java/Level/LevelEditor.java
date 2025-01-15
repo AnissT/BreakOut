@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import panels.GamePanel;
 
 import java.util.List;
 import java.io.File;
@@ -95,7 +96,8 @@ public class LevelEditor extends Application {
         Button clearButton = new Button("Clear Level");
         clearButton.setOnAction(e -> clearLevel(gc));
 
-        sideMenu.getChildren().addAll(brickTypeSelector, fileNameInput, saveButton, loadButton, clearButton);
+        sideMenu.getChildren().addAll(brickTypeSelector, fileNameInput, saveButton, loadButton,
+                clearButton);
 
         /*
          * organizes the sidebar and the canvas

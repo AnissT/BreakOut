@@ -32,8 +32,14 @@ public class CollisionHandlerTest {
 
     @BeforeClass
     public static void inittoolKit() {
-        Platform.startup(() -> {
-        });
+        try {
+            Platform.startup(() -> {
+                // Initialisation du toolkit JavaFX
+                new javafx.embed.swing.JFXPanel();
+            });
+        } catch (IllegalStateException e) {
+            // Ignore si le toolkit est déjà initialisé
+        }
     }
 
     @Before

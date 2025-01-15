@@ -1,5 +1,6 @@
 package Sprite;
 
+import Sprite.Bonus.TYPE_BONUS;
 import javafx.scene.image.Image;
 
 /**

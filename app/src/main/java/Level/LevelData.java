@@ -14,9 +14,8 @@ import Sprite.Bonus;
 import Sprite.Bonus.TYPE_BONUS;
 import Sprite.Brick;
 import Sprite.NormalBrick;
+import Sprite.PowerUpBrick;
 import Sprite.StrongBrick;
-
-
 
 /**
  * @author Zhang Wenxiang
@@ -26,9 +25,17 @@ public class LevelData {
     private Random random;
 
     public static final String LEVEL_PATH = "levels/";
+    private int deficulty = 1000 ; 
+
+    public int getDeficulty() {
+        return deficulty;
+    }
+
+    public void setDeficulty(int deficulty) {
+        this.deficulty = deficulty;
+    }
 
     private List<Brick> bricks;
-    
 
     /**
      * @param bricks List of bricks that contain level info
@@ -36,6 +43,13 @@ public class LevelData {
     public LevelData(List<Brick> bricks) {
         this.bricks = bricks;
         random = new Random();
+
+    }
+
+    public LevelData(List<Brick> bricks, int deficulty) {
+        this(bricks);
+        this.deficulty = deficulty;
+        System.out.println("le niveau de deficulte est " + deficulty);
     }
 
     /**
@@ -112,12 +126,16 @@ public class LevelData {
      * @return The corresponding Brick object.
      */
     private Brick createBrickFromInfo(BrickInfo info) {
-        TYPE_BONUS type = Bonus.typeOfTheBrick(random.nextInt(100));
+        TYPE_BONUS type = Bonus.typeOfTheBrick(deficulty);
+        if (type != null)
+            System.out.println("le type du bonus choisie est " + type.name());
         switch (info.getType()) {
             case "NormalBrick":
                 return new NormalBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
             case "StrongBrick":
                 return new StrongBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
+                case "PowerUpBrick":
+                return new PowerUpBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
             default:
                 System.out.println("Unknown brick type: " + info.getType());
                 return null;
