@@ -87,7 +87,7 @@ public class Bonus extends Sprite {
             return TYPE_BONUS.POINTS_100;
         else if (score <= 60)
             return TYPE_BONUS.POINTS_500;
-		else if (score <= 65)
+		else if (score <= 100)
             return TYPE_BONUS.LASER;
 		else if (score <= 70)
             return TYPE_BONUS.TIR;
@@ -95,6 +95,9 @@ public class Bonus extends Sprite {
             return null;
     }
     
+	public double getVelocity(){
+		return yVelocity;
+	}
 
     // Method to set the image of the bonus based on its type
     public void setImage() {

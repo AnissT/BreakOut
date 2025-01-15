@@ -20,17 +20,13 @@ public class TirTest {
     public void initialTest(){
         //Tests initial position of the paddle
         assertEquals(20, tir.x, delta);
-        assertEquals(20, tir.x, delta);
+        assertEquals(20, tir.y, delta);
     }
 
     @Test
     public void moveTest(){
         double old_y = tir.y;
         tir.move();
-        assertEquals(old_y + tir.getYVelocity(), tir.y, delta); // Vérifier que la position a été mise à jour
+        assertEquals(old_y - tir.getYVelocity(), tir.y, delta); // Vérifier que la position a été mise à jour
     }
-    
-
-    
-
 }

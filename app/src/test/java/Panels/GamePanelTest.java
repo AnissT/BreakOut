@@ -32,7 +32,7 @@ public class GamePanelTest {
     public void setUp() {
         Platform.runLater(() -> {
             gamePanel = new GamePanel(1);
-            bricks = gamePanel.getBricks();
+            bricks = gamePanel.getbricks();
         });
     }
 

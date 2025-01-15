@@ -63,12 +63,22 @@ public class GamePanel extends SuperClassPanel {
   // Raquette du joueur
   private Paddle paddle;
 
+  private Paddle paddle2;
+
   public Paddle getPaddle() {
+    return paddle;
+  }
+
+  public Paddle getPaddle2() {
     return paddle;
   }
 
   public void setPaddle(Paddle paddle) {
     this.paddle = paddle;
+  }
+
+  public void setPaddle2(Paddle paddle2) {
+    this.paddle2 = paddle2;
   }
 
   // Balle du jeu
@@ -112,6 +122,7 @@ public class GamePanel extends SuperClassPanel {
 
   // Variable qui compte le score
   private int score;
+  private int score;
 
   // Méthode pour ajouter des points au score
   public void addScore(int points) {
@@ -121,8 +132,14 @@ public class GamePanel extends SuperClassPanel {
 
   // Getter pour le score
   public int getScore() {
+
+  // Getter pour le score
+  public int getScore() {
     return score;
   }
+
+  private void updateScoreDisplay() {
+    if (toolBar != null) { // Vérifie que la barre d'outils est définie
 
   private void updateScoreDisplay() {
     if (toolBar != null) { // Vérifie que la barre d'outils est définie
@@ -130,8 +147,16 @@ public class GamePanel extends SuperClassPanel {
     }
   }
 
+  private boolean isDuo;
+
+  public boolean isDuo() {
+    return isDuo;
+  }
+
   // Constructeur vide de la classe GamePanel, spécialement pour les classes test
   public GamePanel() {
+    // Appel au constructeur de la superclasse avec une image vide (ou une image par
+    // défaut) et un ID
     // Appel au constructeur de la superclasse avec une image vide (ou une image par
     // défaut) et un ID
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
@@ -144,6 +169,8 @@ public class GamePanel extends SuperClassPanel {
 
     random = new Random();
     bonus = new ArrayList<>();
+    tirs = new ArrayList<>();
+    lasers = new ArrayList<>();
     tirs = new ArrayList<>();
     lasers = new ArrayList<>();
     this.canvas.setWidth(WIDTH);
@@ -168,6 +195,8 @@ public class GamePanel extends SuperClassPanel {
     bonus = new ArrayList<>();
     tirs = new ArrayList<>();
     lasers = new ArrayList<>();
+    tirs = new ArrayList<>();
+    lasers = new ArrayList<>();
 
     // Définition des dimensions du canvas
     this.canvas.setWidth(WIDTH);
@@ -179,6 +208,67 @@ public class GamePanel extends SuperClassPanel {
     try {
       paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
           450 - toolBar.HEIGHT, 100, 20,
+          this);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    // Initialisation de la balle
+    try {
+      ball = new Ball(paddle.getX() + paddle.getWidth() / 2, paddle.getY() - 20, 20, 3, 5, this,
+          new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+      ball = new Ball(450, 200, 20, 0, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    // Liste de balles (ajoute la première balle)
+    balls = new ArrayList<>();
+    balls.add(ball);
+
+    // Remplissage de la grille de briques
+
+    LevelData data = new LevelData(bricks);
+    data.loadLevel("levels/Level" + level + ".json");
+    for (Brick brick : bricks) {
+      System.out.println(brick.getHealth());
+    }
+
+    // Mise à jour du panneau et démarrage de l'animation
+    updatePane();
+
+  }
+
+  // Constructeur GamePanel pour duo
+  public GamePanel(int level, boolean isDuo) {
+    // Appelle le constructeur de la superclasse avec une image de fond
+    super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
+    this.isDuo = isDuo;
+    this.level = level;
+    toolBar = new GamePanelToolBar();
+    toolBar.gamePanel = this;
+    getChildren().add(toolBar);
+
+    random = new Random();
+
+    // Initialisation de la liste contenant les bonus actifs
+    bonus = new ArrayList<>();
+    tirs = new ArrayList<>();
+    lasers = new ArrayList<>();
+
+    // Définition des dimensions du canvas
+    this.canvas.setWidth(WIDTH);
+    this.canvas.setHeight(HEIGHT);
+    canvas.setLayoutX(0);
+    canvas.setLayoutY(toolBar.HEIGHT);
+
+    // Initialisation de la raquette
+    try {
+      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
+          450 - toolBar.HEIGHT, 100, 20,
+          this);
+      paddle2 = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
+          400 - toolBar.HEIGHT, 100, 20,
           this);
     } catch (Exception e) {
       e.printStackTrace();
@@ -259,7 +349,8 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Active un bonus en fonction de son type
-  public void activateBonus(TYPE_BONUS type) {
+  public void activateBonus(Paddle paddle, Bonus b) {
+    TYPE_BONUS type = b.getType();
     switch (type) {
       case FAST_PADDLE:
         paddle.increaseMaxVelocity();
@@ -283,14 +374,18 @@ public class GamePanel extends SuperClassPanel {
 
         break;
       case FAST_BALL:
-        ball.setXVelocity(ball.getXVelocity() * 1.5);
-        ball.setYVelocity(ball.getYVelocity() * 1.5);
+        for (Ball ball : balls) {
+          ball.setXVelocity(ball.getXVelocity() * 1.25);
+          ball.setYVelocity(ball.getYVelocity() * 1.25);
+        }
         paddle.setState(State.FAST);
         addScore(10);
         break;
       case SLOW_BALL:
-        ball.setXVelocity(ball.getXVelocity() * 0.75);
-        ball.setYVelocity(ball.getYVelocity() * 0.75);
+        for (Ball ball : balls) {
+          ball.setXVelocity(ball.getXVelocity() * 0.75);
+          ball.setYVelocity(ball.getYVelocity() * 0.75);
+        }
         paddle.setState(State.SLOW);
         addScore(-5);
         break;
@@ -301,13 +396,13 @@ public class GamePanel extends SuperClassPanel {
 
       case TIR:
         paddle.setState(State.FIREBALL);
-        Tir t = new Tir(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 60, 100);
+        Tir t = new Tir(b.getX(), paddle.getY(), 60, 100);
         tirs.add(t);
         break;
 
       case LASER:
         paddle.setState(State.FIREBALL);
-        Laser l = new Laser(paddle.getX() + paddle.getWidth() / 2, paddle.getY(), 78, this);
+        Laser l = new Laser(b.getX(), paddle.getY(), 60, this);
         lasers.add(l);
         break;
       case FIRE_BALL:
@@ -315,18 +410,14 @@ public class GamePanel extends SuperClassPanel {
         addScore(25);
         break;
       case POINTS_50:
-        // Attente de l'implémentation ou à décider
         addScore(50);
         break;
       case POINTS_100:
-        // Attente de l'implémentation ou à décider
         addScore(100);
         break;
       case POINTS_500:
-        // Attente de l'implémentation ou à décider
         addScore(500);
         break;
-
       default:
         break;
     }
@@ -392,14 +483,21 @@ public class GamePanel extends SuperClassPanel {
     gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight()); // Efface le canvas
     handlekeyAndMouseINputs();
     paddle.moveKeyboard();
+    if (isDuo) {
+      paddle2.moveKeyboard();
+    }
     fillBrick(); // Dessine les briques
-    paddle.moveKeyboard(); // Gère les mouvements de la raquette
     drawSprite(paddle); // Dessine la raquette
-    paddle.moveKeyboard(); // Gère les mouvements de la raquette
+    if (isDuo) {
+      drawSprite(paddle2); // Dessine la raquette
+    }
     for (Ball ball : balls) {
       drawSprite(ball); // Dessine chaque balle
       ball.move(); // Déplace chaque balle
       CollisionHandler.HandleBallPaddleCollision(ball, paddle); // Collision balle/raquette
+      if (isDuo) {
+        CollisionHandler.HandleBallPaddleCollision(ball, paddle2); // Collision balle/raquette
+      }
       CollisionHandler.HandleSpriteGamepanelCollision(ball, this); // Collision avec le panneau
       for (Brick brick : bricks) {
         if (!brick.isBroken()) {
@@ -409,10 +507,7 @@ public class GamePanel extends SuperClassPanel {
       // Supprimer les balles qui sortent des limites
       removeOffScreenBalls();
     }
-    if (bonus.size() != 0) {
-      moveBonus();
-      drawBonus();
-    }
+
     if (bonus.size() != 0) {
       moveBonus();
       drawBonus();
@@ -422,7 +517,10 @@ public class GamePanel extends SuperClassPanel {
     while (it.hasNext()) {
       Bonus b = it.next();
       boolean rm = CollisionHandler.HandleBonusPaddleCollision(b, paddle, this);
-      if (rm) {
+      if (isDuo) {
+        rm = rm | CollisionHandler.HandleBonusPaddleCollision(b, paddle2, this);
+      }
+      if (rm || b.getY() > this.getHeight()) {
         it.remove();
       }
     }
@@ -435,7 +533,7 @@ public class GamePanel extends SuperClassPanel {
       for (Brick brick : bricks) {
         rm = rm || CollisionHandler.HandleTirBrickCollision(t, brick);
       }
-      if (rm || t.isDestroy()) {
+      if (rm || t.isDestroy() || t.getY() < 0) {
         it2.remove();
       }
     }
@@ -466,10 +564,6 @@ public class GamePanel extends SuperClassPanel {
       drawLaser();
     }
 
-    for (Brick brick : bricks) {
-      if (!brick.isBroken())
-        CollisionHandler.HandleBallBrickCollision(ball, brick, this);
-    }
     // Vérifie si le joueur a perdu
     if (isLosing()) {
       SoundLauncher.play(GamePanel.class.getResource("/audio/bb-gameover.wav").toString());
@@ -493,7 +587,6 @@ public class GamePanel extends SuperClassPanel {
       switch (event.getCode()) {
         case SPACE:
           if (islocked) {
-
             islocked = false;
             timeline.play();
           } else {
@@ -507,6 +600,16 @@ public class GamePanel extends SuperClassPanel {
         case LEFT:
           paddle.setLeftDir(true); // Mouvement à gauche de la raquette
           break;
+        case Q:
+          if (isDuo) {
+            paddle2.setLeftDir(true); // Mouvement à gauche de la raquette
+          }
+          break;
+        case D:
+          if (isDuo) {
+            paddle2.setRightDir(true); // Mouvement à gauche de la raquette
+          }
+          break;
         default:
           break;
       }
@@ -519,6 +622,16 @@ public class GamePanel extends SuperClassPanel {
           break;
         case LEFT:
           paddle.setLeftDir(false); // Arrêt du mouvement à gauche
+          break;
+        case Q:
+          if (isDuo) {
+            paddle2.setLeftDir(false); // Mouvement à gauche de la raquette
+          }
+          break;
+        case D:
+          if (isDuo) {
+            paddle2.setRightDir(false); // Mouvement à gauche de la raquette
+          }
           break;
         default:
           break;
