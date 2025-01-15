@@ -14,7 +14,7 @@ public class Laser extends Sprite {
     private boolean isDestroy;
 
     // Static variable representing the laser's lifetime in seconds
-    public static double timeLife = 3;
+    public static double timeLife = 1;
 
     // Instance variables for the laser's dimensions
     private double width;
