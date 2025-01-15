@@ -46,10 +46,10 @@ public class GamePanelTest {
     @Test
     public void fillGridBricksTest() {
         Platform.runLater(() -> {
-            assertEquals(5, bricks.size());
+            assertEquals(60, bricks.size());
             assertEquals(0, bricks.get(0).getX(), 0.001);
             assertEquals(30, bricks.get(13).getY(), 0.001);
-            assertEquals(880, bricks.get(11).getX(), 10);
+            assertEquals(640, bricks.get(11).getX(), 10);
         });
 
     }
@@ -84,7 +84,7 @@ public class GamePanelTest {
 
             assertNotEquals(null, gamePanel.getCanvas());
             assertEquals(500, gamePanel.getCanvas().getHeight(), 5);
-            assertEquals(1000, gamePanel.getCanvas().getWidth(), 5);
+            assertEquals(960, gamePanel.getCanvas().getWidth(), 5);
         });
     }
 

@@ -4,6 +4,7 @@ import static org.mockito.Mockito.*;
 import static org.junit.Assert.*;
 
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
@@ -29,42 +30,8 @@ public class LaserTest {
 
     ArrayList<Brick> grid;
 
-
-
-    @Before
-    public void setUp() {
-        // Utiliser notre TestGamePanel au lieu du mock
-        gamePanelMock =  mock(GamePanel.class);
-        gamePanelMock.setPrefHeight(400.0);
-        
-        brick0 = mock(Brick.class);
-        brick1 = mock(Brick.class);
-        brick2 = mock(Brick.class);
-
-        // Préparation des données simulées pour les briques
-        grid = new ArrayList<>();
-
-        when(brick0.getY()).thenReturn(300.0);
-        when(brick0.getX()).thenReturn(100.0);
-        when(brick0.getWidth()).thenReturn(80.0);
-        when(brick0.isBroken()).thenReturn(false);
-        
-        when(brick1.getY()).thenReturn(200.0);
-        when(brick1.getX()).thenReturn(100.0);
-        when(brick1.getWidth()).thenReturn(80.0);
-        when(brick1.isBroken()).thenReturn(false);
-
-        when(brick2.getY()).thenReturn(200.0);
-        when(brick2.getX()).thenReturn(150.0);
-        when(brick2.getWidth()).thenReturn(80.0);
-        when(brick2.isBroken()).thenReturn(false);
-
-        grid.add(brick0);
-        grid.add(brick1);
-        grid.add(brick2);
-
-        when(gamePanelMock.getbricks()).thenReturn(grid);
-
+    @BeforeClass
+    public static void initToolkit() {
         try {
             Platform.startup(() -> {
                 // Initialisation du toolkit JavaFX
@@ -73,6 +40,41 @@ public class LaserTest {
         } catch (IllegalStateException e) {
             // Ignore si le toolkit est déjà initialisé
         }
+    }
+
+    @Before
+    public void setUp() {
+        Platform.runLater(() -> {
+            gamePanelMock = mock(GamePanel.class);
+            gamePanelMock.setPrefHeight(400.0);
+            
+            brick0 = mock(Brick.class);
+            brick1 = mock(Brick.class);
+            brick2 = mock(Brick.class);
+
+            grid = new ArrayList<>();
+
+            when(brick0.getY()).thenReturn(300.0);
+            when(brick0.getX()).thenReturn(100.0);
+            when(brick0.getWidth()).thenReturn(80.0);
+            when(brick0.isBroken()).thenReturn(false);
+            
+            when(brick1.getY()).thenReturn(200.0);
+            when(brick1.getX()).thenReturn(100.0);
+            when(brick1.getWidth()).thenReturn(80.0);
+            when(brick1.isBroken()).thenReturn(false);
+
+            when(brick2.getY()).thenReturn(200.0);
+            when(brick2.getX()).thenReturn(150.0);
+            when(brick2.getWidth()).thenReturn(80.0);
+            when(brick2.isBroken()).thenReturn(false);
+
+            grid.add(brick0);
+            grid.add(brick1);
+            grid.add(brick2);
+
+            when(gamePanelMock.getbricks()).thenReturn(grid);
+        });
     }
 
     @Test
