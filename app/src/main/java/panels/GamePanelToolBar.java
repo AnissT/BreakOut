@@ -23,10 +23,6 @@ public class GamePanelToolBar extends SuperClassPanel {
     // Déclarer une variable Text pour le score
     private Text scoreText;
 
-    // Texte pour afficher les vies
-    private Text livesText; 
-
-
     /**
      * Constructeur de la classe GamePanelToolBar.
      * Initialise les composants visuels de la barre d'outils, y compris le score et les boutons.
@@ -52,12 +48,6 @@ public class GamePanelToolBar extends SuperClassPanel {
         scoreText.setFill(Color.LIME); // Couleur du texte en vert néon
         scoreText.setStyle("-fx-min-width: 100px;"); // Fixer une largeur minimale pour éviter le redimensionnement
 
-        // Initialisation du texte pour afficher les vies
-        livesText = new Text("Vies : 2");
-        livesText.setFont(Font.font("Audiowide", 20));
-        livesText.setFill(Color.CYAN); // Couleur différente pour les vies
-        livesText.setStyle("-fx-min-width: 100px;");
-
         // Création d'un bouton "Quitter la partie"
         Button quit = new Button("Quitter la partie");
         quit.setStyle("-fx-background-color: #ff0000; -fx-text-fill: white; -fx-font-size: 14px;");
@@ -78,10 +68,12 @@ public class GamePanelToolBar extends SuperClassPanel {
 
         // Création d'un conteneur HBox pour aligner les éléments horizontalement
         HBox hbox = new HBox();
-        hbox.getChildren().addAll(scoreText, livesText, quit, parameters); 
-        hbox.setSpacing(30);
-        hbox.setPrefHeight(HEIGHT);
-    
+        // Ajouter le texte (score) et les boutons dans l'HBox
+        hbox.getChildren().addAll(scoreText, quit, parameters);
+        hbox.setSpacing(30); // Espacement entre les éléments dans l'HBox
+        hbox.setPrefHeight(HEIGHT); // Définir la hauteur préférée de l'HBox
+
+        // Ajouter l'HBox au panneau principal
         getChildren().add(hbox);
     }
 
@@ -92,14 +84,5 @@ public class GamePanelToolBar extends SuperClassPanel {
      */
     public void updateScoreDisplay(int score) {
         scoreText.setText("Score : " + score);
-    }
-
-    /**
-    * Met à jour l'affichage des vies dans la barre d'outils.
-    * 
-    * @param lives Le nombre de vies restantes à afficher.
-    */
-    public void updateLivesDisplay(int lives) {
-        livesText.setText("Vies : " + lives);
     }
 }
