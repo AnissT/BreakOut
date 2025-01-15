@@ -38,8 +38,6 @@ public class WelcomePanel extends SuperClassPanel {
         this.seleceted_level = seleceted_level;
     }
 
-    // TODO LATER in the 3 release : variable pour gérer le mode sélectionné (non
-    // implémentée)
     protected boolean isDuo;
 
     public boolean isDuo() {
@@ -75,8 +73,8 @@ public class WelcomePanel extends SuperClassPanel {
             boxlevel.setLayoutY(250); // Position Y des icônes de niveaux
 
             // Ajout des icônes de niveaux (1 à 9)
-            for (int i = 1; i < 10; i++) {
-                LevelIcons levelIcons = new LevelIcons(0, 0, 70, 70, "/graphics/levelIcon.png", i); // Crée l'icône de
+            for (int i = 1; i < 11; i++) {
+                LevelIcons levelIcons = new LevelIcons(0, 0, 60, 60, "/graphics/levelIcon.png", i); // Crée l'icône de
                                                                                                     // niveau
                 boxlevel.getChildren().add(levelIcons); // Ajoute l'icône au conteneur de niveaux
 
@@ -84,7 +82,6 @@ public class WelcomePanel extends SuperClassPanel {
                 int levelnumber = i;
                 levelIcons.setOnMouseClicked(e -> {
                     seleceted_level = levelnumber; // Définit le niveau sélectionné
-                    System.out.println(seleceted_level); // Affiche le niveau sélectionné dans la console
                 });
             }
 
@@ -104,11 +101,11 @@ public class WelcomePanel extends SuperClassPanel {
         hBox.setLayoutX(50); // Position X des boutons
         hBox.setLayoutY(350); // Position Y des boutons
         this.getChildren().add(hBox); // Ajoute la boîte des boutons au panneau
-        highScoresButton.setId("Start_the_game");
+        highScoresButton.setId("High_score");
         highScoresButton.setOnAction(event -> showHighScores());
 
         // Add a button to select a level file
-        Button selectLevelFileButton = new Button("Play My own level"); // Button for selecting a level file
+        Button selectLevelFileButton = new Button("Play Myown level"); // Button for selecting a level file
         selectLevelFileButton.setId("Select_Level_File"); // CSS identifier for the select level button
         hBox.getChildren().add(selectLevelFileButton); // Add the new button to the existing button box
 

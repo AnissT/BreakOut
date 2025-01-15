@@ -150,6 +150,8 @@ public class GamePanel extends SuperClassPanel {
   public GamePanel() {
     // Appel au constructeur de la superclasse avec une image vide (ou une image par
     // défaut) et un ID
+    // Appel au constructeur de la superclasse avec une image vide (ou une image par
+    // défaut) et un ID
     super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
     // Initialisation des variables
     toolBar = new GamePanelToolBar();
@@ -157,6 +159,8 @@ public class GamePanel extends SuperClassPanel {
     getChildren().add(toolBar);
     random = new Random();
     bonus = new ArrayList<>();
+    tirs = new ArrayList<>();
+    lasers = new ArrayList<>();
     tirs = new ArrayList<>();
     lasers = new ArrayList<>();
     this.canvas.setWidth(WIDTH);
@@ -197,7 +201,8 @@ public class GamePanel extends SuperClassPanel {
 
     // Remplissage de la grille de briques
 
-    LevelData data = new LevelData(bricks);
+    LevelData data = new LevelData(bricks, level * 100);
+
     data.loadLevel("levels/Level" + level + ".json");
 
     // Mise à jour du panneau et démarrage de l'animation
@@ -295,7 +300,7 @@ public class GamePanel extends SuperClassPanel {
         addScore(-5);
         break;
       case ONE_UP:
-        // Attente de l'implémentation
+        addLife(); // Ajoute une vie
         addScore(30);
         break;
 
@@ -348,12 +353,7 @@ public class GamePanel extends SuperClassPanel {
 
   // Vérifie si la ou les balles sont tombées en dehors de l'écran
   private boolean isLosing() {
-    for (Ball ball : balls) {
-      if (ball.getY() < getHeight()) { // Si une balle est encore sur l'écran
-        return false; // La partie continue, car il reste des balles
-      }
-    }
-    return true; // Toutes les balles sont sorties, la partie est perdue
+    return lives < 0;
   }
 
   /**
@@ -404,7 +404,9 @@ public class GamePanel extends SuperClassPanel {
         CollisionHandler.HandleBallPaddleCollision(ball, paddle2); // Collision balle/raquette
       }
       CollisionHandler.HandleSpriteGamepanelCollision(ball, this); // Collision avec le panneau
-      for (Brick brick : bricks) {
+      Iterator<Brick> iterator = bricks.iterator();
+      while (iterator.hasNext()) {
+        Brick brick = iterator.next();
         if (!brick.isBroken()) {
           CollisionHandler.HandleBallBrickCollision(ball, brick, this); // Collision balle/brique
         }
@@ -412,6 +414,8 @@ public class GamePanel extends SuperClassPanel {
       // Supprimer les balles qui sortent des limites
       removeOffScreenBalls();
     }
+
+    checkBallOutOfBounds();
 
     if (bonus.size() != 0) {
       moveBonus();
@@ -584,6 +588,107 @@ public class GamePanel extends SuperClassPanel {
     // Ajouter les nouvelles balles à la liste
     balls.add(ball1);
     balls.add(ball2);
+  }
+
+  // les vies du joueur
+  private int lives = 2; // Initialisation à 2 vies
+
+  public int getLives() {
+    return lives;
+  }
+
+  public void setLives(int lives) {
+    this.lives = lives;
+  }
+
+  /**
+   * Ajoute une vie au joueur.
+   * - Incrémente le nombre de vies.
+   * - Met à jour l'affichage des vies dans la barre d'outils.
+   */
+  public void addLife() {
+    lives++;
+    toolBar.updateLivesDisplay(lives); // Met à jour l'affichage des vies
+  }
+
+  /**
+   * Gère la perte d'une vie du joueur.
+   * - Décrémente le nombre de vies.
+   * - Met à jour l'affichage des vies dans la barre d'outils.
+   * - Si le joueur a encore des vies, réinitialise les balles et la raquette
+   * après un délai de 2 secondes.
+   * - Si le joueur n'a plus de vies, déclenche un "Game Over".
+   */
+  public void loseLife() {
+    lives--;
+    toolBar.updateLivesDisplay(lives); // Met à jour l'affichage des vies
+
+    if (lives > 0) {
+      // Relancer les balles après un délai
+      timeline.stop(); // Arrête l'animation
+      new java.util.Timer().schedule(
+          new java.util.TimerTask() {
+            @Override
+            public void run() {
+              resetBallsAndPaddle(); // Réinitialise les balles et la raquette
+              timeline.play(); // Relance l'animation
+            }
+          },
+          2000 // Délai de 2 secondes avant de relancer
+      );
+    } else {
+      // Game Over si plus de vies
+      SoundLauncher.play(GamePanel.class.getResource("/audio/bb-gameover.wav").toString());
+      getStackPanel().changeGameToLoser();
+      timeline.stop();
+    }
+  }
+
+  /**
+   * Réinitialise toutes les balles et la raquette à leur position de départ.
+   * - Replace la raquette au centre de l'écran.
+   * - Supprime toutes les balles actuelles et en ajoute une nouvelle au-dessus de
+   * la raquette.
+   */
+  private void resetBallsAndPaddle() {
+    // Réinitialiser la position de la raquette
+    paddle.setX(450); // Centre de l'écran en X
+    paddle.setY(450 - toolBar.HEIGHT); // Position en Y (au-dessus du bas de l'écran)
+
+    // Réinitialiser toutes les balles
+    balls.clear(); // Supprime toutes les balles actuelles
+
+    // Ajouter une nouvelle balle au centre de la raquette
+    Ball newBall = new Ball(
+        paddle.getX() + paddle.getWidth() / 2, // Position X : centre de la raquette
+        paddle.getY() - 20, // Position Y : légèrement au-dessus de la raquette
+        20, // Diamètre de la balle
+        3, // Vitesse initiale en X
+        -5, // Vitesse initiale en Y
+        this, // Référence au GamePanel
+        ball.getImage() // Image de la balle
+    );
+    balls.add(newBall); // Ajoute la nouvelle balle à la liste
+  }
+
+  /**
+   * Vérifie si toutes les balles sont sorties de l'écran.
+   * Si toutes les balles sont sorties, appelle la méthode `loseLife()` pour
+   * diminuer la vie du joueur.
+   */
+  private void checkBallOutOfBounds() {
+    boolean allBallsOut = true; // Supposons que toutes les balles sont sorties
+
+    for (Ball ball : balls) {
+      if (ball.getY() <= HEIGHT) { // Si une balle est encore dans l'écran
+        allBallsOut = false; // Toutes les balles ne sont pas sorties
+        break;
+      }
+    }
+
+    if (allBallsOut) {
+      loseLife(); // Diminuer la vie seulement si toutes les balles sont sorties
+    }
   }
 
 }

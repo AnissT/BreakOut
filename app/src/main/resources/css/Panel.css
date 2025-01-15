@@ -26,7 +26,7 @@
 }
 
 
-#Start_the_game , #myownlevel ,#Select_Level_File{
+#Start_the_game , #myownlevel,#Select_Level_File ,#High_score {
     -fx-background-color: black;
     -fx-font-weight: bold;
     -fx-text-fill: white;
@@ -78,7 +78,7 @@
     -fx-font-size: 50;
 }
 
-#NextLevel {
+#NextLevel,#Retour,#save {
     -fx-text-fill: white;
     -fx-font-family: Verdana;
     -fx-font-weight: bold;

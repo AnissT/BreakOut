@@ -1,5 +1,7 @@
 package Sprite;
 
+import java.util.Random;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -16,7 +18,7 @@ public class Bonus extends Sprite {
     private TYPE_BONUS type;
 
     // Paths to the images for each type of bonus
-    private String pathFastPaddle = "/graphics/Fast.png";
+    private String pathFastPaddle = "/graphics/fastg.png";
     private String pathSlowPaddle = "/graphics/Slow.png";
     private String pathIncreaseWidthPaddle = "/graphics/Widthi.png";
     private String pathDecreaseWidthPaddle = "/graphics/WidthD.png";
@@ -62,37 +64,44 @@ public class Bonus extends Sprite {
         this.setImage(); // Set the appropriate image based on the type
     }
 
-    public static TYPE_BONUS typeOfTheBrick(int score) {
-        if (score <= 5)
-            return TYPE_BONUS.FAST_PADDLE;
-        else if (score <= 10)
-            return TYPE_BONUS.SLOW_PADDLE;
-        else if (score <= 15)
-            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
-        else if (score <= 20)
-            return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
-        else if (score <= 25)
-            return TYPE_BONUS.THREE_BALL;
-        else if (score <= 30)
-            return TYPE_BONUS.FAST_BALL;
-        else if (score <= 35)
-            return TYPE_BONUS.SLOW_BALL;
-        else if (score <= 40)
-            return TYPE_BONUS.ONE_UP;
-        else if (score <= 45)
-            return TYPE_BONUS.FIRE_BALL;
-        else if (score <= 50)
-            return TYPE_BONUS.POINTS_50;
-        else if (score <= 55)
-            return TYPE_BONUS.POINTS_100;
-        else if (score <= 60)
-            return TYPE_BONUS.POINTS_500;
-        else if (score <= 65)
-            return TYPE_BONUS.LASER;
-        else if (score <= 70)
-            return TYPE_BONUS.TIR;
-        else
-            return null;
+    public static TYPE_BONUS typeOfTheBrick(int difficulty) {
+        Random random = new Random();
+        int rand = random.nextInt(difficulty);
+        System.out.println("le niveau de dificulte est " + difficulty);
+        System.out.println("le niveau de dificulte est " + rand);
+
+        boolean isbonusnull = (rand % 2 == 0) ? true : false;
+        if (!isbonusnull) {
+            if (rand >= 0 && rand < 50) // 50 chances sur la plage
+                return TYPE_BONUS.FAST_PADDLE;
+            else if (rand >= 50 && rand < 150) // 100 chances
+                return TYPE_BONUS.THREE_BALL;
+            else if (rand >= 150 && rand < 250) // 100 chances
+                return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
+            else if (rand >= 250 && rand < 350) // 100 chances
+                return TYPE_BONUS.TIR;
+            else if (rand >= 350 && rand < 450) // 100 chances
+                return TYPE_BONUS.POINTS_500;
+            else if (rand >= 450 && rand < 550) // 100 chances
+                return TYPE_BONUS.FAST_BALL;
+            else if (rand >= 550 && rand < 650) // 100 chances
+                return TYPE_BONUS.SLOW_BALL;
+            else if (rand >= 650 && rand < 750) // 100 chances
+                return TYPE_BONUS.ONE_UP;
+            else if (rand >= 750 && rand < 850) // 100 chances
+                return TYPE_BONUS.FIRE_BALL;
+            else if (rand >= 850 && rand < 900) // 50 chances
+                return TYPE_BONUS.POINTS_50;
+            else if (rand >= 900 && rand < 950) // 50 chances
+                return TYPE_BONUS.POINTS_100;
+            else if (rand >= 950 && rand < 975) // 25 chances
+                return TYPE_BONUS.SLOW_PADDLE;
+            else if (rand >= 975 && rand < 990) // 15 chances
+                return TYPE_BONUS.LASER;
+            else if (rand >= 990 && rand < 1000) // 10 chances
+                return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
+        }
+        return null;
     }
 
     public double getVelocity() {
