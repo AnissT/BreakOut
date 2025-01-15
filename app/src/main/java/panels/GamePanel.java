@@ -122,7 +122,6 @@ public class GamePanel extends SuperClassPanel {
 
   // Variable qui compte le score
   private int score;
-  private int score;
 
   // Méthode pour ajouter des points au score
   public void addScore(int points) {
@@ -132,14 +131,8 @@ public class GamePanel extends SuperClassPanel {
 
   // Getter pour le score
   public int getScore() {
-
-  // Getter pour le score
-  public int getScore() {
     return score;
   }
-
-  private void updateScoreDisplay() {
-    if (toolBar != null) { // Vérifie que la barre d'outils est définie
 
   private void updateScoreDisplay() {
     if (toolBar != null) { // Vérifie que la barre d'outils est définie
