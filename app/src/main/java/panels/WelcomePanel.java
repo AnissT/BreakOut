@@ -74,7 +74,7 @@ public class WelcomePanel extends SuperClassPanel {
 
             // Ajout des icônes de niveaux (1 à 9)
             for (int i = 1; i < 11; i++) {
-                LevelIcons levelIcons = new LevelIcons(0, 0, 70, 70, "/graphics/levelIcon.png", i); // Crée l'icône de
+                LevelIcons levelIcons = new LevelIcons(0, 0, 60, 60, "/graphics/levelIcon.png", i); // Crée l'icône de
                                                                                                     // niveau
                 boxlevel.getChildren().add(levelIcons); // Ajoute l'icône au conteneur de niveaux
 

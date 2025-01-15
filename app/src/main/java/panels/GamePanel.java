@@ -169,68 +169,6 @@ public class GamePanel extends SuperClassPanel {
     canvas.setLayoutY(toolBar.HEIGHT);
   }
 
-  <<<<<<<HEAD
-
-  // Constructeur de la classe GamePanel
-  public GamePanel(int level) {
-    // Appelle le constructeur de la superclasse avec une image de fond
-    super(new Image(GamePanel.class.getResourceAsStream("/graphics/GameImage.jpeg")), "GamePanel");
-
-    this.level = level;
-    toolBar = new GamePanelToolBar();
-    toolBar.gamePanel = this;
-    getChildren().add(toolBar);
-
-    random = new Random();
-
-    // Initialisation de la liste contenant les bonus actifs
-    bonus = new ArrayList<>();
-    tirs = new ArrayList<>();
-    lasers = new ArrayList<>();
-    tirs = new ArrayList<>();
-    lasers = new ArrayList<>();
-
-    // Définition des dimensions du canvas
-    this.canvas.setWidth(WIDTH);
-    this.canvas.setHeight(HEIGHT);
-    canvas.setLayoutX(0);
-    canvas.setLayoutY(toolBar.HEIGHT);
-
-    // Initialisation de la raquette
-    try {
-      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
-          450 - toolBar.HEIGHT, 100, 20,
-          this);
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-    // Initialisation de la balle
-    try {
-      ball = new Ball(paddle.getX() + paddle.getWidth() / 2, paddle.getY() - 20, 20, 3, 5, this,
-          new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
-      ball = new Ball(450, 200, 20, 0, 5, this, new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-    // Liste de balles (ajoute la première balle)
-    balls = new ArrayList<>();
-    balls.add(ball);
-
-    // Remplissage de la grille de briques
-
-    LevelData data = new LevelData(bricks);
-    data.loadLevel("levels/Level" + level + ".json");
-    for (Brick brick : bricks) {
-      System.out.println(brick.getHealth());
-    }
-
-    // Mise à jour du panneau et démarrage de l'animation
-    updatePane();
-
-  }
-
   // Constructeur GamePanel pour duo
   public GamePanel(int level, boolean isDuo) {
     this();
@@ -242,11 +180,7 @@ public class GamePanel extends SuperClassPanel {
       paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/emptygift.png")), 450,
           450 - toolBar.HEIGHT, 100, 20,
           this);
-<<<<<<< HEAD
-      paddle2 = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/fastgift.png")), 450,
-=======
       paddle2 = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/emptygift.png")), 450,
->>>>>>> d75f5329e1514f9114b85aa1021fe75c93240b7b
           400 - toolBar.HEIGHT, 100, 20,
           this);
     } catch (Exception e) {
@@ -481,15 +415,9 @@ public class GamePanel extends SuperClassPanel {
       removeOffScreenBalls();
     }
 
-<<<<<<< HEAD
-    if (bonus.size() != 0)
-
-    {
-=======
     checkBallOutOfBounds();
 
     if (bonus.size() != 0) {
->>>>>>> d75f5329e1514f9114b85aa1021fe75c93240b7b
       moveBonus();
       drawBonus();
     }

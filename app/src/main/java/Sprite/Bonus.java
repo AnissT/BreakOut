@@ -64,7 +64,6 @@ public class Bonus extends Sprite {
         this.setImage(); // Set the appropriate image based on the type
     }
 
-<<<<<<< HEAD
     public static TYPE_BONUS typeOfTheBrick(int difficulty) {
         Random random = new Random();
         int rand = random.nextInt(difficulty);
@@ -108,44 +107,6 @@ public class Bonus extends Sprite {
     public double getVelocity() {
         return yVelocity;
     }
-=======
-    public static TYPE_BONUS typeOfTheBrick(int score) {
-        if (score <= 5)
-            return TYPE_BONUS.FAST_PADDLE;
-        else if (score <= 10)
-            return TYPE_BONUS.SLOW_PADDLE;
-        else if (score <= 15)
-            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
-        else if (score <= 20)
-            return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
-        else if (score <= 25)
-            return TYPE_BONUS.THREE_BALL;
-        else if (score <= 30)
-            return TYPE_BONUS.FAST_BALL;
-        else if (score <= 35)
-            return TYPE_BONUS.SLOW_BALL;
-        else if (score <= 40)
-            return TYPE_BONUS.ONE_UP;
-        else if (score <= 45)
-            return TYPE_BONUS.FIRE_BALL;
-        else if (score <= 50)
-            return TYPE_BONUS.POINTS_50;
-        else if (score <= 55)
-            return TYPE_BONUS.POINTS_100;
-        else if (score <= 60)
-            return TYPE_BONUS.POINTS_500;
-        else if (score <= 65)
-            return TYPE_BONUS.LASER;
-        else if (score <= 70)
-            return TYPE_BONUS.TIR;
-        else
-            return null;
-    }
-
-    public double getVelocity() {
-        return yVelocity;
-    }
->>>>>>> d75f5329e1514f9114b85aa1021fe75c93240b7b
 
     // Method to set the image of the bonus based on its type
     public void setImage() {
