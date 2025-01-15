@@ -282,7 +282,8 @@ public class GamePanel extends SuperClassPanel {
 
     // Remplissage de la grille de briques
 
-    LevelData data = new LevelData(bricks);
+    LevelData data = new LevelData(bricks, level * 100);
+
     data.loadLevel("levels/Level" + level + ".json");
     for (Brick brick : bricks) {
       System.out.println(brick.getHealth());

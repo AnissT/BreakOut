@@ -16,8 +16,6 @@ import Sprite.Brick;
 import Sprite.NormalBrick;
 import Sprite.StrongBrick;
 
-
-
 /**
  * @author Zhang Wenxiang
  */
@@ -26,9 +24,17 @@ public class LevelData {
     private Random random;
 
     public static final String LEVEL_PATH = "levels/";
+    private int deficulty;
+
+    public int getDeficulty() {
+        return deficulty;
+    }
+
+    public void setDeficulty(int deficulty) {
+        this.deficulty = deficulty;
+    }
 
     private List<Brick> bricks;
-    
 
     /**
      * @param bricks List of bricks that contain level info
@@ -36,6 +42,13 @@ public class LevelData {
     public LevelData(List<Brick> bricks) {
         this.bricks = bricks;
         random = new Random();
+
+    }
+
+    public LevelData(List<Brick> bricks, int deficulty) {
+        this(bricks);
+        this.deficulty = deficulty;
+        System.out.println("le niveau de deficulte est " + deficulty);
     }
 
     /**
@@ -112,7 +125,7 @@ public class LevelData {
      * @return The corresponding Brick object.
      */
     private Brick createBrickFromInfo(BrickInfo info) {
-        TYPE_BONUS type = Bonus.typeOfTheBrick(random.nextInt(100));
+        TYPE_BONUS type = Bonus.typeOfTheBrick(random.nextInt(deficulty));
         switch (info.getType()) {
             case "NormalBrick":
                 return new NormalBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);
