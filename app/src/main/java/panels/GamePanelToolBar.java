@@ -53,7 +53,7 @@ public class GamePanelToolBar extends SuperClassPanel {
         scoreText.setStyle("-fx-min-width: 100px;"); // Fixer une largeur minimale pour éviter le redimensionnement
 
         // Initialisation du texte pour afficher les vies
-        livesText = new Text("Vies : 1");
+        livesText = new Text("Vies : 2");
         livesText.setFont(Font.font("Audiowide", 20));
         livesText.setFill(Color.CYAN); // Couleur différente pour les vies
         livesText.setStyle("-fx-min-width: 100px;");
