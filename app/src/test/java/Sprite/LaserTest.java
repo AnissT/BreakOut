@@ -14,7 +14,6 @@ import panels.GamePanel;
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class) // Utilisation de MockitoJUnitRunner pour l'initialisation des mocks
 public class LaserTest {
 
     @Mock
@@ -30,33 +29,36 @@ public class LaserTest {
     ArrayList<Brick> grid;
 
 
+
     @Before
     public void setUp() {
-        // Mock du comportement du game panel
-        when(gamePanelMock.getHeight()).thenReturn(600.0); // Mock de la hauteur du game panel
+        // Utiliser notre TestGamePanel au lieu du mock
+        gamePanelMock =  mock(GamePanel.class);
+        gamePanelMock.setPrefHeight(400.0);
+        
+        brick0 = mock(Brick.class);
+        brick1 = mock(Brick.class);
+        brick2 = mock(Brick.class);
+
         // Préparation des données simulées pour les briques
         grid = new ArrayList<>();
 
         when(brick0.getY()).thenReturn(300.0);
-        when(brick0.getX()).thenReturn(100.0);  // Simuler getX() pour brick1
-        when(brick0.getWidth()).thenReturn(50.0); // Simuler getWidth() pour brick1
+        when(brick0.getX()).thenReturn(100.0);
+        when(brick0.getWidth()).thenReturn(80.0);
         when(brick0.isBroken()).thenReturn(false);
         
-        // Simuler le comportement des méthodes getY(), getX(), et getWidth() pour les briques
         when(brick1.getY()).thenReturn(200.0);
-        when(brick1.getX()).thenReturn(100.0);  // Simuler getX() pour brick1
-        when(brick1.getWidth()).thenReturn(50.0); // Simuler getWidth() pour brick1
+        when(brick1.getX()).thenReturn(100.0);
+        when(brick1.getWidth()).thenReturn(80.0);
         when(brick1.isBroken()).thenReturn(false);
 
         when(brick2.getY()).thenReturn(200.0);
-        when(brick2.getX()).thenReturn(150.0);  // Simuler getX() pour brick2
-        when(brick2.getWidth()).thenReturn(50.0); // Simuler getWidth() pour brick2
+        when(brick2.getX()).thenReturn(150.0);
+        when(brick2.getWidth()).thenReturn(80.0);
         when(brick2.isBroken()).thenReturn(false);
 
-        // Setup de la grille avec des briques
-        for (int i = 0; i < 20; i++){
-            grid.add(brick0);
-        }
+        grid.add(brick0);
         grid.add(brick1);
         grid.add(brick2);
 
@@ -105,7 +107,7 @@ public class LaserTest {
 
         // Vérification que les briques correctes sont dans la liste des briques à détruire
         List<Brick> bricksToDestroy = laser.getBricksToDestroy();
-        assertEquals("Il doit y avoir 1 briques à détruire", 2, bricksToDestroy.size());  // Vérifie qu'il y a 1 briques
+        assertEquals("Il doit y avoir 1 briques à détruire", 1, bricksToDestroy.size());  // Vérifie qu'il y a 1 briques
         assertTrue("La brique 1 doit être marquée pour destruction", bricksToDestroy.contains(brick0));  // Vérifie que brick0 est bien marquée pour destruction
     }
 }

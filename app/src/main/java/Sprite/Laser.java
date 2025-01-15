@@ -109,6 +109,10 @@ public class Laser extends Sprite {
         return bricksInPath;
     }
 
+    public double getWidth(){
+        return width;
+    }
+
     public boolean isDestroy(){
         return isDestroy;
     }
