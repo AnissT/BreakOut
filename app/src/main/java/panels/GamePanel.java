@@ -214,7 +214,7 @@ public class GamePanel extends SuperClassPanel {
    * Vérifie si toutes les balles sont sorties de l'écran.
    * Si toutes les balles sont sorties, appelle la méthode `loseLife()` pour diminuer la vie du joueur.
    */
-  private void checkBallOutOfBounds() {
+  public void checkBallOutOfBounds() {
     boolean allBallsOut = true; // Supposons que toutes les balles sont sorties
 
     for (Ball ball : balls) {
@@ -451,7 +451,7 @@ public class GamePanel extends SuperClassPanel {
   }
 
   // Vérifie si la ou les balles sont tombées en dehors de l'écran
-  private boolean isLosing() {
+  public boolean isLosing() {
     return lives < 0;
   }
 
