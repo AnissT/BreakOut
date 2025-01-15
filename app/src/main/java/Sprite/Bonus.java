@@ -78,34 +78,35 @@ public class Bonus extends Sprite {
     }
 
     public static TYPE_BONUS typeByRand(int rand) {
-        if (rand >= 0 && rand < 50) // 50 chances sur la plage
+        if (rand >= 150 && rand < 250) // 50 chances sur la plage
             return TYPE_BONUS.FAST_PADDLE;
-        else if (rand >= 50 && rand < 150) // 100 chances
-            return TYPE_BONUS.THREE_BALL;
-        else if (rand >= 150 && rand < 250) // 100 chances
-            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
-        else if (rand >= 250 && rand < 350) // 100 chances
-            return TYPE_BONUS.TIR;
-        else if (rand >= 350 && rand < 450) // 100 chances
-            return TYPE_BONUS.POINTS_500;
-        else if (rand >= 450 && rand < 550) // 100 chances
+        else if (rand >= 0 && rand < 150) // 100 chances
             return TYPE_BONUS.FAST_BALL;
-        else if (rand >= 550 && rand < 650) // 100 chances
+        else if (rand >= 250 && rand < 300) // 100 chances
+            return TYPE_BONUS.POINTS_50;
+        else if (rand >= 400 && rand < 500) // 100 chances
+            return TYPE_BONUS.TIR;
+        else if (rand >= 500 && rand < 600) // 100 chances
+        return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
+        else if (rand >= 600 && rand < 750) // 100 chances
+            return TYPE_BONUS.THREE_BALL;
+        else if (rand >= 750 && rand < 825) // 100 chances
             return TYPE_BONUS.SLOW_BALL;
-        else if (rand >= 650 && rand < 750) // 100 chances
+        else if (rand >= 870 && rand < 750) // 100 chances
             return TYPE_BONUS.ONE_UP;
         else if (rand >= 750 && rand < 850) // 100 chances
             return TYPE_BONUS.FIRE_BALL;
-        else if (rand >= 850 && rand < 900) // 50 chances
-            return TYPE_BONUS.POINTS_50;
-        else if (rand >= 900 && rand < 950) // 50 chances
+        else if (rand >= 850 && rand < 875) // 50 chances
+            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
+        else if (rand >= 875 && rand < 900) // 50 chances
             return TYPE_BONUS.POINTS_100;
-        else if (rand >= 950 && rand < 975) // 25 chances
+        else if (rand >= 900 && rand < 950) // 25 chances
             return TYPE_BONUS.SLOW_PADDLE;
-        else if (rand >= 975 && rand < 990) // 15 chances
+        else if (rand >= 300 && rand < 400) // 15 chances
             return TYPE_BONUS.LASER;
-        else if (rand >= 990 && rand < 1000) // 10 chances
-            return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
+        else if (rand >= 950 && rand < 1000) // 10 chances
+            return TYPE_BONUS.POINTS_500;
+
         return null;
     }
 

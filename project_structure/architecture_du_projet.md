@@ -60,12 +60,12 @@
    - Représente l'interface principale de jeu, contenant le terrain de jeu et les contrôles associés.
    - Gère les interactions entre les éléments du jeu pendant la partie active.
 3. `GamePanelToolBar.java` :
-   - Fournit des outils ou contrôles supplémentaires liés au panneau de jeu (par exemple, paramètres).
+   - Fournit des outils ou contrôles supplémentaires liés au panneau de jeu, ainsi que le score et le nombre de vies du joueur.
 4. `Icones.java` :
    - Gère les icônes graphiques utilisées dans les panneaux.
    - Inclut des méthodes pour le rendu et la gestion des ressources d'icônes.
 5. `LevelIcons.java` :
-   - Probablement une extension de `Icones` pour gérer les icônes ou ressources spécifiques aux niveaux.
+   - Une extension de `Icones` pour gérer les icônes ou ressources spécifiques aux niveaux.
 6. `StackPanel.java` :
    - Gère les panneaux empilés dans l'interface utilisateur.
 7. `SuperClassPanel.java` :
@@ -73,7 +73,7 @@
    - Héritée par des panneaux comme `GameOver`, `GamePanel` et `WelcomePanel`.
 8. `WelcomePanel.java` :
    - Représente l'écran d'accueil ou le menu principal.
-   - Inclut des options pour démarrer le jeu ou charger des niveaux.
+   - Inclut des options pour démarrer le jeu ou charger des niveaux, jouer ses propres niveaux créés, choisir le mode de jeu.
 9. `WinnerPanel.java` :
    - Représente le panneau ou l'écran affiché lorsque le joueur gagne un niveau ou le jeu.
    - Inclut des options pour passer au niveau suivant ou consulter les scores.
@@ -97,13 +97,12 @@
    - Représente une brique standard sans propriétés ou effets spéciaux.
 6. `StrongBrick.java` :
    - Représente une brique nécessitant plusieurs coups pour être détruite.
-   - Inclut une logique pour donner un retour visuel lorsqu'elle est partiellement endommagée.
 7. `PowerUpBrick.java` :
-   - Représente une brique qui libère un power-up lorsqu'elle est détruite.
+   - Représente une brique avec plus de points de vie .
 8. `Paddle.java` :
    - Représente la raquette du joueur, contrôlée via les entrées utilisateur.
    - Inclut la logique pour le mouvement et les interactions avec la balle.
 9. `Laser.java` :
-   - Représente un laser ou projectile tiré par la raquette ou une autre entité.
+   - Représente un laser oprojectile tiré par la raquette .
 10. `Tir.java` :
-    - Représente un type spécifique de projectile ou de bonus.
+    - Représente un type spécifique de projectile  de bonus.

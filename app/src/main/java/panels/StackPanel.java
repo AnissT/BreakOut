@@ -98,7 +98,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel
         System.out.println("je suis dans la fonction de transition de welcome to game");
         getChildren().clear();
-        gamePanel = new GamePanel(actualLevel, isDuo);
+        gamePanel = new GamePanel(levelPath, isDuo);
         gamePanel.setStackPanel(this);
 
         gamePanel.toolBar.setStackPanel(this);
