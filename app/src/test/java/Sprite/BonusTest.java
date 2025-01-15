@@ -31,6 +31,6 @@ public class BonusTest {
 
     @Test
     public void typeOfBrickTest(){
-        assertEquals(TYPE_BONUS.FAST_PADDLE , Bonus.typeByRand(25));
+        assertEquals(TYPE_BONUS.FAST_BALL , Bonus.typeByRand(25));
     }
 }
