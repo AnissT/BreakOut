@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import CollisionHandler.SoundLauncher;
-import Level.LevelData;
 import Main.GameScene;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -40,6 +39,7 @@ public class WelcomePanel extends SuperClassPanel {
 
     // TODO LATER in the 3 release : variable pour gérer le mode sélectionné (non
     // implémentée)
+
     protected boolean isDuo;
 
     public boolean isDuo() {
@@ -58,6 +58,7 @@ public class WelcomePanel extends SuperClassPanel {
 
         try {
             // Création des icônes représentant les modes de jeu
+
             isDuo = false;
             Icones iconeSolo = new Icones(100, 100, 100, 100, "/graphics/joueur_solo.png"); // Icône solo
             Icones iconeDuo = new Icones(100, 100, 100, 100, "/graphics/joueur_duo.png"); // Icône duo
@@ -106,6 +107,7 @@ public class WelcomePanel extends SuperClassPanel {
         this.getChildren().add(hBox); // Ajoute la boîte des boutons au panneau
         highScoresButton.setId("Start_the_game");
         highScoresButton.setOnAction(event -> showHighScores());
+
 
         // Add a button to select a level file
         Button selectLevelFileButton = new Button("Play My own level"); // Button for selecting a level file

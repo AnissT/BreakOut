@@ -27,6 +27,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
         this.actualLevel = actualLevel;
     }
 
+
     private boolean isDuo;
 
     public boolean isDuo() {
@@ -75,10 +76,9 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     // Change l'affichage du WelcomePanel vers le GamePanel
     public void changeWelcomeTogame() {
         actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel
+
         isDuo = welcomePanel.isDuo();
         if (actualLevel > 0 && actualLevel < 10) {
-            System.out.println("je suis dans la fonction de transition de welcome to game");
-            System.out.println("multi: " + isDuo);
             getChildren().clear();
             gamePanel = new GamePanel(actualLevel, isDuo);
             gamePanel.setStackPanel(this);
@@ -86,6 +86,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
             getChildren().add(gamePanel);
         }
     }
+
 
     // Change l'affichage du WelcomePanel vers le GamePanel
     public void changeWelcomeTogame(String levelPath) {
@@ -102,12 +103,13 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
     // Change l'affichage du GamePanel vers le WinnerPanel
     public void changeGameTowinner() {
-        int score = gamePanel.getScore(); // Récupère le score du GamePanel
+        int score = gamePanel.getScore();  // Récupère le score du GamePanel
         winnerPanel = new WinnerPanel(score); // Crée un WinnerPanel en passant le score
         winnerPanel.setStackPanel(this); // Lie le panneau de victoire au StackPanel
         getChildren().clear();
         getChildren().add(winnerPanel); // Ajoute le panneau de victoire au StackPane
-    }
+}
+
 
     // Change l'affichage du GamePanel vers le GameOver
     public void changeGameToLoser() {
@@ -132,8 +134,10 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
     // Passe au niveau suivant du jeu
     public void nextLevel() {
+
         try {
-            gamePanel = new GamePanel(actualLevel + 1, isDuo); // Crée un panneau pour le niveau suivant
+
+            gamePanel = new GamePanel(actualLevel + 1); // Crée un panneau pour le niveau suivant
             gamePanel.setStackPanel(this); // Lie le panneau de jeu au StackPanel
             gamePanel.toolBar.setStackPanel(this); // Lie la barre d'outils du panneau de jeu
             getChildren().clear();
@@ -145,7 +149,7 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
     // Redémarre le jeu en réinitialisant le panneau de jeu au niveau actuel
     public void restart() {
-        gamePanel = new GamePanel(actualLevel, isDuo); // Crée un panneau pour le niveau actuel
+        gamePanel = new GamePanel(actualLevel); // Crée un panneau pour le niveau actuel
         gamePanel.setStackPanel(this); // Lie le panneau de jeu au StackPanel
         gamePanel.toolBar.setStackPanel(this); // Lie la barre d'outils du panneau de jeu
         // Ajoute le panneau de jeu au StackPane
