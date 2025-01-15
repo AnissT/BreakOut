@@ -22,8 +22,8 @@ public class Paddle extends Sprite {
 
     // denotes the multiplier penality for increasing the paddle's width.
     private static double decreasePartWidth = 0.5;
-    private static final double MAX_SIZE = 400;
-    private static final double MIN_SIZE = 400;
+    private static final double MAX_SIZE = 250;
+    private static final double MIN_SIZE = 50;
 
     // denotes the multiplier boost for increasing the paddle's max velocity.
     private static double increaseVelocity = 1.5;
@@ -33,10 +33,10 @@ public class Paddle extends Sprite {
 
     // denotes the initial maximum velocity for the paddle
 
-    private static double startMaxVelocity = 4;
+    private static double startMaxVelocity = 6;
 
     // denotes the current maximum velocity of the paddle
-    private double maxVelocity;
+    private double maxVelocity = 10;
 
     // denotes the current velocity of the paddle, positive velocity indicate moving
     // to the right, negative velocity indicate moving to the left, 0 indicate no
