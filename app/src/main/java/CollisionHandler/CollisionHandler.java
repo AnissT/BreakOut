@@ -114,7 +114,7 @@ public class CollisionHandler {
      * 
      * @return true if there is collision else false.
      */
-    static boolean checkCollision(Sprite sprite1, Sprite sprite2) {
+    public static boolean checkCollision(Sprite sprite1, Sprite sprite2) {
         return intersects(sprite1, sprite2) || areRectanglesAdjacentHorizontal(sprite1, sprite2)
                 || areRectanglesAdjacentVertical(sprite1, sprite2);
     }
@@ -127,15 +127,16 @@ public class CollisionHandler {
      * @param ball  any ball that you want.
      * @param brick any brick that you want.
      */
-    public static void HandleBallBrickCollision(Ball ball, Brick brick, GamePanel gamePanel) {
-        if (checkCollision(ball, brick)) {
+    public static boolean HandleBallBrickCollision(Ball ball, Brick brick, GamePanel gamePanel) {
+        boolean bool = false;
 
+        if (checkCollision(ball, brick)) {
             SoundLauncher.play(SoundLauncher.class.getResource("/audio/bb-ball.wav").toString());
             brick.setHealth(brick.getHealth() - 1);
 
             if (brick.getHealth() == 0) {
                 brick.destroy();
-                gamePanel.getbricks().remove(brick);
+                bool = true;
             }
             Random random = new Random();
 
@@ -156,6 +157,7 @@ public class CollisionHandler {
             }
 
         }
+        return bool;
     }
 
     /**
@@ -208,21 +210,21 @@ public class CollisionHandler {
     public static boolean HandleBonusPaddleCollision(Bonus bonus, Paddle paddle, GamePanel gamepanel) {
         if (checkCollision(bonus, paddle) && !bonus.isDestroy()) {
             SoundLauncher.play(SoundLauncher.class.getResource("/audio/bb-bonus.wav").toString());
-			gamepanel.activateBonus(paddle, bonus);
+            gamepanel.activateBonus(paddle, bonus);
             bonus.destroy();
             return true;
         }
         return false;
     }
 
-	public static boolean HandleTirBrickCollision(Tir tir, Brick brick) {
-		if (checkCollision(tir, brick) && !tir.isDestroy() && !brick.isBroken()) {
+    public static boolean HandleTirBrickCollision(Tir tir, Brick brick) {
+        if (checkCollision(tir, brick) && !tir.isDestroy() && !brick.isBroken()) {
             brick.setHealth(brick.getHealth() - 1);
             if (brick.getHealth() == 0) {
                 brick.destroy();
             }
-			return true;
-		}
-		return false;
+            return true;
+        }
+        return false;
     }
 }
