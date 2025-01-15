@@ -493,7 +493,9 @@ public class GamePanel extends SuperClassPanel {
         CollisionHandler.HandleBallPaddleCollision(ball, paddle2); // Collision balle/raquette
       }
       CollisionHandler.HandleSpriteGamepanelCollision(ball, this); // Collision avec le panneau
-      for (Brick brick : bricks) {
+      Iterator<Brick> iterator = bricks.iterator();
+      while (iterator.hasNext()) {
+        Brick brick = iterator.next();
         if (!brick.isBroken()) {
           CollisionHandler.HandleBallBrickCollision(ball, brick, this); // Collision balle/brique
         }
@@ -502,7 +504,9 @@ public class GamePanel extends SuperClassPanel {
       removeOffScreenBalls();
     }
 
-    if (bonus.size() != 0) {
+    if (bonus.size() != 0)
+
+    {
       moveBonus();
       drawBonus();
     }

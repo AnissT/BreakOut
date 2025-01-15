@@ -18,7 +18,7 @@ public class Bonus extends Sprite {
     private TYPE_BONUS type;
 
     // Paths to the images for each type of bonus
-    private String pathFastPaddle = "/graphics/Fast.png";
+    private String pathFastPaddle = "/graphics/fastg.png";
     private String pathSlowPaddle = "/graphics/Slow.png";
     private String pathIncreaseWidthPaddle = "/graphics/Widthi.png";
     private String pathDecreaseWidthPaddle = "/graphics/WidthD.png";
@@ -66,47 +66,43 @@ public class Bonus extends Sprite {
 
     public static TYPE_BONUS typeOfTheBrick(int difficulty) {
         Random random = new Random();
-    
-        // Calculer un facteur de réduction en fonction de la difficulté (partie * 100)
-        int reductionFactor = 1000 - (difficulty * 100);
-        // S'assurer que la plage de tirage ne tombe pas en dessous de 100 (minimale)
-        reductionFactor = Math.max(reductionFactor, 100);
-    
-        // Générer un nombre aléatoire entre 0 et la nouvelle limite, ajustée selon la difficulté
-        int rand = random.nextInt(reductionFactor); // La plage se réduit à chaque niveau
-    
-        if (rand >= 0 && rand < 50) // 50 chances sur la plage
-            return TYPE_BONUS.FAST_PADDLE;
-        else if (rand >= 50 && rand < 150) // 100 chances
-            return TYPE_BONUS.SLOW_PADDLE;
-        else if (rand >= 150 && rand < 250) // 100 chances
-            return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
-        else if (rand >= 250 && rand < 350) // 100 chances
-            return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
-        else if (rand >= 350 && rand < 450) // 100 chances
-            return TYPE_BONUS.THREE_BALL;
-        else if (rand >= 450 && rand < 550) // 100 chances
-            return TYPE_BONUS.FAST_BALL;
-        else if (rand >= 550 && rand < 650) // 100 chances
-            return TYPE_BONUS.SLOW_BALL;
-        else if (rand >= 650 && rand < 750) // 100 chances
-            return TYPE_BONUS.ONE_UP;
-        else if (rand >= 750 && rand < 850) // 100 chances
-            return TYPE_BONUS.FIRE_BALL;
-        else if (rand >= 850 && rand < 900) // 50 chances
-            return TYPE_BONUS.POINTS_50;
-        else if (rand >= 900 && rand < 950) // 50 chances
-            return TYPE_BONUS.POINTS_100;
-        else if (rand >= 950 && rand < 975) // 25 chances
-            return TYPE_BONUS.POINTS_500;
-        else if (rand >= 975 && rand < 990) // 15 chances
-            return TYPE_BONUS.LASER;
-        else if (rand >= 990 && rand < 1000) // 10 chances
-            return TYPE_BONUS.TIR;
-        else
-            return null; // Cas par défaut
+        int rand = random.nextInt(difficulty);
+        System.out.println("le niveau de dificulte est " + difficulty);
+        System.out.println("le niveau de dificulte est " + rand);
+
+        boolean isbonusnull = (rand % 2 == 0) ? true : false;
+        if (!isbonusnull) {
+            if (rand >= 0 && rand < 50) // 50 chances sur la plage
+                return TYPE_BONUS.FAST_PADDLE;
+            else if (rand >= 50 && rand < 150) // 100 chances
+                return TYPE_BONUS.THREE_BALL;
+            else if (rand >= 150 && rand < 250) // 100 chances
+                return TYPE_BONUS.INCREASE_WIDTH_PADDLE;
+            else if (rand >= 250 && rand < 350) // 100 chances
+                return TYPE_BONUS.TIR;
+            else if (rand >= 350 && rand < 450) // 100 chances
+                return TYPE_BONUS.POINTS_500;
+            else if (rand >= 450 && rand < 550) // 100 chances
+                return TYPE_BONUS.FAST_BALL;
+            else if (rand >= 550 && rand < 650) // 100 chances
+                return TYPE_BONUS.SLOW_BALL;
+            else if (rand >= 650 && rand < 750) // 100 chances
+                return TYPE_BONUS.ONE_UP;
+            else if (rand >= 750 && rand < 850) // 100 chances
+                return TYPE_BONUS.FIRE_BALL;
+            else if (rand >= 850 && rand < 900) // 50 chances
+                return TYPE_BONUS.POINTS_50;
+            else if (rand >= 900 && rand < 950) // 50 chances
+                return TYPE_BONUS.POINTS_100;
+            else if (rand >= 950 && rand < 975) // 25 chances
+                return TYPE_BONUS.SLOW_PADDLE;
+            else if (rand >= 975 && rand < 990) // 15 chances
+                return TYPE_BONUS.LASER;
+            else if (rand >= 990 && rand < 1000) // 10 chances
+                return TYPE_BONUS.DECREASE_WIDTH_PADDLE;
+        }
+        return null;
     }
-    
 
     public double getVelocity() {
         return yVelocity;

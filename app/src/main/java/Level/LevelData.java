@@ -126,6 +126,8 @@ public class LevelData {
      */
     private Brick createBrickFromInfo(BrickInfo info) {
         TYPE_BONUS type = Bonus.typeOfTheBrick(random.nextInt(deficulty));
+        if (type != null)
+            System.out.println("le type du bonus choisie est " + type.name());
         switch (info.getType()) {
             case "NormalBrick":
                 return new NormalBrick(info.getX(), info.getY(), info.getWidth(), info.getHeight(), type);

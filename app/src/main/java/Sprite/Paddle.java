@@ -22,6 +22,8 @@ public class Paddle extends Sprite {
 
     // denotes the multiplier penality for increasing the paddle's width.
     private static double decreasePartWidth = 0.5;
+    private static final double MAX_SIZE = 400;
+    private static final double MIN_SIZE = 400;
 
     // denotes the multiplier boost for increasing the paddle's max velocity.
     private static double increaseVelocity = 1.5;
@@ -53,27 +55,27 @@ public class Paddle extends Sprite {
     // denotes a PauseTransition to handle state change after a delay
     private PauseTransition transition;
 
-    //denotes the paths to the images associated with each state
+    // denotes the paths to the images associated with each state
     private String pathImgNormal = "/graphics/emptygift.png";
     private String pathImgFast = "/graphics/fastgift.png";
     private String pathImgSlow = "/graphics/slowgift.png";
     private String pathImgIncreaseWidth = "/graphics/flechesexterieurs.png";
     private String pathImgDecreaseWidth = "/graphics/flechesinterieurs.png";
     private String pathImgThreeBall = "/graphics/threeballs.png";
-	private String pathImFireball = "/graphics/firegift.png";
+    private String pathImFireball = "/graphics/firegift.png";
 
     // denotes the current state of the object
     private State state;
 
     // denotes an enumeration of possible states
     public enum State {
-        NORMAL,         // Default state with no effect
-        FAST,           // Bonus to speed up
-        SLOW,           // Bonus to slow down
+        NORMAL, // Default state with no effect
+        FAST, // Bonus to speed up
+        SLOW, // Bonus to slow down
         INCREASE_WIDTH, // Bonus to increase paddle width
         DECREASE_WIDTH, // Bonus to decrease paddle width
-        THREE_BALL,      // Bonus to spawn three balls
-		FIREBALL
+        THREE_BALL, // Bonus to spawn three balls
+        FIREBALL
     }
 
     public Paddle(Image image, double x, double y, double width, double height, GamePanel gamePanel) {
@@ -92,12 +94,12 @@ public class Paddle extends Sprite {
         super.setImage(pathImgNormal);
     }
 
-    public State getState(){
+    public State getState() {
         return this.state;
     }
 
     // Method to change the state and update the associated image
-    public void setState(State state){
+    public void setState(State state) {
         // Update the image based on the current state
         this.state = state;
         switch (state) {
@@ -119,8 +121,8 @@ public class Paddle extends Sprite {
             case THREE_BALL:
                 super.setImage(pathImgThreeBall);
                 break;
-			case FIREBALL:
-				super.setImage(pathImFireball);
+            case FIREBALL:
+                super.setImage(pathImFireball);
                 break;
             default:
                 break;
@@ -135,13 +137,12 @@ public class Paddle extends Sprite {
         }
 
         // Create a new PauseTransition
-        if (state != State.NORMAL){
+        if (state != State.NORMAL) {
             transition = new PauseTransition(Duration.seconds(timeTransitionState));
             transition.setOnFinished(event -> setState(State.NORMAL)); // Return to NORMAL state after the duration
             transition.play(); // Start the transition
         }
     }
-
 
     /*
      * Gets the position of the paddle.
@@ -162,7 +163,11 @@ public class Paddle extends Sprite {
      * Decreases the width of the paddle by a factor defined in decreasePartWidth
      */
     public void decreaseWidth() {
-        this.setSize(this.height, this.width * decreasePartWidth);
+        if (this.getWidth() * decreasePartWidth >= MIN_SIZE)
+            this.setSize(this.height, this.width * decreasePartWidth);
+        else
+            this.setSize(this.height, MAX_SIZE);
+
         this.setState(State.DECREASE_WIDTH);
     }
 
@@ -170,7 +175,12 @@ public class Paddle extends Sprite {
      * Increase the width of the paddle by a factor defined in increasePartWidth
      */
     public void increaseWidth() {
-        this.setSize(this.height, this.width * increasePartWidth);
+
+        if (this.getWidth() * increasePartWidth <= MAX_SIZE)
+            this.setSize(this.height, this.width * increasePartWidth);
+        else
+            this.setSize(this.height, MAX_SIZE);
+
         this.setState(State.INCREASE_WIDTH);
     }
 
@@ -228,11 +238,11 @@ public class Paddle extends Sprite {
         return this.maxVelocity;
     }
 
-    public void setRightDir(boolean rightDir){
+    public void setRightDir(boolean rightDir) {
         this.rightDir = rightDir;
     }
 
-    public void setLeftDir(boolean leftDir){
+    public void setLeftDir(boolean leftDir) {
         this.leftDir = leftDir;
     }
 
@@ -249,9 +259,9 @@ public class Paddle extends Sprite {
     /*
      * Calculates the velocity of the paddle.
      */
-    private void deplacement(){
+    private void deplacement() {
         int direction = getDirection();
-        
+
         if (inverseDirection)
             velocity = maxVelocity * -direction;
         else {
