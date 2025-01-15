@@ -1,10 +1,7 @@
 package panels;
 
-import javafx.util.Duration;
-import javafx.animation.PauseTransition;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.layout.Pane;
 
 // Classe représentant un panneau de type StackPane qui gère les différents états du jeu
 public class StackPanel extends javafx.scene.layout.StackPane {
@@ -28,6 +25,13 @@ public class StackPanel extends javafx.scene.layout.StackPane {
 
     public void setActualLevel(int actualLevel) {
         this.actualLevel = actualLevel;
+    }
+
+
+    private boolean isDuo;
+
+    public boolean isDuo() {
+        return isDuo;
     }
 
     // Panneau d'accueil
@@ -72,18 +76,32 @@ public class StackPanel extends javafx.scene.layout.StackPane {
     // Change l'affichage du WelcomePanel vers le GamePanel
     public void changeWelcomeTogame() {
         actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel
+
+        isDuo = welcomePanel.isDuo();
         if (actualLevel > 0 && actualLevel < 10) {
-            System.out.println("je suis dans la fonction de transition de welcome to game");
             getChildren().clear();
-            gamePanel = new GamePanel(actualLevel);
+            gamePanel = new GamePanel(actualLevel, isDuo);
             gamePanel.setStackPanel(this);
-            ;
             gamePanel.toolBar.setStackPanel(this);
             getChildren().add(gamePanel);
         }
     }
 
-     // Change l'affichage du GamePanel vers le WinnerPanel
+
+    // Change l'affichage du WelcomePanel vers le GamePanel
+    public void changeWelcomeTogame(String levelPath) {
+        actualLevel = welcomePanel.getSeleceted_level(); // Récupère le niveau sélectionné dans le WelcomePanel
+        System.out.println("je suis dans la fonction de transition de welcome to game");
+        getChildren().clear();
+        gamePanel = new GamePanel(actualLevel, isDuo);
+        gamePanel.setStackPanel(this);
+
+        gamePanel.toolBar.setStackPanel(this);
+        getChildren().add(gamePanel);
+
+    }
+
+    // Change l'affichage du GamePanel vers le WinnerPanel
     public void changeGameTowinner() {
         int score = gamePanel.getScore();  // Récupère le score du GamePanel
         winnerPanel = new WinnerPanel(score); // Crée un WinnerPanel en passant le score
