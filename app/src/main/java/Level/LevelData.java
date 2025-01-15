@@ -126,7 +126,7 @@ public class LevelData {
      * @return The corresponding Brick object.
      */
     private Brick createBrickFromInfo(BrickInfo info) {
-        TYPE_BONUS type = Bonus.typeOfTheBrick(random.nextInt(deficulty));
+        TYPE_BONUS type = Bonus.typeOfTheBrick(deficulty);
         if (type != null)
             System.out.println("le type du bonus choisie est " + type.name());
         switch (info.getType()) {

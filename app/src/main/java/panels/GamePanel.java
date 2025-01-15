@@ -210,6 +210,43 @@ public class GamePanel extends SuperClassPanel {
 
   }
 
+  public GamePanel(String levelname, boolean isDuo) {
+    this();
+    this.isDuo = isDuo;
+
+    // Initialisation de la raquette
+    try {
+      paddle = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/emptygift.png")), 450,
+          450 - toolBar.HEIGHT, 100, 20,
+          this);
+      paddle2 = new Paddle(new Image(this.getClass().getResourceAsStream("/graphics/emptygift.png")), 450,
+          400 - toolBar.HEIGHT, 100, 20,
+          this);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    // Initialisation de la balle
+    try {
+      ball = new Ball(paddle.getX() + paddle.getWidth() / 2, paddle.getY() - 20, 20, 3, 5, this,
+          new Image(GamePanel.class.getResourceAsStream("/graphics/Ball.png")));
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    // Liste de balles (ajoute la première balle)
+    balls = new ArrayList<>();
+    balls.add(ball);
+
+    // Remplissage de la grille de briques
+
+    LevelData data = new LevelData(bricks);
+    data.loadLevel( levelname);
+
+    // Mise à jour du panneau et démarrage de l'animation
+    updatePane();
+  }
+
   // Dessine un sprite donné sur le canvas
   public void drawSprite(Sprite sprite) {
     sprite.draw(gc);
